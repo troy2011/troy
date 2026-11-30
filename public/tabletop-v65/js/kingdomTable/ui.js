@@ -27,6 +27,7 @@ import { Music } from './music.js?v=victory-mix-v1';
 import { bindMusicSession } from './musicSession.js?v=home-title-v1';
 import { updateAcquisition, updateTurns } from './tableFeedback.js?v=1';
 import { sortByNumber, displayHand, moveCard, installHandDrag } from './handOrder.js?v=suit-cycle-v1';
+import { makePracticeLineup } from './practiceCpu.js?v=entry-lineup-v1';
 import { calculateRating, makeOpponents, RATING_RULES } from './rating.js';
 import * as tableHostAdapter from './localTable.js?v=table-host-v1-full-locale-v1';
 import { resolveTableHost } from './tableHost.js?v=table-host-v1';
@@ -1853,7 +1854,8 @@ function practiceCpuAction(round) {
     if (!pendingCpuAction || pendingCpuAction.round !== round || pendingCpuAction.turn !== round.turn
         || pendingCpuAction.phase !== round.phase || pendingCpuAction.eventCount !== round.events.length) {
         const seat = round.turn;
-        const action = chooseAction(round, seat, match.opponentRatings ? { rating: match.opponentRatings[seat - 1], random: match.cpuRandom } : {});
+        const rating = (match.practiceStrategyRatings ?? match.opponentRatings)?.[seat - 1];
+        const action = chooseAction(round, seat, { rating, random: match.cpuRandom });
         pendingCpuAction = { round, turn: seat, phase: round.phase, eventCount: round.events.length, action,
             delay: cpuActionDelay(action, round, seat) };
     }
@@ -1946,11 +1948,13 @@ function begin(seats) {
     clearTimeout(timer);
     Fx.cancelAll(); cancelRulePropAnimations($('ktRuleProps'), true);
     match = createMatch({ players: seats, rng: makeRng() });
+    match.cpuRandom = makeRng(0x6b746162);
     if (ratingPreview) {
         match.startRating = playerRating;
-        match.cpuRandom = makeRng(0x6b746162);
         match.opponentRatings = makeOpponents(playerRating, seats, match.cpuRandom);
         match.ratingResult = null;
+    } else {
+        match.practiceStrategyRatings = makePracticeLineup(seats, match.cpuRandom);
     }
     $('ktSetup').hidden = true;
     $('ktTable').hidden = false;
