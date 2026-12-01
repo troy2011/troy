@@ -2,7 +2,7 @@
 // Chips are match-local points. Online matches and ratings are authoritative on the server.
 import { localizedLabel, formatScoreHan } from './tableLocale.js?v=6';
 import { openingRoleName } from './roleRecordKey.js?v=piece-of-eight-finish-han-v1';
-import { createRound, lastCardHan, roleName } from './rules.js?v=suit-opposition-v1-finish-han-v1-auto-pass-v1';
+import { createRound, lastCardHan, roleName } from './rules.js?v=suit-opposition-v1-finish-han-v1-auto-pass-v1-dealer-first-v1';
 
 export const CHIP_RULES = {
     startChips: 1000,

@@ -1,7 +1,7 @@
 import { translateTable as tr, translateTableTemplate as trf } from './tableLocale.js?v=6';
 import { ABILITY } from './abilityNames.js?v=pirate-ability-finish-han-v1';
 // A private, read-only view of a legal normal play; never predicts opponent choices.
-import { HAND_LIMIT, MAJOR_CLEAR_HAN, aceCounterMajor, lockSuits, numberKey, play, ferry } from './rules.js?v=suit-opposition-v1-finish-han-v1-auto-pass-v1';
+import { HAND_LIMIT, MAJOR_CLEAR_HAN, aceCounterMajor, lockSuits, numberKey, play, ferry } from './rules.js?v=suit-opposition-v1-finish-han-v1-auto-pass-v1-dealer-first-v1';
 
 export function selectedCardEffect(round, seat, cards, suitNames, {ferried=false}={}) {
     if (!cards.length || round.players[seat].hand.length === cards.length) return '';

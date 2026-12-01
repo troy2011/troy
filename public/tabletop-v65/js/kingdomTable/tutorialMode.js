@@ -1,8 +1,8 @@
-import { settlementHanBreakdown, formatHanEntry } from './match.js?v=finish-locale-v1';
+import { settlementHanBreakdown, formatHanEntry } from './match.js?v=finish-locale-v1-dealer-first-v1';
 import { activeTableLanguage, localizedLabel, formatScoreHan } from './tableLocale.js?v=6';
 import { tutorialCopy as copy, tutorialText, tutorialPageUrl, tutorialIsEnglish } from './tutorialLocale.js';
 import { quickOutcome, quickAction } from './tutorialQuickCopy.js?v=full-locale-v1';
-import { CHAPTERS, ME, NAMES, tutorialNames, startChapter, currentStep, chapterDone, perform, performCpu } from './tutorialScript.js?v=full-locale-v1';
+import { CHAPTERS, ME, NAMES, tutorialNames, startChapter, currentStep, chapterDone, perform, performCpu } from './tutorialScript.js?v=full-locale-v1-dealer-first-v1';
 export { CHAPTERS, NAMES, tutorialNames };
 const DONE_KEY = 'tarot-kingdom-tutorial:done';
 const $ = id => document.getElementById(id);

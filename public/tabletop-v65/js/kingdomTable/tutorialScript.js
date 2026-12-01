@@ -1,8 +1,8 @@
 // Tarot Kingdom tutorial: fixed deals and a fixed script, played on the real rule engine.
 // Pure logic: no DOM. The page (tutorial.js) and the tests drive the same session.
 import { tutorialText } from './tutorialLocale.js';
-import * as Rules from './rules.js?v=suit-opposition-v1-finish-han-v1-auto-pass-v1';
-import { createMatch, startRound, settleRound } from './match.js?v=finish-locale-v1';
+import * as Rules from './rules.js?v=suit-opposition-v1-finish-han-v1-auto-pass-v1-dealer-first-v1';
+import { createMatch, startRound, settleRound } from './match.js?v=finish-locale-v1-dealer-first-v1';
 
 export const ME = 0;
 export const SEATS = 3;

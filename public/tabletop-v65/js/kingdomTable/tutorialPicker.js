@@ -1,4 +1,4 @@
-import { CHAPTERS, ME } from './tutorialScript.js?v=full-locale-v1';
+import { CHAPTERS, ME } from './tutorialScript.js?v=full-locale-v1-dealer-first-v1';
 import { tutorialText, tutorialCopy, tutorialPageUrl, tutorialIsEnglish } from './tutorialLocale.js';
 
 const DONE_KEY = 'tarot-kingdom-tutorial:done';

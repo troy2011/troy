@@ -451,9 +451,9 @@ function awardNamedHan(state, p, key) {
 }
 
 // Number effects of a normal play. `laidOn` is true when the cards answered a field or were turned at the deal.
-function applyNormalEffects(state, p, cards, prevTop, laidOn) {
+function applyNormalEffects(state, p, cards, prevTop, laidOn, startingCard = false) {
     const key = numberKey(cards[0]);
-    if (isMajor(cards[0], 21) && laidOn) { clearField(state, false); return; }
+    if (isMajor(cards[0], 21) && laidOn && !startingCard) { clearField(state, false); return; }
     if (key === 11) {
         state.back = !state.back;
         note(state, { type: 'back', on: state.back });
@@ -480,6 +480,7 @@ function applyNormalEffects(state, p, cards, prevTop, laidOn) {
         state.cut = true;
         note(state, { type: 'cut' });
     }
+    if (startingCard) return; // The deck reveal is not a player action; the dealer still moves first.
     const skip = cards.reduce((sum, c) => sum + (c.num === 5 ? (c.major ? 2 : 1) : 0), 0);
     if (skip) note(state, { type: 'skip', count: skip });
     advance(state, p, skip);
@@ -779,7 +780,7 @@ export function createRound({ players = 4, dealer = 0, rng = Math.random, deck =
     const first = state.deck.pop();
     state.field = { kind: 'normal', count: 1, role: null, plays: [{ by: dealer, cards: [first], start: true }] };
     note(state, { type: 'start', by: dealer, cards: [first] });
-    applyNormalEffects(state, dealer, [first], null, true);
+    applyNormalEffects(state, dealer, [first], null, true, true);
     // The turned card is excluded from the knight's trash.
     state.trashBy = null;
     return state;

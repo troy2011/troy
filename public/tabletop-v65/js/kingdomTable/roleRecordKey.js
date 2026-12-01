@@ -1,4 +1,4 @@
-import { roleRank } from './rules.js?v=suit-opposition-v1-finish-han-v1';
+import { roleRank } from './rules.js?v=suit-opposition-v1-finish-han-v1-dealer-first-v1';
 
 export const JUSTICE_EXECUTION_KEY = 'justice-execution';
 export const JUSTICE_EXECUTION_NAME = '正義執行';

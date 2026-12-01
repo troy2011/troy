@@ -10,10 +10,10 @@ import { choiceFocusState, renderChoiceFocus } from './choiceFocus.js?v=quiet-ab
 import { ABILITY, playAbility } from './abilityNames.js?v=pirate-ability-finish-han-v1';
 import {roleFace} from './roleCinematic.js?v=sites-role-timing-v1';
 // Tarot Kingdom, table version: the screen. You sit at seat 0; the other seats are computer players.
-import * as Rules from './rules.js?v=suit-opposition-v1-finish-han-v1-auto-pass-v1';
-import { roleName as ruleRoleName, roleHan } from './rules.js?v=suit-opposition-v1-finish-han-v1-auto-pass-v1';
-import { createMatch, startRound, settleRound, ranking, seatHan, roundLabel, settlementHanBreakdown, formatHanEntry } from './match.js?v=finish-locale-v1-full-locale-v1';
-import { chooseAction, cpuActionDelay, isCpuOpening, CPU_OPENING_MS } from './ai.js?v=suit-opposition-v1-finish-han-v1';
+import * as Rules from './rules.js?v=suit-opposition-v1-finish-han-v1-auto-pass-v1-dealer-first-v1';
+import { roleName as ruleRoleName, roleHan } from './rules.js?v=suit-opposition-v1-finish-han-v1-auto-pass-v1-dealer-first-v1';
+import { createMatch, startRound, settleRound, ranking, seatHan, roundLabel, settlementHanBreakdown, formatHanEntry } from './match.js?v=finish-locale-v1-full-locale-v1-dealer-first-v1';
+import { chooseAction, cpuActionDelay, isCpuOpening, CPU_OPENING_MS } from './ai.js?v=suit-opposition-v1-finish-han-v1-dealer-first-v1';
 import { PIRATE_TAROT_ARTWORK_VERSION } from '../../assets/pirate-tarot/version.js';
 import * as Fx from './effects.js?v=field-pose-v1';
 import { multiCutBeatMs, flashRuleProp, cancelRulePropAnimations, renderRuleProps } from './ruleProps.js?v=table-cues-v4';
@@ -75,7 +75,7 @@ const LEGEND_HAN = 10;
 
 // Pirate Tarot artwork, as served for the rest of the app (same version and delivery revision, so the cache is shared).
 const ART_QUERY = `?v=${PIRATE_TAROT_ARTWORK_VERSION}&delivery=20261025`;
-import {selectedCardEffect} from './selectedCardEffect.js?v=suit-opposition-v1-finish-han-v1-full-locale-v1';
+import {selectedCardEffect} from './selectedCardEffect.js?v=suit-opposition-v1-finish-han-v1-full-locale-v1-dealer-first-v1';
 
 const { online, send, sendAction, returnToLobby, waitForCpuPresentation } =
     resolveTableHost(document.documentElement.dataset.tabletopHost, tableHostAdapter);
