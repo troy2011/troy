@@ -1,0 +1,43 @@
+.kt-felt.kt-final-dock-shaking { translate: var(--dock-tremor,0px 0px); }
+.kt-fx > .kt-final-dock { position:fixed; inset:0; z-index:4; contain:paint; overflow:hidden; isolation:isolate; pointer-events:none; background:linear-gradient(180deg,#10080533,#170b0666 62%,#160b0744); }
+.kt-fx:has(.kt-final-dock) > .kt-fx-agari-toss { z-index:5; }
+.kt-final-dock-sea { position:absolute; inset-inline:0; height:100px; background:linear-gradient(transparent,#162b30b0 39%,#36525877 57%,transparent); mix-blend-mode:screen; }
+.kt-final-dock-vessel { position:absolute; will-change:transform; filter:drop-shadow(0 10px 14px #0e0806bb); }
+.kt-final-dock-vessel > img:not(.kt-final-dock-flag) { position:absolute; inset:0; width:100%; height:100%; }
+.kt-final-dock-mast { position:absolute; width:2px; background:linear-gradient(90deg,#5c331a,#e3b76b); }
+.kt-final-dock-flag { position:absolute; transform-origin:right 80%; animation:kt-dock-cloth .95s ease-in-out infinite alternate; }
+@keyframes kt-dock-cloth { from { transform:skewY(-2deg) scaleX(.96); } to { transform:skewY(2deg) scaleX(1); } }
+.kt-final-dock-water { position:absolute; inset-inline:0; height:1px; }
+.kt-final-dock-drop { position:absolute; background:#d2ebe1; box-shadow:0 0 6px #d9fbefd4; border-radius:50%; }
+.kt-final-dock-title,.kt-final-dock-plaque { position:absolute; left:50%; text-align:center; opacity:0; transform:translate(-50%,5px); transition:opacity .28s ease-out,transform .28s ease-out; }
+.kt-final-dock.has-landed :is(.kt-final-dock-title,.kt-final-dock-plaque) { opacity:1; transform:translate(-50%,0); }
+.kt-final-dock-title { color:#ffdf9d; font:700 clamp(40px,10vw,101px)/1 "KT Almendra", Georgia,serif; letter-spacing:.04em; text-shadow:0 2px #1c1009,0 4px 13px #0d0807; }
+.kt-final-dock-plaque {
+  --dock-plaque-width:clamp(202px,63vw,330px);
+  --dock-plaque-height:calc(var(--dock-plaque-width)*145/452);
+  top:min(var(--dock-plaque-anchor),calc(100% - var(--dock-plaque-height) - 10px));
+  width:var(--dock-plaque-width); height:var(--dock-plaque-height);
+  color:#ffe4ac;
+  background:url("../assets/tarot-kingdom-table/final-dock-brass.svg") center / 100% 100% no-repeat;
+  filter:drop-shadow(0 4px 5px #130905d9);
+}
+.kt-final-dock-label,.kt-final-dock-name,.kt-final-dock-ship-name {
+  position:absolute; inset-inline:12%; translate:0 -50%;
+  text-shadow:0 1px 2px #201106;
+}
+.kt-final-dock-label {
+  top:27.6%; color:#e7bc80;
+  font:700 clamp(8px,2.1vw,12px)/1 "Noto Serif CJK JP",Georgia,serif;
+  letter-spacing:.21em; text-indent:.21em;
+}
+.kt-final-dock-name {
+  top:54%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  color:#fff0c9;
+  font:800 clamp(19px,4.8vw,32px)/1.2 "KT Almendra","Noto Serif CJK JP",Georgia,serif;
+}
+.kt-final-dock-ship-name {
+  top:81%; color:#e5bf87; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  font:700 clamp(8px,2.1vw,12px)/1.2 "KT Almendra","Noto Serif CJK JP",Georgia,serif;
+  letter-spacing:.08em;
+}
+@media (prefers-reduced-motion:reduce) { .kt-final-dock { display:none; } .kt-felt.kt-final-dock-shaking { translate:none; } }

@@ -1,0 +1,141 @@
+/* Illustrated tavern actions. Artwork does not carry room, account or control text. */
+#ktTavernOnline .kt-invited{
+  color:#e7c695;font:700 .88rem/1.25 var(--kt-serif);
+  border-top:1px solid #c693536c;padding-top:12px;margin-top:3px;
+}
+.kt-tavern-theme #ktSetup.nv-on-page[data-nv-mode="online"] #ktCreateRoom{
+  background:#542116 url("../assets/tarot-kingdom-table/action-gilded-red-v1.webp") center/100% 100% no-repeat;
+  box-shadow:none;border-color:transparent;color:#fff1d2;
+}
+#ktSetup[data-nv-mode="online"] .kt-room-rule label{justify-content:center;min-height:44px}
+#ktSetup[data-nv-mode="online"] :is(#ktNickname,#ktJoinCode){background:#150d08db;border-color:#a1734496}
+#ktLobby[data-raid-lobby] #ktRoomMembers{
+  grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:8px 0 12px;
+}
+#ktLobby[data-raid-lobby] #ktRoomMembers li{
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:45px minmax(2em,auto) auto;justify-items:center;
+  align-items:start;gap:2px;border:0;background:none;box-shadow:none;padding:3px 1px;
+  min-height:91px;min-width:0;text-align:center;color:#f8e3b8;line-height:1.2;
+}
+#ktLobby[data-raid-lobby] #ktRoomMembers .nv-player-avatar{
+  width:44px;height:44px;border:1px solid #c69354;border-radius:50%;object-fit:cover;
+}
+#ktLobby[data-raid-lobby] #ktRoomMembers li::before{
+  width:44px;height:44px;border-radius:50%;border:1px solid #b78a55a8;align-self:start;
+  background:radial-gradient(circle at 50% 33%,#ccab7b 0 14%,transparent 16%),radial-gradient(ellipse at 50% 91%,#b79565 0 27%,transparent 29%),#102926;
+}
+#ktLobby[data-raid-lobby] #ktRoomMembers li.nv-seat-with-icon::before{display:none}
+#ktLobby[data-raid-lobby] #ktRoomMembers span{font-size:clamp(11px,3.3vw,15px);overflow-wrap:anywhere}
+#ktLobby[data-raid-lobby] #ktRoomMembers small{font-size:11px;border:0;padding:0;color:#e3bd80}
+#ktLobby[data-raid-lobby] .kt-lobby-heading{background:none;box-shadow:none;border:0;padding:4px}
+.kt-tavern-theme #ktSetup.nv-on-page[data-nv-mode="online"]:not(:has(#ktLobby:not([hidden])))>.kt-tavern-console{
+  background:
+    url("../assets/tarot-kingdom-table/voyage-ui-v1/tavern-foot.webp") center bottom/100% auto no-repeat,
+    linear-gradient(#182621,#091815 68%,#23140a);
+  padding-bottom:calc(28% + env(safe-area-inset-bottom));
+}
+#ktSetup[data-nv-mode="online"] .nv-page-head{
+  --nv-page-head-art:linear-gradient(0deg,#10190bee,transparent 43%),url("../assets/tarot-kingdom-table/voyage-ui-v1/tavern-window.webp") top center/100% auto no-repeat,#120d08;
+  min-height:clamp(90px,27vw,156px);align-content:end;
+}
+#ktSetup[data-nv-mode="online"] .nv-page-head::after{
+  margin:5px 0 0;height:1px;opacity:.8;
+}
+#ktSetup[data-nv-mode="online"]:not(:has(#ktLobby:not([hidden]))) #ktTavernSeats{
+  border-color:#ad865450;box-shadow:none;background:#111f18b8;
+}
+.kt-tavern-theme #ktSetup[data-nv-mode="online"] #ktTavernOnline:not(:has(#ktLobby:not([hidden]))){
+  background:linear-gradient(#101a16d9,#0c1713ef);border:1px solid #b58a514d;
+  margin:0 5%;padding:10px 5% 14px;gap:8px;
+}
+@media(max-height:650px){
+  .kt-tavern-theme #ktSetup.nv-on-page[data-nv-mode="online"]:not(:has(#ktLobby:not([hidden])))>.kt-tavern-console{padding-bottom:22%}
+}
+
+#ktSetup[data-nv-mode="online"]:not(:has(#ktLobby:not([hidden]))) .nv-page-head::after{
+  width:calc(100% + 128px);height:clamp(23px,8vw,45px);margin:3px -64px -14px;
+  background:url("../assets/tarot-kingdom-table/voyage-ui-v1/tavern-counter.webp") center 76%/cover no-repeat;
+  opacity:1;
+}
+.kt-crew-label{display:none}
+#ktLobby[data-raid-lobby] .kt-crew-label{
+  display:block;margin:4px 0 0;color:#f5cd87;font:800 1.15rem/1.2 var(--kt-serif);text-align:center;
+}
+#ktLobby[data-raid-lobby]{
+  background:
+    linear-gradient(#0a231fc2,transparent 22%,#0a211f 37% 78%,transparent 95%),
+    url("../assets/tarot-kingdom-table/voyage-ui-v1/crew-harbor.webp") center 40px/100% auto no-repeat,
+    url("../assets/tarot-kingdom-table/voyage-ui-v1/crew-foot.webp") center bottom/100% auto no-repeat,#0a211f !important;
+  padding-bottom:max(70px,16%);
+  border-color:#c091524d;box-shadow:none;
+}
+#ktLobby[data-raid-lobby] .kt-lobby-heading{
+  min-height:clamp(113px,30vw,182px);display:flex;flex-direction:column;justify-content:flex-end;
+  padding:4px 8px;color:#ffe6ba;text-shadow:0 1px 4px #050605,0 1px 9px #050605;
+}
+#ktLobby[data-raid-lobby] #ktRoomMembers .nv-seat-vacant::before{
+  background:#252b20 url("../assets/tarot-kingdom-table/voyage-ui-v1/crew-empty.webp") center/cover no-repeat;
+  opacity:.9;
+}
+#ktLobby[data-raid-lobby] #ktRoomMembers li:not(.nv-seat-with-icon)::before{
+  width:clamp(40px,14vw,63px);height:clamp(40px,14vw,63px);
+}
+#ktLobby[data-raid-lobby] #ktRoomMembers .nv-player-avatar{width:clamp(40px,14vw,63px);height:clamp(40px,14vw,63px)}
+#ktLobby[data-raid-lobby] #ktRoomMembers li{grid-template-rows:clamp(40px,14vw,63px) minmax(2em,auto) auto}
+/* Original selected proclamation artwork, with a live badge and real accessible controls. */
+html[lang="ja"] .kt-raid-dialog:not([data-crimson-raid]) .kt-raid-warrant{
+  display:block;aspect-ratio:1422/781;min-height:0;padding:0;border:0;box-shadow:none;
+  background:transparent url("../assets/tarot-kingdom-table/voyage-ui-v1/warrant-ja.webp") center/100% 100% no-repeat;
+}
+html[lang="ja"] .kt-raid-dialog:not([data-crimson-raid]) .kt-raid-warrant-text{position:static}
+html[lang="ja"] .kt-raid-dialog:not([data-crimson-raid]) .kt-raid-warrant-text :is(.kt-raid-issued,.kt-raid-wanted,h2){
+  position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0;border:0;
+}
+html[lang="ja"] .kt-raid-dialog:not([data-crimson-raid]) #ktRaidLevel{
+  position:absolute;left:8.5%;top:73.3%;width:16%;height:13.5%;display:grid;place-items:center;
+  padding:0;margin:0;border:0;background:none;box-shadow:none;font-size:clamp(12px,4vw,20px);letter-spacing:0;
+}
+.kt-raid-dialog .kt-raid-royal{
+  background:radial-gradient(ellipse at 5% 45%,#563317,transparent 70%);border:0;box-shadow:none;
+  margin-top:6px;padding:4px 4px 6px 0;grid-template-columns:clamp(65px,23%,100px) minmax(0,1fr);
+}
+.kt-raid-dialog .kt-raid-royal img{
+  width:100%;height:auto;aspect-ratio:460/485;border:0;border-radius:0;background:none;box-shadow:none;
+}
+.kt-raid-dialog .kt-raid-speaker{border:0}
+.kt-raid-body .kt-raid-caller:not([hidden]){
+  min-height:42px;padding:6px 10% 6px 16%;border:0;box-shadow:none;
+  background:transparent url("../assets/tarot-kingdom-table/voyage-ui-v1/caller-plate.webp") center/100% 100% no-repeat;
+}
+.kt-raid-dialog .kt-raid-caller::before{display:none}
+.kt-raid-dialog .kt-raid-loss{background:#251a1370;border-color:#9d744550;box-shadow:none}
+.kt-raid-dialog .kt-raid-board::before{
+  background:url("../assets/tarot-kingdom-table/voyage-ui-v1/ranking-ship.webp") right center/auto 100% no-repeat;
+  inset:0 0 -43px 24%;opacity:.75;
+}
+html[lang="ja"] #ktRaidDialog .kt-raid-return{
+  width:min(162px,100%);min-height:52px;color:transparent;text-shadow:none;border:0;box-shadow:none;
+  background:transparent url("../assets/tarot-kingdom-table/voyage-ui-v1/back-tavern-ja.webp") center/contain no-repeat;
+}
+#ktSetup[data-nv-mode="online"] .nv-page-head{
+  --nv-page-head-art:linear-gradient(0deg,#140f0be3,transparent 92%),url("../assets/tarot-kingdom-table/voyage-ui-v1/tavern-window.webp") center/auto 100% repeat-x,#120d08;
+}
+#ktLobby[data-raid-lobby] .kt-lobby-heading h3{font-size:.9rem}
+#ktLobby[data-raid-lobby] .kt-lobby-heading :is(h3,#ktRoomCapacity){text-align:center}
+#ktLobby[data-raid-lobby] .kt-crew-label{margin-top:8px}
+html[lang="ja"] .kt-raid-dialog:not([data-crimson-raid]) #ktRaidLevel{top:70.4%}
+.kt-raid-body .kt-raid-caller:not([hidden]){
+  min-height:48px;padding-block:10px;
+  text-wrap:balance;font-size:clamp(11px,3.15vw,14px);line-height:1.28;overflow-wrap:anywhere;
+}
+.kt-tavern-theme #ktSetup.nv-on-page[data-nv-mode="rated"]:not(:has(#ktLobby:not([hidden])))>.kt-tavern-console{
+  background:url("../assets/tarot-kingdom-table/nassau-preview/practice-foot.webp") center bottom/100% auto no-repeat,
+    linear-gradient(160deg,#1f2f23,#0e1e18 65%,#27170c);
+}
+#ktSetup[data-nv-mode="rated"] .nv-page-head::after{
+  width:calc(100% + 128px);height:clamp(117px,48vw,244px);margin:9px -64px -13px;
+  background:linear-gradient(0deg,#14231bf5,transparent 24%),url("../assets/tarot-kingdom-table/voyage-ui-v1/cpu-tavern.webp") center/cover no-repeat;
+}
+#ktSetup[data-nv-mode="rated"] #ktTavernSeats{margin-top:10px;background:#101d17e6;border-color:#ba91588c}
+#ktSetup[data-nv-mode="rated"] #ktTavernCpu{margin-bottom:auto}
+@media(max-height:650px){#ktSetup[data-nv-mode="rated"] .nv-page-head::after{height:min(32vh,150px)}}

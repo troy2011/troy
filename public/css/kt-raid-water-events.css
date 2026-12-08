@@ -1,0 +1,211 @@
+/* Raid-only illustrated water effects. Repeated clock/notice updates do not
+   restart these: only a fresh pending/failed state changes the CSS animation. */
+.kt-raid-offshore {animation:kt-raid-offshore-heave 7.8s ease-in-out infinite}
+.kt-raid-scene[data-encounter="undertow"] {
+  --raid-dive-time:1960ms;
+  --raid-vortex-beat:400ms;
+  --raid-vortex-ready:calc(var(--raid-dive-time) + var(--raid-vortex-beat));
+}
+@keyframes kt-raid-offshore-heave {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-2px)}
+}
+/* Keep both independent plates registered to the original painting, including
+   the tiny lip of the gunwales. 12 native pixels of bleed prevent edge gaps.
+   Only this deck moves on impacts; cards, hit targets and all HUD are outside. */
+.kt-raid-deck {position:absolute;inset:0;z-index:3;pointer-events:none;transform-origin:50% 58%}
+.kt-raid-deck > span {
+  --deck-art:url("../assets/tarot-kingdom-table/kraken-raid-v1/deck-foreground.webp");
+  display:block;position:absolute;left:-1.333333%;width:102.666667%;top:calc(100% - var(--raid-ocean-height));height:calc(var(--raid-ocean-height) * 1.008888889);
+  background:var(--deck-art) center / 100% 100% no-repeat;
+}
+.kt-raid-deck > span::after {
+  content:"";position:absolute;inset:0;background:var(--raid-grade) center 100% / 100% 92.17% no-repeat;
+  -webkit-mask:var(--deck-art) center / 100% 100% no-repeat;mask:var(--deck-art) center / 100% 100% no-repeat;
+}
+.kt-raid-scene:is([data-encounter="wave"],[data-encounter="rush"])[data-encounter-state="missed"] .kt-raid-deck {animation:kt-raid-deck-lift 1450ms calc(110ms + var(--raid-wave-lead,0ms)) both}
+.kt-raid-scene[data-encounter="undertow"]:is([data-encounter-state="pending"]:not([data-forecast="hint"]),[data-encounter-state="missed"]):not([data-encounter-state="missed"][data-vortex-visible]) .kt-raid-deck {animation:kt-raid-deck-draw 1400ms var(--raid-vortex-ready) both}
+.kt-raid-scene[data-encounter="undertow"][data-encounter-state="missed"][data-vortex-visible] .kt-raid-deck {animation:kt-raid-deck-heel 1600ms both}
+@keyframes kt-raid-deck-lift {
+  0%,100% {transform:none;animation-timing-function:ease-in-out}
+  39% {transform:translateY(-3.3px) rotate(-.32deg);animation-timing-function:ease-in-out}
+  74% {transform:translateY(.8px) rotate(.1deg);animation-timing-function:ease-out}
+}
+@keyframes kt-raid-deck-draw {
+  0%,100% {transform:none;animation-timing-function:ease-in-out}
+  48% {transform:translateY(1px) rotate(.28deg);animation-timing-function:ease-in-out}
+}
+@keyframes kt-raid-deck-heel {
+  0%,100% {transform:none;animation-timing-function:ease-in-out}
+  45% {transform:translateY(1.4px) rotate(.48deg);animation-timing-function:ease-in-out}
+}
+/* Visible surge before the breakers hide the sea. Only the body lunges;
+   this overlays the permanent approach already driven by the distance. */
+.kt-raid-scene[data-encounter="rush"][data-encounter-state="missed"] .kt-raid-mantle {
+  animation:kt-raid-swell 6.4s ease-in-out infinite,kt-raid-body-lunge 1740ms both;
+}
+@keyframes kt-raid-body-lunge {
+  0% {translate:0 0;scale:1;animation-timing-function:ease-out}
+  9% {translate:0 -6px;scale:.988;animation-timing-function:cubic-bezier(.48,.02,.68,.48)}
+  29% {translate:0 clamp(15px,4cqh,34px);scale:1.15;animation-timing-function:cubic-bezier(.18,.65,.35,1)}
+  64% {translate:0 clamp(12px,3.25cqh,29px);scale:1.10;animation-timing-function:ease-in-out}
+  100% {translate:0 0;scale:1}
+}
+.kt-raid-scene[data-encounter="rush"][data-encounter-state="missed"],
+.kt-sea-raid:has(> #ktRaidScene[data-encounter="rush"][data-encounter-state="missed"]) > .kt-raid-wave-front {
+  --raid-wave-lead:var(--raid-rush-wave-lead,1050ms);
+}
+.kt-raid-wave-cover,.kt-raid-wave-front {display:none;pointer-events:none;--raid-wave-run:2540ms}
+.kt-raid-scene:not([hidden]):is([data-encounter="wave"],[data-encounter="rush"])[data-encounter-state="missed"] .kt-raid-wave-cover {
+  display:block;position:absolute;inset:0;z-index:2;overflow:hidden;
+}
+/* First sheet: start behind the rail and carry all of the crest over
+   the top edge. It never reverses. The last part clears behind the front sheet. */
+.kt-raid-wave-cover > div {
+  position:absolute;inset:0 -8% auto;height:128%;
+  transform:translateY(48%);animation:kt-raid-overwash var(--raid-wave-run) var(--raid-wave-lead,0ms) both;
+}
+.kt-raid-wave-cover img,.kt-raid-wave-front img {display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+@keyframes kt-raid-overwash {
+  0% {transform:translateY(48%);opacity:1;animation-timing-function:cubic-bezier(.28,.12,.60,.80)}
+  42% {transform:translateY(-43%);opacity:1;animation-timing-function:linear}
+  60% {transform:translateY(-63%);opacity:1;animation-timing-function:linear}
+  83% {transform:translateY(-88.6%);opacity:0;animation-timing-function:linear}
+  100% {transform:translateY(-108%);opacity:0}
+}
+/* Independent second sheet: only it is in front of the table. Start the
+   inverted foam above the viewport after the rear crest fully clears it. */
+.kt-sea-raid:has(> #ktRaidScene:not([hidden]):is([data-encounter="wave"],[data-encounter="rush"])[data-encounter-state="missed"]) > .kt-raid-wave-front {
+  display:block;position:absolute;inset:0;z-index:90;overflow:hidden;
+}
+.kt-raid-wave-front > div {
+  position:absolute;inset:0 -9% auto;height:112%;
+  transform:translateY(-110%);animation:kt-raid-front-sweep var(--raid-wave-run) var(--raid-wave-lead,0ms) both;
+  /* Feather only the sheet's trail (above the falling crest). A few soft,
+     uneven tongues of spray keep the fade from reading as a flat wipe. */
+  --raid-wave-tail-mask:
+    radial-gradient(ellipse 25% 22% at 20% 31%,#0008,transparent 100%),
+    radial-gradient(ellipse 18% 22% at 52% 29%,#0007,transparent 100%),
+    radial-gradient(ellipse 25% 22% at 82% 33%,#0008,transparent 100%),
+    linear-gradient(to bottom,transparent 4%,#0000 9%,#0001 15%,#0004 23%,#0009 33%,#000d 41%,#000 49%);
+  -webkit-mask-image:var(--raid-wave-tail-mask);
+  mask-image:var(--raid-wave-tail-mask);
+}
+.kt-raid-wave-front img {transform:scaleY(-1);object-position:57% top}
+@keyframes kt-raid-front-sweep {
+  0%,46% {transform:translateY(-110%);animation-timing-function:cubic-bezier(.25,.13,.69,.70)}
+  81% {transform:translateY(52%);animation-timing-function:cubic-bezier(.32,.42,.55,1)}
+  100% {transform:translateY(105%)}
+}
+.kt-raid-scene[data-encounter-state="missed"]:is([data-encounter="wave"],[data-encounter="rush"]) .kt-raid-roller {display:none}
+.kt-raid-scene[data-encounter="undertow"]:is([data-encounter-state="pending"]:not([data-forecast="hint"]),[data-encounter-state="missed"]) .kt-raid-whirlpool {
+  /* Surface contact: same centre and distance offset as the creature. */
+  display:block;inset:auto;z-index:1;left:49%;top:calc(33.5% + var(--raid-actual-depth,var(--raid-depth,0cqh)));
+  width:min(105cqw,570px);height:auto;aspect-ratio:2.8;
+  translate:-50% -50%;background:none;mask-image:none;opacity:0;
+  animation:kt-raid-vortex-emerge 1470ms var(--raid-vortex-ready) cubic-bezier(.16,.64,.28,1) both;
+}
+.kt-raid-whirlpool img {
+  position:absolute;left:0;top:50%;display:block;
+  width:100%;height:auto;translate:0 -50%;
+  transform:scaleY(.36) rotate(0turn);animation:kt-raid-vortex-spin 5600ms linear infinite;
+  filter:brightness(.75) saturate(.76);
+}
+.kt-raid-scene[data-encounter="undertow"][data-encounter-state="missed"][data-vortex-visible] .kt-raid-whirlpool img {
+  /* Do not replace the entrance animation on the parent: a fast miss
+     can arrive while it is still counting out the dive and quiet beat. */
+  animation:kt-raid-vortex-spin 5600ms linear infinite,kt-raid-vortex-swallow 2300ms ease-out both;
+}
+/* A separate translate from the creature approach and the small mantle
+   bob. Changing the event reverses from the current pose, not a snapped
+   keyframe, so a quick counter never teleports the creature. */
+.kt-raid-scene .kt-raid-mantle {
+  translate:0 0;opacity:1;
+  transition:translate 2180ms cubic-bezier(.34,.10,.27,1),opacity 1420ms 200ms ease-out;
+}
+.kt-raid-scene[data-encounter="undertow"]:is([data-encounter-state="pending"]:not([data-forecast="hint"]),[data-encounter-state="missed"]):not([data-encounter-state="missed"][data-vortex-visible]) .kt-raid-mantle {
+  translate:0 clamp(115px,24cqh,245px);opacity:0;animation-play-state:paused;
+  transition:translate var(--raid-dive-time) cubic-bezier(.46,.05,.47,1),opacity 1230ms 650ms cubic-bezier(.46,.02,.72,.9);
+}
+.kt-raid-scene[data-encounter="undertow"][data-encounter-state="missed"][data-vortex-visible] .kt-raid-mantle {
+  transition-delay:330ms,560ms;
+}
+@keyframes kt-raid-vortex-emerge {
+  from{scale:.25;opacity:0} 44%{opacity:.96} to{scale:1;opacity:.92}
+}
+@keyframes kt-raid-vortex-spin {
+  to{transform:scaleY(.36) rotate(1turn)}
+}
+@keyframes kt-raid-vortex-swallow {
+  0%{scale:1;opacity:.92}
+  28%{scale:1.16;opacity:1}
+  66%{scale:1.07;opacity:.85}
+  100%{scale:.78;opacity:0}
+}
+@media (max-width:360px) and (max-height:650px), (max-height:520px) {
+  .kt-raid-scene[data-encounter="undertow"]:is([data-encounter-state="pending"]:not([data-forecast="hint"]),[data-encounter-state="missed"]) .kt-raid-whirlpool {
+    left:50%;top:calc(109px + min(92cqw,300px) * .28);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .kt-raid-scene .kt-raid-offshore,.kt-raid-scene .kt-raid-deck {animation:none!important;transform:none!important}
+  .kt-raid-scene[data-encounter="rush"][data-encounter-state="missed"] .kt-raid-mantle {animation:none;translate:none;scale:none}
+  .kt-sea-raid > .kt-raid-wave-front[aria-hidden] {visibility:hidden}
+  .kt-raid-scene[data-encounter="rush"][data-encounter-state="missed"] {--raid-wave-lead:var(--raid-rush-wave-reduced-lead,400ms)}
+  .kt-raid-wave-cover > div {animation:kt-raid-soft-wash 1000ms var(--raid-wave-lead,0ms) both;transform:translateY(34%);}
+  .kt-raid-whirlpool img {animation:none}
+  .kt-raid-scene[data-encounter="undertow"] {--raid-dive-time:480ms}
+  .kt-raid-scene .kt-raid-mantle {transition:opacity 360ms ease-out}
+  .kt-raid-scene[data-encounter="undertow"]:is([data-encounter-state="pending"]:not([data-forecast="hint"]),[data-encounter-state="missed"]):not([data-encounter-state="missed"][data-vortex-visible]) .kt-raid-mantle {
+    translate:none;opacity:.09;transition:opacity var(--raid-dive-time) ease-out;
+  }
+  .kt-raid-scene[data-encounter="undertow"][data-encounter-state="missed"][data-vortex-visible] .kt-raid-mantle {translate:none;opacity:1;transition-delay:0s}
+  .kt-raid-scene[data-encounter="undertow"]:is([data-encounter-state="pending"]:not([data-forecast="hint"]),[data-encounter-state="missed"]) .kt-raid-whirlpool {animation:kt-raid-soft-vortex 480ms var(--raid-vortex-ready) both}
+  .kt-raid-scene[data-encounter="undertow"][data-encounter-state="missed"][data-vortex-visible] .kt-raid-whirlpool img {animation:kt-raid-vortex-soft-swallow 1000ms both}
+  @keyframes kt-raid-soft-wash {0%,100%{opacity:0} 38%,62%{opacity:.74}}
+  @keyframes kt-raid-soft-vortex {from{opacity:0} to{opacity:.82}}
+  @keyframes kt-raid-vortex-soft-swallow {0%,56%{opacity:1} 100%{opacity:0}}
+}
+
+/* An optional find floats offshore, underneath the foreground wave. */
+.kt-raid-barrel:not([hidden]) {
+  display:block;position:absolute;z-index:1;pointer-events:none;
+  left:73%;top:36%;width:clamp(38px,14cqw,70px);
+  animation:kt-raid-barrel-arrive 560ms ease-out both;
+}
+.kt-raid-barrel > span {
+  display:block;position:relative;isolation:isolate;
+  animation:kt-raid-barrel-bob 3.8s ease-in-out infinite;
+}
+.kt-raid-barrel > span::before {
+  content:"";position:absolute;z-index:-1;inset:auto -19% -5%;height:37%;
+  background:radial-gradient(ellipse,#88b2b54d 11%,#63989c26 37%,transparent 67%);
+}
+.kt-raid-barrel img {display:block;width:100%;height:auto;filter:saturate(.82) brightness(.9)}
+.kt-raid-barrel[data-state="great"] {animation:kt-raid-barrel-haul 880ms ease-in both}
+.kt-raid-barrel[data-state="great"] > span {animation:none}
+@keyframes kt-raid-barrel-arrive {from{translate:15px -2px;opacity:0}to{translate:0;opacity:1}}
+@keyframes kt-raid-barrel-bob {0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+@keyframes kt-raid-barrel-haul {0%{opacity:1}35%{translate:0 -9px;opacity:1}100%{translate:13px 37px;scale:1.16;opacity:0}}
+@media (prefers-reduced-motion:reduce) {
+  .kt-raid-barrel:not([hidden]),.kt-raid-barrel > span {animation:none}
+  .kt-raid-barrel[data-state="great"] {visibility:hidden}
+}
+@media (max-width:360px) {
+  /* Clear the wider field plate in the compact layout. */
+  .kt-raid-barrel:not([hidden]) {left:auto;right:9px;top:33%;width:clamp(36px,13.5cqw,48px)}
+}
+
+.kt-raid-barrel[data-state="swept"] {
+  animation:kt-raid-barrel-swept 720ms calc(510ms + var(--raid-wave-lead,0ms)) ease-in both;
+}
+.kt-raid-barrel[data-state="swept"][data-swept-by="undertow"] {animation:none}
+.kt-raid-scene[data-vortex-visible] .kt-raid-barrel[data-state="swept"][data-swept-by="undertow"] {
+  animation:kt-raid-barrel-sunk 700ms 130ms ease-in both;
+}
+.kt-raid-barrel[data-state="swept"] > span {animation:none}
+@keyframes kt-raid-barrel-swept {from{opacity:1}to{translate:48px -34px;rotate:35deg;opacity:0}}
+@keyframes kt-raid-barrel-sunk {from{opacity:1}to{translate:-21cqw 13px;scale:.38;rotate:-58deg;opacity:0}}
+@media (prefers-reduced-motion:reduce) {
+  .kt-raid-barrel[data-state="swept"] {visibility:hidden}
+}

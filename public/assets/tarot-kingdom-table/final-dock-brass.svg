@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 452 145">
+  <defs>
+    <linearGradient id="face" x2=".11" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#62432a"/>
+      <stop offset=".35" stop-color="#493020"/>
+      <stop offset=".75" stop-color="#3b261a"/>
+      <stop offset="1" stop-color="#4a3120"/>
+    </linearGradient>
+    <linearGradient id="alloy" x2="0" y2="1">
+      <stop stop-color="#f1c185"/>
+      <stop offset=".2" stop-color="#bd8a50"/>
+      <stop offset=".51" stop-color="#a26c3b"/>
+      <stop offset=".79" stop-color="#8e562d"/>
+      <stop offset="1" stop-color="#bd8954"/>
+    </linearGradient>
+    <linearGradient id="stud" x2=".2" y2="1">
+      <stop stop-color="#b28450"/>
+      <stop offset=".34" stop-color="#684323"/>
+      <stop offset="1" stop-color="#3b2113"/>
+    </linearGradient>
+    <radialGradient id="patina" cx=".43" cy="0" r=".84">
+      <stop stop-color="#cf9d68" stop-opacity=".14"/>
+      <stop offset=".61" stop-color="#553823" stop-opacity="0"/>
+      <stop offset="1" stop-color="#1b1009" stop-opacity=".44"/>
+    </radialGradient>
+    <pattern id="wear" width="127" height="73" patternUnits="userSpaceOnUse">
+      <path d="M18 12l12-1m27 14 6 1m22-10 18 1M4 46h8m30-6 15-1M11 65l22-1m45-9 8 1m16 13 11-1" stroke="#efbc80" stroke-opacity=".13" stroke-width=".55"/>
+      <path d="M34 24h17m24 14 24 1M0 33l13-1m46 23 10-1m18-43 8 1m22 39 10 1" stroke="#180d06" stroke-opacity=".25" stroke-width=".7"/>
+    </pattern>
+    <path id="plate" d="M2 21 20 2h412l18 19v103l-18 19H20L2 124Z"/>
+    <g id="bolt">
+      <circle cy="1" r="5.9" fill="#231209"/>
+      <circle r="5.4" fill="url(#stud)" stroke="url(#alloy)" stroke-width="1.1"/>
+      <path d="m-2.5 1.6 4.8-3" stroke="#1d1009" stroke-width="1.65" stroke-linecap="round"/>
+      <path d="m-2.3 2 4.8-3" stroke="#e0ae70" stroke-width=".72"/>
+    </g>
+    <g id="rule" fill="#ae7845">
+      <path d="M61 40h103" fill="none" stroke="#a77142" stroke-width="1"/>
+      <path d="m58 40 3-3 3 3-3 3zm103 0 3-3 3 3-3 3z"/>
+    </g>
+  </defs>
+  <use href="#plate" fill="url(#face)" stroke="#4d2e1b" stroke-width="4"/>
+  <use href="#plate" fill="url(#patina)"/>
+  <use href="#plate" fill="url(#wear)"/>
+  <path d="M6 22 22 6h408l16 16v101l-16 16H22L6 123Z" fill="none" stroke="url(#alloy)" stroke-width="2.3"/>
+  <path d="M10 23 24 10h404l14 13v99l-14 13H24l-14-13Z" fill="none" stroke="#d5a367" stroke-opacity=".61"/>
+  <path d="M10 122 24 135h404l14-13" fill="none" stroke="#784b29"/>
+  <path d="M9 21 22 7h408l13 14" fill="none" stroke="#ffcf8b" stroke-opacity=".58"/>
+  <use href="#rule"/>
+  <use href="#rule" transform="translate(227)"/>
+  <use href="#bolt" x="23" y="23"/>
+  <use href="#bolt" x="429" y="23"/>
+  <use href="#bolt" x="23" y="121"/>
+  <use href="#bolt" x="429" y="121"/>
+</svg>

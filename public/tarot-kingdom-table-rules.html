@@ -1,4 +1,250 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#24130d"><title>タロットキングダム 移転のお知らせ</title>
-<style>body { margin: 0; padding: 24px; background: #24130d; color: #fff0d7; font: 16px/1.8 system-ui, sans-serif; } main { box-sizing: border-box; max-width: 560px; margin: 10vh auto; padding: 24px; border: 1px solid #b18b4a; border-radius: 16px; background: #18110c; } h1 { font-size: clamp(22px, 6vw, 30px); line-height: 1.5; } a { display: inline-block; box-sizing: border-box; max-width: 100%; padding: 12px 18px; border: 1px solid #e5c386; border-radius: 8px; color: #ffe3a8; overflow-wrap: anywhere; } small { display: block; margin-top: 20px; }</style>
-</head><body><main><p>TAROT KINGDOM</p><h1>卓上戦は独立サイトへ移転しました</h1><p>新しいサイトで、友人とのオンライン対戦とレートに合わせたCPU対戦を遊べます。オンライン対戦は新サイトでログインして参加してください。</p><p><a data-table-language-link href="https://tarot-kingdom-online.bar-troy2011.chatgpt.site/tarot-kingdom-table-rules.html">新しい説明書を開く</a></p><small>トロイ内の冒険・戦闘ゲームは引き続きトロイから遊べます。</small></main><script type="module" src="/tabletop-v65/js/kingdomTable/audioCreditsLocale.js?v=1"></script></body></html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#24130d">
+<title>卓上戦のルール — タロットキングダム</title>
+<link rel="stylesheet" href="css/tarot-kingdom-table-victory-v1.css?v=matte-controls-v2-rail-b-approved-v2-arcana-shapes-v2-unframed-cues-v1-pass-display-v1-frameless-ability-v1-settings-helm-v1-kraken-storm-v2-persistent-pass-v1-title-fit-v1-bundle-v160">
+<link rel="stylesheet" href="css/tarot-tavern-preview.css?v=menu-pages-v1">
+<link rel="stylesheet" href="css/tarot-kingdom-rules.css?v=illustrated-index-v1">
+<link rel="stylesheet" href="css/kt-screen-transition.css?v=2-bundle-v160">
+</head>
+<body class="kt-tavern-theme kt-tavern-rules">
+<main class="nv-rules">
+  <header class="nv-rules-head">
+    <a class="nv-rules-back" href="tarot-kingdom-table.html" aria-label="戻る"></a>
+    <img class="nv-page-helm" src="assets/tarot-kingdom-table/nassau-preview/tavern-helm.webp" alt="" decoding="async">
+    <h1>卓上戦のルール</h1>
+  </header>
+  <p class="nv-rules-lead">78枚のタロットで、先に手札を出し切った人が勝ちです。手札は各自8枚から始めます。</p>
+  <nav aria-label="ルールの章">
+    <ol class="nv-rule-index">
+      <li><a class="nv-rule-link" href="#reply" data-rule="reply"><span class="nv-rule-no">1</span><span>札の返し方</span></a></li>
+      <li><a class="nv-rule-link" href="#roles" data-rule="roles"><span class="nv-rule-no">2</span><span>5枚役と札の奪い方</span></a></li>
+      <li><a class="nv-rule-link" href="#numbers" data-rule="numbers"><span class="nv-rule-no">3</span><span>数字の効果</span></a></li>
+      <li><a class="nv-rule-link" href="#majors" data-rule="majors"><span class="nv-rule-no">4</span><span>大札の専用条件</span></a></li>
+      <li><a class="nv-rule-link" href="#opening" data-rule="opening"><span class="nv-rule-no">5</span><span>初手が出せないとき</span></a></li>
+      <li><a class="nv-rule-link" href="#chips" data-rule="chips"><span class="nv-rule-no">6</span><span>チップとĐ</span></a></li>
+      <li><a class="nv-rule-link" href="#eight" data-rule="eight"><span class="nv-rule-no">7</span><span>ピース・オブ・エイト</span></a></li>
+      <li><a class="nv-rule-link" href="#leave" data-rule="leave"><span class="nv-rule-no">8</span><span>CPU戦を途中で終了する</span></a></li>
+      <li><a class="nv-rule-link" href="#hand" data-rule="hand"><span class="nv-rule-no">9</span><span>手札の表示と並べ替え</span></a></li>
+    </ol>
+  </nav>
+  <p class="nv-rules-foot"><a href="tarot-kingdom-tutorial.html">チュートリアルで遊んで覚える</a></p>
+</main>
+  <dialog id="reply" class="nv-rule-sheet" aria-labelledby="reply-title">
+    <header class="nv-rule-sheet-head">
+      <button type="button" class="nv-rule-close" data-rule-close aria-label="章の一覧へ戻る"></button>
+      <p class="nv-rule-sheet-no">第1章</p>
+      <h2 id="reply-title">札の返し方</h2>
+    </header>
+    <div class="nv-rule-body" tabindex="0" data-shared-rule="reply">
+                <ul>
+            <li>通常は同じ数字を1〜3枚、場と同じ枚数で出します。場より強い数字で返します。</li>
+            <li><strong>同じ数字の小札は、火↔水・風↔地で互いに返せます。</strong>ワンド（火・赤）とカップ（水・青）、ソード（風・黄）とペンタクル（地・緑）が反発します。複数枚でも、場札と出す札の間に反発する組が1組あれば返せます。同じ数字の「火＋水」と「風＋地」は、互いに返せません。</li>
+            <li>同数字の大札入りの組は、スートを問わず返せます。小札だけの組で、大札入りの同数字には返せません。ロックや8の制限、大札の専用条件は満たす必要があります。</li>
+            <li>通常は数字が大きい方が強く、Aは小札で一番強い札です。Aは大札1・15とは別の数字です。通常時、小札Aの1枚場には同じスート色の大札16〜19で返せます（ソードA→16、カップA→17、ペンタクルA→18、ワンドA→19）。</li>
+            <li>11バック中は数字が小さい方が強くなります。同数字の反発と、大札の優先は変わりません。</li>
+            <li>出せる札があってもパスできます。新しい札が出ると全員のパスが解除されます。手番を飛ばされた人はパス扱いになりません。最後に出した人以外が全員パスすると場が流れ、その人が次の親になります。</li>
+            <li>場を流したら、場の小札は出した人の墓地へ。奪った小札も、元の出し手の墓地に置きます。大札と除外札は別に置き、11バック・スートのロック・8カットは解除します。</li>
+            <li>場に札があり、自分の手札が場札の枚数より少ないときは自動でパスします。同じ枚数なら自動パスしません。</li>
+          </ul>
+    </div>
+    <footer class="nv-rule-sheet-foot">
+      <a class="nv-rule-step nv-rule-next" href="#roles" data-rule="roles" data-rule-step>5枚役と札の奪い方 ›</a>
+    </footer>
+  </dialog>
+
+  <dialog id="roles" class="nv-rule-sheet" aria-labelledby="roles-title">
+    <header class="nv-rule-sheet-head">
+      <button type="button" class="nv-rule-close" data-rule-close aria-label="章の一覧へ戻る"></button>
+      <p class="nv-rule-sheet-no">第2章</p>
+      <h2 id="roles-title">5枚役と札の奪い方</h2>
+    </header>
+    <div class="nv-rule-body" tabindex="0" data-shared-rule="roles">
+                <p>強さは「チップとĐ」の表の下にいくほど上です。ロイヤルは同じスートの11・12・13・14・A。</p>
+                <h3 id="fool">愚者（0）の使い方</h3>
+                <p>愚者はジョーカー。5枚役では、足りない数字の代わりになります。スート（色）は足せません。</p>
+                <p>入れる数字が複数あるときは、いちばん強い役になる数字を使います。たとえば4・5・6・7＋愚者は、3ではなく8を使い、4〜8のストレートになります。</p>
+                <h3>同じ5枚役の比べ方</h3>
+                <ol><li>まず数字の強さを比べます。数字まで同じで片方だけ愚者を使っている場合は、愚者なしが勝ちます。</li><li>それでも同点なら、双方のハイカード（一番上の数字）の色だけを比べます。火と水、または風と地なら返せます。3〜7のストレートなら7同士、A〜5なら5同士です。奪った札も役の一部です。</li></ol>
+                <details><summary>役ごとに見る数字</summary><ul><li>ストレート系：並びの最後の数字。</li><li>フルハウス：3枚側、同じなら2枚側。</li><li>フォーカード：4枚側、同じなら残り1枚。</li><li>ファイブカード：5枚がそろった数字。</li><li>フラッシュ・ザ・ワールド：大きい数字から順に比較。</li></ul></details>
+          <ul>
+            <li>小札A4枚に愚者（0）・魔術師（1）・悪魔（15）のいずれかを足すとファイブカード。魔術師と組むときはAを1として数えます。それ以外の5枚目ならフォーカード。</li>
+            <li>5枚役の場には、より強い役か、役・数字・愚者の有無まで同じでハイカードの色が反発する役で返します。通常出しの場へ、手札だけの5枚役を重ねることはできません。</li>
+            <li id="call">中央の札が1枚なら、手札4枚と合わせて5枚役を作ることで奪えます。白札を奪えるのは、21（世界）を含む白札5枚で「ザ・ワールド」を作るときだけ。奪うと、8カット・11バック・色の固定が解除されます。</li>
+            <li>中央と同じ数字が手札にあると、中央の札を奪ってストレートは作れません。中央と同じ色が手札に5枚以上あるときや、中央の札が一番大きい数字になるときは、奪ってフラッシュを作れません。</li>
+            <li>Aを1として使える連続はA・2・3・4・5だけです。大札5枚もフラッシュになり、世界21を含む大札5枚はザ・ワールドになります。</li>
+          </ul>
+    </div>
+    <footer class="nv-rule-sheet-foot">
+      <a class="nv-rule-step" href="#reply" data-rule="reply" data-rule-step>‹ 札の返し方</a>
+      <a class="nv-rule-step nv-rule-next" href="#numbers" data-rule="numbers" data-rule-step>数字の効果 ›</a>
+    </footer>
+  </dialog>
+
+  <dialog id="numbers" class="nv-rule-sheet" aria-labelledby="numbers-title">
+    <header class="nv-rule-sheet-head">
+      <button type="button" class="nv-rule-close" data-rule-close aria-label="章の一覧へ戻る"></button>
+      <p class="nv-rule-sheet-no">第3章</p>
+      <h2 id="numbers-title">数字の効果</h2>
+    </header>
+    <div class="nv-rule-body" tabindex="0" data-shared-rule="numbers">
+                <p>札の効果は5枚役（札を奪って作る場合も）では発動しません。手札を出し切ったときは先に上がりを確定します。</p>
+          <ul>
+            <li>5：小札の5は1枚につき1席、大札5・法王の「ダブルグロッグ」は2席ぶん、手番を飛ばします。</li>
+            <li>8カット（小札8）：1枚ならその8を奪って5枚役を作るか、パスするだけ。手札が3枚以下なら自動でパスします。2枚以上なら即座に場を流します。</li>
+            <li>11バック（小札11）：数字の強弱を反転します。もう一度11を出すか場が流れると解除します。役の順位は反転しません。</li>
+            <li>小札12・バニッシュ：全員がパスしたら手札1枚を除外できる。最後の1枚なら上がり。切札は付かない。</li>
+            <li>小札13・14：同じスートの1枚場へ出すと、そのスートでロックします。大札14を出すか、中央の札を奪うか、場が流れると解除されます。</li>
+          </ul>
+    </div>
+    <footer class="nv-rule-sheet-foot">
+      <a class="nv-rule-step" href="#roles" data-rule="roles" data-rule-step>‹ 5枚役と札の奪い方</a>
+      <a class="nv-rule-step nv-rule-next" href="#majors" data-rule="majors" data-rule-step>大札の専用条件 ›</a>
+    </footer>
+  </dialog>
+
+  <dialog id="majors" class="nv-rule-sheet" aria-labelledby="majors-title">
+    <header class="nv-rule-sheet-head">
+      <button type="button" class="nv-rule-close" data-rule-close aria-label="章の一覧へ戻る"></button>
+      <p class="nv-rule-sheet-no">第4章</p>
+      <h2 id="majors-title">大札の専用条件</h2>
+    </header>
+    <div class="nv-rule-body" tabindex="0" data-shared-rule="majors">
+                <p>札の効果は5枚役（札を奪って作る場合も）では発動しません。手札を出し切ったときは先に上がりを確定します。</p>
+          <ul>
+            <li>1：数字は1で、ワンド・カップ・ペンタクル・ソードの全スートを持ちます。</li>
+            <li>5・法王「ダブルグロッグ」：通常出しで次の2席を飛ばします。一緒に出した小札の5は、1枚につきさらに1席を飛ばします。</li>
+            <li>例：4人がA→B→C→Dの順で誰もパスしていないとき、Aが法王を1枚出すと、BとCを飛ばしてDの手番です。</li>
+            <li>8・力（マイティ・カット）：場を確実に流す。</li>
+            <li>10・運命の輪：専用効果なし。</li>
+            <li>11・正義：11バックを切り替える。解除ならパイレーツ・コード＋1Đ。手番順は変わらない。</li>
+            <li>12・吊るされた男：全員がパスしたら、手札1枚を手札最少の相手へ渡せる。同数なら手番順で近い相手。最後の1枚なら上がり。切札は付かない。</li>
+            <li>13・死神（ザ・リーピング）：死神を含む札を通常出しして場を流すと、各相手は一番強い札を1枚捨てます（白札も対象）。11バック中は強弱が逆です。手札が1枚の相手は捨てません。</li>
+            <li>14・節制「クリスニング」：通常出しで、スートのロック・11バック・審判の回収待ちをすべて解除します。場の札は流しません。解除した効果が1つ以上なら合計＋1Đ、何も解除しなければ加点なし。8カット中には出せません。</li>
+            <li>例：カップのロック中、場のカップ13に節制14を出すと、ロックが解けて＋1Đ。次の人は、カップ以外の札でも返せます。</li>
+            <li>15・悪魔：通常時は小札Aに負けますが、11バック中は小札Aの1枚場に返せます。他の札との強弱は通常どおり数字で比べます。交換効果「デッドマンズ・チェスト」は、悪魔で場を流すと、全員が渡す手札を1枚選ぶか見送ります。2人以上が選んだら、手番順で次の参加者へ同時に札を渡します。見送った相手に蓄積Đがあれば、そこから1Đずつ得ます。空の場にも出せます。カリーニングの＋1Đは付きません。 <span data-app-only>オンラインの対人戦は全員共通の60秒で、時間切れは見送りです。</span></li>
+            <li>16〜19：16はソード、17はカップ、18はペンタクル、19はワンドの1枚場へ、数字の強弱を満たして出します。同じスートの小札Aにも返せます。11バック中は数字の強弱が逆なので、Aに16〜19は出せません。</li>
+            <li>20：数字の強弱を逆にします。次に場を流した人は、手札が7枚以下なら、他の人の墓地から小札を1枚回収できます。</li>
+            <li>21・世界（ワールドエンド）：大札1枚の場へ出すと即座に場を流します。11バック中は出せません。</li>
+            <li>16〜19・21は通常、場が空のときの最初の札としては出せません。ただし、最後の1枚なら空の場に出して上がれます。</li>
+            <li>カリーニング：大札16〜21で自分が場を流すと＋1Đ。世界の即流しも対象。初めにめくった札と、直接上がる札は対象外。</li>
+            <li>大アルカナ0〜21はすべて、最後の1枚として合法に出して上がると「切札」で<strong>＋1Đ</strong>です。場が空でも場札があっても対象です。場札がある場合は、対応スート・数字の強弱・ロックなどの条件を満たす必要があります。</li>
+            <li>切札のボーナスは合計1Đです。複数枚をまとめて出す場合や、5枚役（札を奪って作る場合も）に含めて出す場合は対象外です。</li>
+          </ul>
+    </div>
+    <footer class="nv-rule-sheet-foot">
+      <a class="nv-rule-step" href="#numbers" data-rule="numbers" data-rule-step>‹ 数字の効果</a>
+      <a class="nv-rule-step nv-rule-next" href="#opening" data-rule="opening" data-rule-step>初手が出せないとき ›</a>
+    </footer>
+  </dialog>
+
+  <dialog id="opening" class="nv-rule-sheet" aria-labelledby="opening-title">
+    <header class="nv-rule-sheet-head">
+      <button type="button" class="nv-rule-close" data-rule-close aria-label="章の一覧へ戻る"></button>
+      <p class="nv-rule-sheet-no">第5章</p>
+      <h2 id="opening-title">初手が出せないとき</h2>
+    </header>
+    <div class="nv-rule-body" tabindex="0" data-shared-rule="opening">
+                <p>親から順に1枚ずつ、各自8枚になるまで配ります。配札上がりがなければ山札から1枚めくって場に置き、親から始めます。めくった5で手番は飛びません。</p>
+                <p>場が空の親はパスできません。手札が8枚未満で山札があれば1枚引けます。まだ出せなければ次の人へ親を渡します。全員が出せず引くこともできない場合、その局は引き分けです。</p>
+    </div>
+    <footer class="nv-rule-sheet-foot">
+      <a class="nv-rule-step" href="#majors" data-rule="majors" data-rule-step>‹ 大札の専用条件</a>
+      <a class="nv-rule-step nv-rule-next" href="#chips" data-rule="chips" data-rule-step>チップとĐ ›</a>
+    </footer>
+  </dialog>
+
+  <dialog id="chips" class="nv-rule-sheet" aria-labelledby="chips-title">
+    <header class="nv-rule-sheet-head">
+      <button type="button" class="nv-rule-close" data-rule-close aria-label="章の一覧へ戻る"></button>
+      <p class="nv-rule-sheet-no">第6章</p>
+      <h2 id="chips-title">チップとĐ</h2>
+    </header>
+    <div class="nv-rule-body" tabindex="0" data-shared-rule="chips">
+                <p>各自1000点から。Đ（ダブロン）は得点の倍率。役などで1Đを得るごとに、持ち点から10点をプールチップとして置きます。上がった人が、通常の得点とは別に全員分を回収します。</p>
+          <table class="kt-han">
+            <caption>5枚役で場を流すと増えるĐ</caption>
+            <tbody>
+              <tr><th scope="row">ストレート</th><td>2Đ</td></tr>
+              <tr><th scope="row">フラッシュ</th><td>2Đ</td></tr>
+              <tr><th scope="row">フルハウス</th><td>3Đ</td></tr>
+              <tr><th scope="row">フォーカード</th><td>4Đ</td></tr>
+              <tr><th scope="row">ザ・ワールド</th><td>5Đ</td></tr>
+              <tr><th scope="row">ファイブカード</th><td>8Đ</td></tr>
+              <tr><th scope="row">ストレートフラッシュ</th><td>8Đ</td></tr>
+              <tr><th scope="row">ロイヤルストレートフラッシュ</th><td>12Đ</td></tr>
+            </tbody>
+          </table>
+          <p>上がり・親・切札はそれぞれ＋1Đ。5枚役で上がるとフルセイル＋1Đ（札を奪って作る場合も対象）。札を奪って役を作ると表より−1Đ。ただしフルハウスは使う4枚で待ちを数え、1種類待ちは2Đ、2種類待ちは1Đ。</p>
+          <p>カリーニングは＋1Đ。大札11「正義」で11バックを解除したときは「パイレーツ・コード」で＋1Đ、節制14で効果を解除したときは「クリスニング」で＋1Đです。</p>
+          <p>同じ数字を3枚まとめて通常出しするたびに「スリーカード」で＋1Đ。その3枚で上がる場合も付きます。5枚役（札を奪って作る場合も）には付きません。</p>
+          <p>ブロードサイド：同じ局で5枚役を2回出すと＋3Đ。札を奪って作った役も、あとで上の役で返された手も数えます。同じ試合の別の局で同じ人が再び達成すると、ダブルブロードサイド＋6Đ（＋3の代わり）。</p>
+          <p>ノー・クォーター：出せる機会があった相手を一度も札を出させずにその局で勝つと、勝者の役記録に1回加わります。該当する相手だけ支払いが＋1Đ。プランダー＆バーンは他の全員のチップを0にした記録で、加点なし。</p>
+          <p>負けた人の支払いは「残った手札の枚数 × Đ × 10枚」。Đは上がった人のĐに、自分が残した小札Aの枚数を足します。親が負けると自分の支払いにさらに1Đを足します。持っているチップより多くは払いません。</p>
+          <p>4人なら4局、3人なら3局です。親が上がると親を続け、同じ局を繰り返します（連荘）。誰かのチップが0になるか、全局を終えると終了。連荘が続いても局数の2倍の回数で終わります。最後にチップが多い人が勝ちです。</p>
+    </div>
+    <footer class="nv-rule-sheet-foot">
+      <a class="nv-rule-step" href="#opening" data-rule="opening" data-rule-step>‹ 初手が出せないとき</a>
+      <a class="nv-rule-step nv-rule-next" href="#eight" data-rule="eight" data-rule-step>ピース・オブ・エイト ›</a>
+    </footer>
+  </dialog>
+
+  <dialog id="eight" class="nv-rule-sheet" aria-labelledby="eight-title">
+    <header class="nv-rule-sheet-head">
+      <button type="button" class="nv-rule-close" data-rule-close aria-label="章の一覧へ戻る"></button>
+      <p class="nv-rule-sheet-no">第7章</p>
+      <h2 id="eight-title">ピース・オブ・エイト（Piece of Eight）</h2>
+    </header>
+    <div class="nv-rule-body" tabindex="0" data-shared-rule="eight">
+          <p>毎局、最初に配られた手札8枚が、数字の重複なしですべて偶数またはすべて奇数なら、場札をめくる前にその人の上がりです。</p>
+          <p>0は偶数、Aは奇数。数字の区分は通常ルールと同じで、小札Aと大札1・15は別の数字として扱います。同じ数字の大札・小札や、スート違いの小札があれば成立しません。</p>
+          <p>複数人が成立したときは親からの手番順で優先します。</p>
+          <p>配札上がりは合計5Đ、親なら6Đです。上がり1Đはこの5Đに含み、切札加算はありません。敗者の残ったAや親による支払い加算は通常どおりです。</p>
+          <p>途中で引いた札や回収した札で条件を満たしても配札上がりにはなりません。</p>
+    </div>
+    <footer class="nv-rule-sheet-foot">
+      <span></span>
+      <a class="nv-rule-step" href="#chips" data-rule="chips" data-rule-step>‹ チップとĐ</a>
+      <a class="nv-rule-step nv-rule-next" href="#leave" data-rule="leave" data-rule-step>CPU戦を途中で終了する ›</a>
+    </footer>
+  </dialog>
+
+  <dialog id="leave" class="nv-rule-sheet" aria-labelledby="leave-title">
+    <header class="nv-rule-sheet-head">
+      <button type="button" class="nv-rule-close" data-rule-close aria-label="章の一覧へ戻る"></button>
+      <p class="nv-rule-sheet-no">第8章</p>
+      <h2 id="leave-title">CPU戦を途中で終了する</h2>
+    </header>
+    <div class="nv-rule-body" tabindex="0">
+                <p>レートはレート対象の対戦が終わったとき、最終順位に応じて変動します。CPU練習・CPUレート戦に手番の時間制限はありません。対人戦の手番は通常60秒です。時間切れや離席中はCPUが代行しますが、対戦中に再接続すると同じ席に戻れます。</p>
+          <p>対戦画面の「CPU戦を終了」から降参して退出できます。CPUレート戦はCPU全員への敗北としてレートを更新し、対戦数を1増やします。退出後は友人の部屋を作成・参加できます。練習は「練習を終了」からレート変動なしで戻れます。友人がいる対戦は途中退出できず、離席中はCPUが代行します。</p>
+    </div>
+    <footer class="nv-rule-sheet-foot">
+      <a class="nv-rule-step" href="#eight" data-rule="eight" data-rule-step>‹ ピース・オブ・エイト</a>
+      <a class="nv-rule-step nv-rule-next" href="#hand" data-rule="hand" data-rule-step>手札の表示と並べ替え ›</a>
+    </footer>
+  </dialog>
+
+  <dialog id="hand" class="nv-rule-sheet" aria-labelledby="hand-title">
+    <header class="nv-rule-sheet-head">
+      <button type="button" class="nv-rule-close" data-rule-close aria-label="章の一覧へ戻る"></button>
+      <p class="nv-rule-sheet-no">第9章</p>
+      <h2 id="hand-title">手札の表示と並べ替え</h2>
+    </header>
+    <div class="nv-rule-body" tabindex="0">
+                <p>数字と枠はワンド赤、カップ青、ペンタクル緑、ソード黄、大札は白。大札1は4色、16〜19は対応スート色を組み合わせます。手札は大・小を混ぜた数字順で、「並べ替え」からドラッグや左右ボタンで移動できます。「数字順」で元に戻せます。</p>
+          <p>墓地から回収する間は、画面上部の現在の手札を見ながら候補を選べます。手札はタップで拡大でき、墓地の候補だけが回収の対象です。候補をスクロールしても手札は表示されたままです。</p>
+          <p>場の札は出した順に積み重なり、いちばん上の組が現在の場札です。「墓地」では、場が流れた後の小札を出した人ごとに、大札を除外札として確認できます。ザ・リーピングで捨てた札は、捨てた人の墓地に入ります。審判の「リザレクション」で回収できるのは小札だけです。練習では閲覧中の進行を止めます。オンラインでは墓地を見ていても対戦と手番の制限時間は進みます。札を押すと絵を拡大できます。</p>
+          <p>チップは1試合だけの持ち点です。Gや景品とは関係ありません。オンラインでは勝敗・レートをサーバーへ保存します。</p>
+    </div>
+    <footer class="nv-rule-sheet-foot">
+      <a class="nv-rule-step" href="#leave" data-rule="leave" data-rule-step>‹ CPU戦を途中で終了する</a>
+      <span></span>
+    </footer>
+  </dialog>
+<script type="module" src="js/kingdomTable/rulesBook.js?v=shared-rulebook-take-v1"></script>
+</body>
+</html>

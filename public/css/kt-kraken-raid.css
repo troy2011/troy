@@ -1,0 +1,834 @@
+.kt-raid-entry {padding: 12px 6.7% 20px;background:#1b0d07}
+.kt-raid-entry button {
+  cursor:pointer;display:grid;width:100%;min-height:52px;gap:2px;padding:9px 16px;border:1px solid #8a785a;border-radius:7px;
+  color:#fff3d7;background:linear-gradient(115deg,#17282ae8,#101e28e0),url("../assets/tarot-kingdom-table/role-ship-v1/role-ocean-backdrop-v1.webp") center 55%/cover;
+  text-align:left;box-shadow:inset 0 0 0 2px #091418,0 4px 12px #0a0403;
+}
+.kt-raid-entry small,.kt-raid-hero p {color:#c3cabb;font-size:11px;font-weight:800;letter-spacing:.1em}
+.kt-raid-entry strong {font-size:17px}
+.kt-raid-dialog {
+  width:min(420px,calc(100% - 28px));padding:0;max-height:calc(100dvh - 28px);
+  background:#111b20;color:#fff3d7;border:1px solid #9c835b;border-radius:12px;box-shadow:0 16px 60px #06090c;
+}
+.kt-raid-dialog::backdrop {background:#05080ddb}
+.kt-raid-hero {
+  display:grid;align-content:end;min-height:158px;padding:18px 20px;
+  background:linear-gradient(0deg,#111b20 0%,#111b2024 85%),url("../assets/tarot-kingdom-table/legend-kraken/16-kraken-three-arms-battle.png") center 36%/cover;
+}
+.kt-raid-hero p,.kt-raid-hero h2,.kt-raid-body p,.kt-raid-body h3 {margin:0}
+.kt-raid-hero h2 {font-size:26px;font-weight:900;line-height:1.25}
+.kt-raid-body {display:grid;gap:10px;padding:0 18px 18px}
+.kt-raid-body #ktRaidStatus {font-size:13px;color:#f7dfaa;font-weight:800}
+.kt-raid-rules,.kt-raid-body #ktRaidOwn {font-size:13px;color:#dbd6c8}
+.kt-raid-body #ktRaidOwn:empty {display:none}
+.kt-raid-dialog meter,.kt-raid-hud meter {display:block;width:100%;height:10px;accent-color:#d79757}
+.kt-raid-board {border-top:1px solid #485356;padding-top:10px}
+.kt-raid-board h3 {font-size:13px}
+.kt-raid-board ol {margin:4px 0 0;padding:0 0 0 26px;font-size:13px;max-height:9em;overflow:auto}
+.kt-raid-board li {padding:3px 0;border-bottom:1px solid #ffffff14;overflow-wrap:anywhere}
+.kt-raid-board .kt-raid-empty {list-style:none}
+.kt-raid-board li b {float:right;margin-left:8px;color:#f7dfaa;font-variant-numeric:tabular-nums}
+body:has(.kt-app.kt-sea-raid > #ktTable:not([hidden])) {overflow-x:clip}
+.kt-app.kt-sea-raid:has(> #ktTable:not([hidden])) {
+  background:#102331;
+  left:var(--raid-camera-x,0px);top:var(--raid-camera-y,0px);
+}
+.kt-raid-scene {
+  position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;container-type:size;
+  --raid-ocean-height:108%;
+  --raid-grade:linear-gradient(#10203112 0%,#0a1a2852 47%,#160b0750 100%);
+  background:#102331;
+}
+.kt-raid-offshore {
+  position:absolute;inset:0;isolation:isolate;
+  background:var(--raid-grade),
+    #102331 url("../assets/tarot-kingdom-table/kraken-raid-v1/ocean-backdrop.webp") center bottom / 100% var(--raid-ocean-height) no-repeat;
+}
+/* This second exposure of the SAME sea is perfectly registered with the
+   background. Only the water in front of the painted wave crest is visible;
+   its feathered crest lets the actual ocean texture veil the submerged edge.
+   Move only the overlap toward the ship; both copies of the sea stay aligned. */
+.kt-raid-offshore::after {
+  content:"";position:absolute;inset:0;pointer-events:none;background:inherit;
+  -webkit-mask:url("../assets/tarot-kingdom-table/kraken-raid-v1/foreground-water-mask.svg?v=5") center calc(100% + var(--raid-actual-depth,var(--raid-depth,0cqh))) / 100% var(--raid-ocean-height) no-repeat;
+  mask:url("../assets/tarot-kingdom-table/kraken-raid-v1/foreground-water-mask.svg?v=5") center calc(100% + var(--raid-actual-depth,var(--raid-depth,0cqh))) / 100% var(--raid-ocean-height) no-repeat;
+  transition:mask-position 1250ms cubic-bezier(.22,.61,.36,1);
+}
+.kt-raid-creature {
+  /* Owner's editor selection. Bottom edge is 33.5% down the sea scene. */
+  position:absolute;left:49%;bottom:66.5%;width:124%;
+  transform:translate(-50%,var(--raid-actual-depth,var(--raid-depth,0cqh))) scale(var(--raid-actual-size,var(--raid-approach,1)));transform-origin:50% 100%;
+  transition:transform 1250ms cubic-bezier(.22,.61,.36,1);
+}
+.kt-raid-scene[data-approach="1"]{--raid-approach:.62;--raid-depth:-5.5cqh}
+.kt-raid-scene[data-approach="2"]{--raid-approach:.76;--raid-depth:-3.6cqh}
+.kt-raid-scene[data-approach="3"]{--raid-approach:.90;--raid-depth:-1.7cqh}
+.kt-raid-scene[data-approach="4"]{--raid-approach:1.025;--raid-depth:.25cqh}
+.kt-raid-scene[data-approach="5"]{--raid-approach:1.13;--raid-depth:2.4cqh}
+/* The extra approach can be turned back without moving the ocean artwork. */
+.kt-raid-scene[data-surge="approaching"][data-approach="2"]{--raid-approach:.90;--raid-depth:-1.7cqh}
+.kt-raid-scene[data-surge="approaching"][data-approach="3"]{--raid-approach:1.025;--raid-depth:.25cqh}
+.kt-raid-scene[data-surge="approaching"][data-approach="4"]{--raid-approach:1.13;--raid-depth:2.4cqh}
+.kt-raid-scene[data-surge="stopped"] .kt-raid-creature,
+.kt-raid-scene[data-surge="stopped"] .kt-raid-offshore::after{transition-delay:350ms}
+/* Keep event guidance in the same reading lane as the cards and ordinary
+   field rules. This overlay never re-centres the pile or moves the hand. */
+.kt-field-notes {position:absolute;inset-block-start:calc(100% + 1px);inset-inline:0;z-index:3;pointer-events:none;text-align:center}
+.kt-field-notes > .kt-field-conditions {position:relative;inset:auto;translate:none}
+.kt-raid-surge:not([hidden]) {
+  position:relative;inline-size:fit-content;max-inline-size:calc(100% - 20px);
+  margin:3px auto 0;padding:2px 14px 3px 12px;
+  border-inline-start:1px solid #b8915e;
+  color:#f5eee2;
+  background:linear-gradient(90deg,#151c20ec,#151c20d9 74%,#151c2012);
+  font:750 clamp(15.5px,4vw,18px)/1.27 system-ui,sans-serif;
+  letter-spacing:.015em;text-align:start;white-space:nowrap;
+  text-shadow:0 1px 2px #100b07,0 1px 4px #100b07;
+}
+.kt-raid-surge[data-compact="true"]:not([hidden]) {
+  max-inline-size:calc(100% - 24px);
+}
+@media(min-width:361px) and (max-width:480px) {
+  .kt-raid-surge[data-compact="true"]:not([hidden]) {
+    margin-inline:auto;
+  }
+}
+#ktRaidCueAction {display:inline-block;white-space:nowrap}
+#ktRaidCueJackpot:not([hidden]) {display:inline;color:#f5d78e;font-size:.82em;border-inline-start:1px solid #a7864263;margin-inline-start:.4em;padding-inline-start:.4em;white-space:nowrap}
+.kt-raid-surge {box-sizing:border-box}
+.kt-raid-surge[data-state="stopped"]{
+  color:#f6e7ce;
+  border-inline-start-color:#dbb57a;
+}
+@media(max-width:345px) and (max-height:640px) {
+  .kt-field-notes:has(.kt-raid-surge:not([hidden])) {inset-block-start:calc(100% - 5px)}
+  .kt-field-notes:has(.kt-raid-surge:not([hidden])) > .kt-field-conditions:not([hidden]) {
+    position:absolute;inset-inline-end:4px;inset-block-start:2px;font-size:8px;
+  }
+  .kt-field-notes > .kt-raid-surge[data-compact="true"]:not([hidden]) {
+    margin:1px auto 0;max-inline-size:calc(100% - 14px);padding:1px 6px 2px;
+  }
+  .kt-table:has(.kt-raid-surge:not([hidden])) #ktLocalPlayer {isolation:isolate;z-index:1}
+  .kt-table:has(.kt-raid-surge:not([hidden])) .kt-suit-guide-anchor {
+    inset-inline-start:2px;inset-block-end:calc(100% - 19px);
+  }
+  .kt-table:has(.kt-raid-surge:not([hidden])) .kt-suit-guide {
+    gap:3px;padding:1px 2px;
+  }
+  .kt-table:has(.kt-raid-surge:not([hidden])) .kt-suit-pair {gap:0}
+  .kt-table:has(.kt-raid-surge:not([hidden])) .kt-suit-badge {width:11px;height:14px}
+  .kt-table:has(.kt-raid-surge:not([hidden])) .kt-suit-badge svg {width:9px;height:9px}
+  .kt-table:has(.kt-raid-surge:not([hidden])) .kt-suit-arrow {font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.kt-raid-creature,.kt-raid-offshore::after{transition:none}}
+.kt-raid-mantle {
+  position:relative;transform-origin:50% 82%;
+  animation:kt-raid-swell 6.4s ease-in-out infinite;
+}
+.kt-raid-mantle img {display:block;width:100%;height:auto}
+/* Keep the original painted brow and eyelids fixed. Only the softly masked
+   iris and pupil are reprojected; the two eyes share the same gaze direction. */
+.kt-raid-mantle:has(img[src])::before,.kt-raid-mantle:has(img[src])::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:url("../assets/tarot-kingdom-table/kraken-raid-v1/kraken-mantle.webp") 50% 50% / 100% 100% no-repeat;
+  mask-image:radial-gradient(ellipse 2.65% 4.25% at var(--raid-eye-x) 54.6%,#000 50%,transparent 100%);
+  animation:kt-raid-gaze 10.8s ease-in-out infinite;
+}
+.kt-raid-mantle::before {--raid-eye-x:32.35%}
+.kt-raid-mantle::after {--raid-eye-x:67.8%}
+/* During a real stop, and during the rush's held-breath cue, cover
+   the animated pupils with lids painted from the existing mantle texture. */
+.kt-raid-resting-eyes {
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  opacity:0;transition:opacity 150ms ease-out;
+}
+.kt-raid-resting-eyes::before,.kt-raid-resting-eyes::after {
+  content:"";position:absolute;top:49.5%;width:9.4%;height:11.6%;
+  background:
+    linear-gradient(var(--raid-lid-seam),transparent 41%,#221525b0 47%,#291523d6 53%,#7b53535c 59%,transparent 68%),
+    url("../assets/tarot-kingdom-table/kraken-raid-v1/kraken-mantle.webp") var(--raid-lid-skin-x) 44% / 1064% 862% no-repeat;
+  mask-image:radial-gradient(ellipse 60% 63%,#000 68%,transparent 100%);
+}
+.kt-raid-resting-eyes::before {
+  left:27.3%;--raid-lid-skin-x:29.8%;--raid-lid-seam:35deg;
+  clip-path:polygon(1% 12%,17% 13%,33% 23%,50% 39%,64% 51%,78% 54%,98% 67%,91% 82%,69% 91%,49% 98%,27% 96%,12% 79%,2% 54%);
+}
+.kt-raid-resting-eyes::after {
+  left:63.6%;--raid-lid-skin-x:71.5%;--raid-lid-seam:325deg;
+  clip-path:polygon(99% 12%,83% 13%,67% 23%,50% 39%,36% 51%,22% 54%,2% 67%,9% 82%,31% 91%,51% 98%,73% 96%,88% 79%,98% 54%);
+}
+.kt-raid-scene:is([data-boss-stopped],[data-encounter="rush"][data-forecast="hint"]) .kt-raid-mantle {animation-play-state:paused}
+.kt-raid-scene:is([data-boss-stopped],[data-encounter="rush"][data-forecast="hint"]) .kt-raid-resting-eyes {opacity:1}
+/* A warning closes just one eye; a physically stopped Kraken closes both. */
+.kt-raid-scene[data-encounter="rush"][data-forecast="hint"]:not([data-boss-stopped]) .kt-raid-resting-eyes::after {opacity:0}
+
+.kt-raid-scene:is([data-boss-stopped],[data-encounter="rush"][data-forecast="hint"]) .kt-raid-mantle:has(img[src])::before,
+.kt-raid-scene:is([data-boss-stopped],[data-encounter="rush"][data-forecast="hint"]) .kt-raid-mantle:has(img[src])::after {animation-play-state:paused;opacity:0}
+@media(prefers-reduced-motion:reduce){.kt-raid-resting-eyes{transition:none}}
+@keyframes kt-raid-swell {
+  0%,100% { transform:translateY(4px); }
+  50% { transform:translateY(-5px); }
+}
+@keyframes kt-raid-gaze {
+  0%,14%,54%,66%,96%,100% {background-position:50% 50%}
+  27%,42% {background-position:calc(50% + 0.74cqw) calc(50% + 0.25cqw)}
+  77%,88% {background-position:calc(50% - 0.53cqw) calc(50% + 0.18cqw)}
+}
+.kt-raid-hud {position:relative;z-index:5;display:grid;grid-template-columns:auto minmax(60px,1fr) 26px;align-items:center;gap:8px;padding:4px 9px;background:transparent;border-bottom:1px solid transparent;color:#ffe7b8}
+.kt-raid-hud img {width:26px;height:18px;object-fit:contain}
+.kt-raid-hud strong {font-size:12px;letter-spacing:.03em;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #0b1119,0 0 3px #0b1119,0 0 6px #0b1119}
+.kt-raid-hud meter,.kt-raid-hud img {filter:drop-shadow(0 1px 2px #081019)}
+.kt-raid-story-harbor {display:block;width:100%;height:clamp(68px,16vh,124px);object-fit:cover;object-position:50% 49%;mask-image:linear-gradient(transparent,#000 8%,#000 77%,transparent)}
+.kt-raid-story-harbor[data-outcome="fallen"] {filter:grayscale(.95) brightness(.5)}
+.kt-raid-total {display:block;color:#ffe4a4;font-size:clamp(16px,5vw,22px);margin-block:8px 0}
+.kt-raid-shot {position:relative;isolation:isolate;overflow:hidden;min-height:110px;border-radius:8px;background:#122c39 url("../assets/tarot-kingdom-table/role-ship-v1/role-ocean-backdrop-v1.webp") center/cover}
+.kt-raid-shot img {position:absolute;object-fit:contain;pointer-events:none}
+.kt-raid-shot .kt-raid-ship {bottom:3%;left:4%;height:80%;width:52%;z-index:1}
+.kt-raid-shot .kt-raid-boss {bottom:10%;right:1%;width:48%;height:86%;opacity:.9}
+
+/* Keep the distant target visible above the existing ship cut-in. */
+body:has(.kt-sea-raid) .kt-role-ship-shade {
+  background:linear-gradient(180deg,transparent 52%,#15273499 79%,#101b28a0);
+  mask-image:linear-gradient(180deg,transparent,#000 43%,#000 88%,transparent);
+}
+.kt-fx .kt-raid-flying-shot {
+  position:fixed;z-index:10;pointer-events:none;width:6px;height:6px;border-radius:50%;
+  background:radial-gradient(circle at 36% 30%,#f7d7a4,#9d7155 34%,#363539 60%,#1e2529);
+  box-shadow:0 0 3px #d9ac6640;
+}
+.kt-raid-hit-smoke {
+  z-index:10;width:2px;height:2px;pointer-events:none;
+}
+.kt-raid-hit-smoke i {
+  position:absolute;left:calc(-17px * var(--raid-smoke-power));top:calc(-17px * var(--raid-smoke-power));width:calc(34px * var(--raid-smoke-power));height:calc(34px * var(--raid-smoke-power));border-radius:50%;
+  background:radial-gradient(ellipse at 37% 54%,#d7d5d0ee,#aaa8aaad 28%,#686b7485 53%,#33384233 71%,transparent 80%);
+  opacity:0;transform-origin:center;
+  animation:kt-raid-smoke-rise 900ms cubic-bezier(.13,.37,.28,1) both;
+  --smoke-x:-22px;--smoke-y:-41px;--smoke-end:1.25;
+}
+.kt-raid-hit-smoke i:nth-child(2){--smoke-x:9px;--smoke-y:-71px;--smoke-end:1.6;animation-delay:25ms}
+.kt-raid-hit-smoke i:nth-child(3){--smoke-x:33px;--smoke-y:-58px;animation-delay:56ms}
+.kt-raid-hit-smoke i:nth-child(4){--smoke-x:-26px;--smoke-y:-84px;--smoke-end:1.45;animation-delay:105ms}
+.kt-raid-hit-smoke i:nth-child(5){--smoke-x:2px;--smoke-y:-35px;--smoke-end:1.7;animation-delay:84ms}
+@keyframes kt-raid-smoke-rise{
+  0%{opacity:.8;transform:scale(.27)}
+  16%{opacity:.94}
+  50%{opacity:.68}
+  100%{opacity:0;transform:translate(var(--smoke-x),var(--smoke-y)) scale(var(--smoke-end))}
+}
+@media(prefers-reduced-motion:reduce){
+  .kt-raid-mantle,.kt-raid-mantle:has(img[src])::before,.kt-raid-mantle:has(img[src])::after,.kt-raid-hit-smoke i{animation:none}
+}
+
+.kt-fx .kt-raid-deck-muzzle {
+  position:fixed;z-index:10;width:44px;height:34px;pointer-events:none;
+  background:radial-gradient(ellipse at center,#fff6dc 0%,#efb55e 16%,#d5844070 38%,transparent 66%);
+  animation:kt-raid-deck-fire 205ms ease-out both;
+}
+@keyframes kt-raid-deck-fire {
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.32)}
+  18%{opacity:.88;transform:translate(-50%,-50%) scale(.72)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.25)}
+}
+@media(prefers-reduced-motion:reduce){.kt-fx .kt-raid-deck-muzzle{animation:none;display:none}}
+
+.kt-raid-actions {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kt-raid-actions button {min-height:44px}
+.kt-raid-actions:has(#ktRaidCoop[hidden]) {grid-template-columns:1fr}
+#ktFillCpuChoice[hidden] {display:none}
+/* Keep the existing portrait scale and seat/card anchors on a full crew. */
+.kt-raid-crew-four .kt-seat-top,
+.kt-raid-crew-four .kt-seat-left,
+.kt-raid-crew-four .kt-seat-right {--kt-seat-art-height:clamp(68px,22vw,97px)}
+
+/* CPU arms frame the raid boss instead of covering its eyes. The grip
+   anchors also position the fans, so each set of cards stays in its arm. */
+.kt-sea-raid .kt-seat[data-kraken-arm="main"] {
+  --kt-arm-size:clamp(104px,32vw,146px);
+  --kt-side-anchor:calc(50% + 12px);
+  --kt-side-turn:0deg;
+  --kt-arm-height:63px;
+}
+.kt-sea-raid .kt-seat[data-kraken-arm="main"] > .kt-seat-portrait {
+  mask-image:linear-gradient(#000 68%,transparent 98%);
+}
+.kt-sea-raid .kt-seat:is([data-kraken-arm="left"],[data-kraken-arm="right"]) {
+  --kt-arm-size:clamp(134px,42vw,192px);
+  --kt-arm-height:58px;
+}
+
+/* Nautical rule markers. The card and caption remain the source of meaning. */
+/* Leave the top-left rank free; land across the center of the card artwork. */
+.kt-rule-prop[data-theme="raid"][data-kind="lock"],
+.kt-rule-prop[data-theme="raid"][data-kind="lock"][data-vessel="mixed"] {
+  --kt-bowl-width:clamp(38px,13vw,59px);--kt-shadow-scale:1;
+  inset-inline-start:50%;inset-inline-end:auto;bottom:auto;
+  inset-block-start:66%;transform:translate(-50%,-64%);
+  width:var(--kt-bowl-width);aspect-ratio:2.6;
+}
+.kt-rule-prop[data-theme="raid"][data-kind="lock"][data-vessel="mixed"] {
+  width:auto;gap:4px;align-items:center;
+}
+.kt-rule-prop[data-theme="raid"][data-kind="lock"] .kt-lock-vessel {
+  width:var(--kt-bowl-width);aspect-ratio:2.6;--kt-shadow-scale:1;
+}
+.kt-rule-prop[data-theme="raid"][data-kind="lock"] [data-vessel="wand"],
+.kt-rule-prop[data-theme="raid"][data-kind="lock"][data-vessel="wand"] {--raid-fish-color:var(--kt-wand-color)}
+.kt-rule-prop[data-theme="raid"][data-kind="lock"] [data-vessel="cup"],
+.kt-rule-prop[data-theme="raid"][data-kind="lock"][data-vessel="cup"] {--raid-fish-color:var(--kt-cup-color)}
+.kt-rule-prop[data-theme="raid"][data-kind="lock"] [data-vessel="sword"],
+.kt-rule-prop[data-theme="raid"][data-kind="lock"][data-vessel="sword"] {--raid-fish-color:var(--kt-sword-color)}
+.kt-rule-prop[data-theme="raid"][data-kind="lock"] [data-vessel="coin"],
+.kt-rule-prop[data-theme="raid"][data-kind="lock"][data-vessel="coin"] {--raid-fish-color:var(--kt-coin-color)}
+.kt-rule-prop[data-theme="raid"][data-kind="lock"] img {
+  inset:0;width:100%;height:100%;object-fit:contain;
+  filter:drop-shadow(0 2px 1px #080d12);
+}
+.kt-rule-prop[data-theme="raid"][data-kind="lock"]:not([data-vessel="mixed"])::after,
+.kt-rule-prop[data-theme="raid"][data-kind="lock"] .kt-lock-vessel::after {
+  content:"";position:absolute;width:35%;height:2px;border-radius:50%;
+  inset-inline-start:30%;bottom:0;background:var(--raid-fish-color);
+}
+
+.kt-raid-scene[data-encounter-state="pending"][data-encounter="surge"] .kt-raid-creature {
+  animation:kt-raid-warning-shiver 670ms ease-out both;
+}
+@keyframes kt-raid-warning-shiver {
+  0%,100% {translate:0 0}
+  15% {translate:-1.5px 0}
+  38% {translate:1.25px .5px}
+  58% {translate:-.8px 0}
+  81% {translate:.45px 0}
+}
+.kt-raid-scene[data-encounter-state="pending"][data-encounter="current"] .kt-raid-offshore::before {
+  content:"";position:absolute;inset:35% -4% 32%;
+  background:repeating-radial-gradient(ellipse 58% 67% at 51% 48%,transparent 0 12%,#7eaeae16 15%,transparent 18% 32%);
+  mask-image:radial-gradient(ellipse at center,#000 24%,transparent 70%);
+}
+/* Only the selected captain sees the fish. Anchor it into the foreground
+   deck with a low contact shadow; no cue is painted on the shared sea. */
+.kt-raid-deck-fish {
+  position:absolute;z-index:3;pointer-events:none;
+  inset-inline-start:clamp(28px,9vw,52px);inset-block-start:-69px;
+  width:clamp(51px,16vw,76px);aspect-ratio:2.6;isolation:isolate;
+}
+@media(max-width:345px) and (max-height:640px){.kt-raid-deck-fish{inset-block-start:-18px;inset-inline-start:13px;inline-size:53px}
+  .kt-table:has(.kt-field-conditions:not([hidden])) .kt-raid-deck-fish:not([data-dock="hand"]) {inset-block-start:-12px}
+}
+.kt-table .kt-raid-deck-fish[data-dock="hand"] {
+  inset-inline-start:var(--raid-fish-left);inset-block-start:var(--raid-fish-top);
+}
+.kt-raid-deck-fish::before {
+  content:"";position:absolute;inset:54% 0 2%;
+  background:radial-gradient(ellipse,#120c08aa,transparent 67%);
+}
+.kt-raid-deck-fish-art {
+  display:block;position:relative;width:100%;height:100%;object-fit:contain;
+  filter:var(--raid-deck-fish-tone,saturate(.85)) brightness(.88) drop-shadow(0 3px 2px #130e0baa);
+}
+.kt-raid-deck-fish[data-suit="wand"]{--raid-deck-fish-tone:sepia(.8) saturate(3.2) hue-rotate(320deg)}
+.kt-raid-deck-fish[data-suit="cup"]{--raid-deck-fish-tone:sepia(.8) saturate(3.2) hue-rotate(158deg)}
+.kt-raid-deck-fish[data-suit="sword"]{--raid-deck-fish-tone:sepia(.8) saturate(3.2) hue-rotate(77deg)}
+.kt-raid-deck-fish[data-suit="coin"]{--raid-deck-fish-tone:sepia(.8) saturate(3.2) hue-rotate(2deg)}
+@media(prefers-reduced-motion:reduce){
+  .kt-raid-scene[data-encounter-state="pending"][data-encounter="surge"] .kt-raid-creature {animation:none}
+}
+.kt-raid-treasure {
+  --treasure-metal:#cfac6c;
+  position:relative;display:grid;grid-template-columns:minmax(100px,1fr) 1fr;align-items:center;
+  gap:10px;min-height:105px;margin:2px 0 12px;padding:4px 14px;
+  color:#f4dec0;border-block:1px solid #94724c70;
+  background:radial-gradient(ellipse at 32% 82%,#6e522938,transparent 65%),#14242d;
+}
+.kt-raid-treasure.is-great {
+  --treasure-metal:#f2c36d;
+  border-block-color:#b69053a8;
+  background:radial-gradient(ellipse at 32% 82%,#ae703d46,transparent 65%),#14242d;
+}
+.kt-raid-treasure-art {position:relative;height:104px;isolation:isolate}
+.kt-raid-treasure-art::before {
+  content:"";position:absolute;inset:63% 2% 3%;
+  background:radial-gradient(ellipse,#080e14bb,transparent 70%);
+}
+.kt-raid-treasure-chest,.kt-raid-treasure-gif {
+  pointer-events:none;position:absolute;display:block;left:50%;transform:translateX(-50%);object-fit:contain;
+}
+.kt-raid-treasure-chest {height:92%;width:100%;bottom:1%;object-position:center bottom}
+.kt-raid-treasure-gif {height:126%;width:160%;bottom:9%;z-index:1}
+.kt-raid-treasure-copy {position:relative;display:grid;text-align:left;gap:0}
+.kt-raid-treasure-title,.kt-raid-treasure-unit {margin:0;font-size:12px;color:#e5d2b5;font-weight:800}
+.kt-raid-treasure-value {font:900 clamp(23px,7vw,33px)/1.16 var(--kt-serif);color:var(--treasure-metal);font-variant-numeric:tabular-nums}
+
+/* Keep the celebration on the ship: no ordinary winner cabin or confetti. */
+#ktDialog.is-raid-report .kt-dialog-box {
+  background:linear-gradient(180deg,#0d1d29c9,#13232eea 68%,#170f0aed),
+   #102331 url("../assets/tarot-kingdom-table/kraken-raid-v1/deck-and-ocean.webp") center bottom / 100% auto no-repeat;
+  border-color:#807352;max-height:calc(100dvh - 20px);
+  color:#f5e4c9;
+}
+#ktDialog.is-raid-report #ktDialogTitle {color:#ffe8bf;text-shadow:0 2px 3px #08121b}
+#ktDialog.is-raid-report #ktDialogBody {overflow:auto;overscroll-behavior:contain}
+#ktDialog.is-raid-report .kt-kraken-result {background:transparent;box-shadow:none}
+
+/* A single brass range scale on the outside of the card lane. Its top is
+   far out at sea; the illuminated interval recedes toward the ship at 0m. */
+.kt-rule-stage > .kt-raid-clock:not([hidden]) {
+  --raid-range-color:#9ed9d5;--raid-range-paper:#e7f0e5;
+  position:absolute;z-index:2;inset-block:2px 2px;
+  inset-inline-start:max(-4px,calc(env(safe-area-inset-left) - 4px));
+  inline-size:8px;display:block;pointer-events:none;user-select:none;
+  font:750 10px/1.15 system-ui,sans-serif;font-variant-numeric:tabular-nums;
+  color:var(--raid-range-paper);text-shadow:0 1px 2px #07121b,0 0 3px #07121b;
+}
+.kt-raid-range-rail {
+  position:absolute;inset:0 2px 0 0;overflow:hidden;border-radius:3px;
+  border:1px solid #b39768;background:#13212adb;
+  box-shadow:0 0 0 1px #091720a8,0 1px 3px #0b131d;
+}
+.kt-raid-range-rail i {
+  position:absolute;inset:0;background:var(--raid-range-color);
+  transform-origin:bottom;transform:scaleY(var(--raid-distance-fill,1));transition:transform .25s linear;
+}
+.kt-raid-range-rail::after {
+  content:"";position:absolute;inset:0 0 0 54%;
+  background:repeating-linear-gradient(0deg,transparent 0 calc(25% - 1px),#614d36 25%);
+}
+#ktRaidDistance {position:absolute;inset-block-start:0;inset-inline-start:10px;white-space:nowrap}
+.kt-raid-clock[data-urgent="true"] {--raid-range-color:#f7ad79;--raid-range-paper:#ffd5a5}
+@media(prefers-reduced-motion:reduce){.kt-raid-range-rail i{transition:none}}
+.kt-raid-scene[data-clock] {
+  --raid-actual-size:min(1.16,calc(var(--raid-clock-size,.62) + var(--raid-urgent-size,0)));
+  --raid-actual-depth:min(2.8cqh,calc(var(--raid-clock-depth,-5.5cqh) + var(--raid-urgent-depth,0cqh)));
+}
+.kt-raid-scene[data-clock][data-surge="approaching"] {
+  --raid-urgent-size:.13;--raid-urgent-depth:1.9cqh;
+}
+.kt-raid-scene[data-clock][data-surge="held"] {
+  --raid-urgent-size:.065;--raid-urgent-depth:.95cqh;
+}
+.kt-raid-scene[data-clock] .kt-raid-creature {transition:transform 490ms cubic-bezier(.22,.61,.36,1)}
+.kt-raid-scene[data-clock] .kt-raid-offshore::after {transition:mask-position 490ms cubic-bezier(.22,.61,.36,1)}
+.kt-raid-scene[data-clock][data-surge="stopped"] .kt-raid-creature,
+.kt-raid-scene[data-clock][data-surge="stopped"] .kt-raid-offshore::after {transition-delay:0ms}
+@media(prefers-reduced-motion:reduce){
+  .kt-raid-scene[data-clock] .kt-raid-creature,.kt-raid-scene[data-clock] .kt-raid-offshore::after{transition:none}
+}
+
+/* On first entry, never paint a detached card fan before its avatar is ready.
+   Keep the seat panels and the tabletop playable while artwork is loading. */
+.kt-sea-raid .kt-seat:not(:has(> .kt-seat-portrait.is-raid-portrait-ready)) > :is(.kt-opponent-hand,.kt-seat-grip),
+.kt-sea-raid #ktAvatarSeat:not(:has(.kt-avatar-portrait.is-raid-portrait-ready)) :is(.kt-avatar-fan,.kt-avatar-fingers) {
+  visibility:hidden;
+}
+
+/* On very short screens keep the crew high enough that the near captain's
+   face is not masked by the far seats when the status line is removed. */
+@media(max-height:580px) {
+  .kt-sea-raid .kt-table {
+    --kt-room-pad:clamp(12px,calc(30dvh - 138px),54px);
+    --kt-room-seat:clamp(52px,calc(20dvh - 48px),95px);
+  }
+}
+
+/* Compact raid: keep both eyes underneath the HUD as the boss approaches.
+   Hide only the large player portraits; the boss and sea still animate. */
+@media (max-width:360px) and (max-height:650px), (max-height:520px) {
+  .kt-sea-raid .kt-seat-portrait,
+  .kt-sea-raid .kt-opponent-hand,
+  .kt-sea-raid #ktAvatarSeat {display:none}
+  .kt-sea-raid .kt-seat-panel {translate:0 -10px}
+  .kt-sea-raid .kt-seat[data-kraken-arm] .kt-seat-panel {translate:0 -6px}
+  .kt-sea-raid .kt-seat[data-kraken-arm="main"] .kt-seat-panel {translate:0 1px}
+  .kt-sea-raid .kt-raid-creature {
+    --kt-compact-boss: min(92cqw, 300px);
+    left:50%;width:var(--kt-compact-boss);bottom:auto;
+    top:calc(109px - var(--kt-compact-boss) * .364);
+    transform-origin:50% 54.6%;
+    transform:translate(-50%,clamp(-8px,calc(var(--raid-actual-depth,var(--raid-depth,0cqh)) * .24),8px))
+      scale(var(--raid-actual-size,var(--raid-approach,1)));
+  }
+}
+
+/* Leave a real gap before the centered lamp, including on 320 px tables. */
+.kt-sea-raid #ktLocalPlayer:has(.kt-raid-oil:not([hidden])) .kt-suit-guide-anchor {
+  inset-inline-start:clamp(1px,calc(50cqw - 165px),27px);
+}
+/* Center the illustration, not the readout; the digits extend to its right. */
+.kt-raid-oil {
+  position:absolute; z-index:3; inset-inline-start:50%; inset-block-end:calc(100% - 4px);
+  display:block; inline-size:28px; block-size:44px; translate:-50% 0; pointer-events:none;
+}
+.kt-raid-oil[hidden] { display:none; }
+.kt-raid-oil-number {
+  position:absolute; inset-inline-start:calc(100% + 3px); inset-block-start:39%;
+  translate:0 -50%; min-inline-size:3ch; white-space:nowrap;
+  font:700 15px/1 Georgia,serif; font-variant-numeric:lining-nums tabular-nums;
+  letter-spacing:.025em; color:#efd09a;
+  text-shadow:0 1px 2px #111819,0 0 3px #111819,0 0 6px #111819;
+}
+.kt-raid-lantern,.kt-raid-lantern img { position:absolute; inset:0; width:100%; height:100%; }
+.kt-raid-lantern img { display:block; }
+.kt-raid-lantern-glass {
+  position:absolute; left:27%; top:48%; width:46%; height:33%;
+  background:radial-gradient(ellipse at 50% 58%, #142122 69%, #19262a00 99%);
+}
+.kt-raid-oil-reservoir {
+  position:absolute; left:21%; right:21%; top:67%; bottom:5%; overflow:hidden;
+  border:1px solid #8f6b48; border-radius:2px 2px 3px 3px; background:#121e21;
+  box-shadow:0 1px 1px #090908, inset 0 0 2px #0c1014;
+}
+.kt-raid-oil-reservoir::after {
+  content:"";position:absolute;inset:50% 0 auto;height:1px;
+  background:linear-gradient(90deg,#d2a666 0 2px,transparent 2px calc(100% - 2px),#d2a666 calc(100% - 2px));
+  opacity:.7;
+}
+.kt-raid-oil-fill {
+  position:absolute; inset:auto 0 0; block-size:calc(var(--raid-oil-level,1) * 100%); min-block-size:1.85px;
+  background:linear-gradient(#f3ad44,#de8e36);box-shadow:inset 0 1px #fff0af;
+  transition:block-size .18s linear, opacity .18s linear;
+}
+.kt-raid-oil[data-empty="true"] .kt-raid-oil-fill {min-block-size:0;opacity:0}
+.kt-raid-oil-flame {
+  position:absolute; left:33%; top:47%; width:34%; height:21%;
+  background:url("../assets/tarot-kingdom-table/kraken-raid-v1/captain-lantern-flame.webp") center / 100% 100% no-repeat;
+  mask-image:radial-gradient(ellipse at 50% 64%, #000 35%, transparent 73%);
+  mix-blend-mode:screen; transform-origin:50% 90%;
+  opacity:clamp(0,calc(var(--raid-oil-level,1) * 6),1);
+  animation:kt-raid-lantern-flame 1.4s ease-in-out infinite alternate;
+}
+@keyframes kt-raid-lantern-flame {
+  0% {transform:skewX(-9deg) scale(.87,.91);filter:brightness(.92)}
+  42% {transform:skewX(8deg) scale(1,1.17);filter:brightness(1.14)}
+  76% {transform:skewX(-5deg) scale(.91,.98)}
+  100% {transform:skewX(4deg) scale(1.02,1.06);filter:brightness(1.02)}
+}
+.kt-raid-depart {
+  padding:1.6rem; border:1px solid #735e39; border-radius:8px;
+  background:#161a20; color:#f4dfbb; text-align:center; max-width:min(85vw,24rem);
+}
+.kt-raid-depart::backdrop { background:#05080aef; animation:kt-raid-out .5s ease-out; }
+@keyframes kt-raid-out { from {opacity:0;} to {opacity:1;} }
+@media(prefers-reduced-motion:reduce){.kt-raid-depart::backdrop{animation:none;} .kt-raid-oil-fill{transition:none;} .kt-raid-oil-flame{animation:none;}}
+.kt-sea-raid .is-raid-departed .kt-seat-portrait,
+.kt-sea-raid .is-raid-departed .kt-opponent-hand { filter:brightness(.58) saturate(.6); }
+
+/* Same centered position even while the commentary changes. */
+@media (max-width:360px) and (max-height:650px), (max-height:520px) {
+  .kt-raid-oil {
+    inline-size:23px;block-size:33px;inset-block-end:calc(100% - 14px);
+  }
+  .kt-sea-raid .kt-table:has(.kt-raid-surge:not([hidden])) .kt-raid-oil {block-size:29px}
+  .kt-raid-oil-number {font-size:13px;inset-inline-start:calc(100% + 2px);inset-block-start:59%}
+  .kt-raid-oil-reservoir {top:62%;bottom:5%;box-shadow:0 0 0 1px #141a1d,0 1px 2px #080d10}
+}
+/* Raid omens stay on the sea layer, behind the cards and tap targets. */
+.kt-raid-eyelid,.kt-raid-gold-ripple {display:none;pointer-events:none}
+.kt-raid-scene:is([data-encounter-state="pending"],[data-encounter-state="partial"])[data-encounter="eye"] .kt-raid-eyelid {
+  display:block; position:absolute; left:64.8%; top:52.1%; width:6.1%; height:5.4%;
+  border-radius:48% 52% 58% 40%; transform:rotate(14deg);
+  background:radial-gradient(ellipse at 44% 38%,#58474e 0%,#3d2b37 56%,#37283700 74%);
+  box-shadow:0 1px 2px #1b122d55; animation:kt-raid-shut-eye .52s ease-out both;
+}
+@keyframes kt-raid-shut-eye {from{scale:1 .12;opacity:.3}to{scale:1 1;opacity:1}}
+.kt-raid-scene:is([data-encounter-state="pending"],[data-encounter-state="partial"])[data-encounter="gold"] .kt-raid-gold-ripple {
+  display:block; position:absolute; inset:auto 11% 59% auto; width:54px; height:21px;
+  background:radial-gradient(ellipse,#d5aa6b22,transparent 68%);
+}
+.kt-raid-gold-ripple i {
+  position:absolute; inset:6px auto auto 7px; width:10px; height:5px; border-radius:50%;
+  background:radial-gradient(ellipse at 47% 45%,#c6934b 37%,#edca83 64%,#785c30 73%);
+  box-shadow:0 2px 0 #5b452e88; animation:kt-raid-floating-gold 2.6s ease-in-out infinite alternate;
+}
+.kt-raid-gold-ripple i:nth-child(2){inset:12px auto auto 23px;animation-delay:.4s}
+.kt-raid-gold-ripple i:nth-child(3){inset:3px auto auto 34px;animation-delay:.7s}
+@keyframes kt-raid-floating-gold {50%{translate:0 -2px;opacity:.62}100%{translate:0 1px;opacity:.9}}
+.kt-raid-event-lights {
+  position:absolute; inset:auto 13% 47% auto; display:flex; gap:5px;
+  padding:0 4px 2px; border-bottom:1px solid #b59a623a; pointer-events:none;
+}
+.kt-raid-event-lights[hidden]{display:none}
+.kt-raid-event-lights i {
+  width:9px; height:17px;
+  background:url("../assets/tarot-kingdom-table/kraken-raid-v1/captain-lantern.webp") center/contain no-repeat;
+  opacity:.32;filter:brightness(.55) saturate(.5);
+}
+.kt-raid-event-lights i.is-lit {opacity:.9;filter:drop-shadow(0 1px 4px #bc8538)}
+@media(prefers-reduced-motion:reduce){
+  .kt-raid-scene .kt-raid-eyelid,.kt-raid-gold-ripple i{animation:none}
+}
+
+.kt-raid-entry button[data-raid-alert] {
+  border-color:#c18a58;
+  background:linear-gradient(115deg,#35241be8,#10212be0),url("../assets/tarot-kingdom-table/role-ship-v1/role-ocean-backdrop-v1.webp") center 55%/cover;
+}
+.kt-raid-entry-caller,.kt-raid-caller {
+  color:#ffe2ad;font-weight:800;font-size:14px;line-height:1.45;
+  min-width:0;overflow-wrap:anywhere;
+}
+.kt-raid-body .kt-raid-caller:not([hidden]) {
+  padding:9px 11px;border-inline-start:2px solid #c18a58;background:#2f241a;
+}
+.kt-raid-guide-link {
+  display:flex;align-items:center;justify-content:center;min-height:44px;
+  border:1px solid #9b7856;border-radius:6px;background:#203038;
+  color:#ffe5b8;text-underline-offset:.2em;font-size:14px;font-weight:800;
+}
+.kt-raid-guide-link:focus-visible {outline:2px solid #ffd681;outline-offset:2px}
+
+#ktRaidMilestone{white-space:pre-line}
+.kt-raid-scene[data-crimson-raid] .kt-raid-mantle,.kt-raid-shot-crimson .kt-raid-boss{
+  filter:sepia(.75) saturate(2.45) hue-rotate(-46deg) brightness(.94);
+}
+
+.kt-raid-entry[hidden]{display:none!important}
+.kt-raid-entry button[data-raid-alert]{
+  padding:12px 16px;min-height:78px;
+  background:linear-gradient(100deg,#271608 4%,#281808ea 44%,#1221295c 100%),
+    url("../assets/tarot-kingdom-table/legend-kraken/16-kraken-three-arms-battle.png") right 42%/cover no-repeat;
+}
+.kt-raid-entry button[data-crimson-raid]{
+  border-color:#d28a7d;
+  background-image:linear-gradient(100deg,#2a120f 4%,#391b18eb 44%,#3f150f65 100%),
+    url("../assets/tarot-kingdom-table/legend-kraken/16-kraken-three-arms-battle.png");
+}
+.kt-raid-entry button:focus-visible{outline:2px solid #ffd681;outline-offset:3px}
+.kt-raid-entry button[data-raid-alert] small{color:#f3ca89}
+.kt-raid-entry-caller{text-wrap:balance}
+
+/* A posted royal warrant, followed by the king's private appeal. */
+.kt-raid-entry button[data-raid-alert] {
+  border-color:#bd854e;background-color:#21130e;
+  box-shadow:inset 0 0 0 3px #301b11,inset 0 0 0 4px #bc864760,0 5px 16px #090503;
+}
+.kt-raid-entry button[data-raid-alert]::after {
+  content:"WANTED";justify-self:start;padding:2px 6px;
+  border:1px solid #dba36d70;border-radius:2px;color:#f6ca91;
+  font:700 9px/1.15 Georgia,serif;letter-spacing:.16em;
+}
+.kt-raid-dialog {
+  width:min(450px,calc(100% - 28px));background:#121d20;
+  border-color:#aa8352;box-shadow:0 20px 70px #020405,inset 0 0 0 3px #b48a4c28;
+}
+.kt-raid-hero {display:block;min-height:0;padding:12px 12px 11px;background:none}
+.kt-raid-warrant {
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:151px;display:grid;align-items:center;padding:15px 15px 15px 17px;
+  border:1px solid #d6ae69;border-radius:4px;color:#2b190f;background:
+    radial-gradient(ellipse at 34% 32%,#f6dfaa,transparent 70%),
+    radial-gradient(ellipse at 90% 80%,#653b1d73,transparent 65%),
+    repeating-linear-gradient(105deg,#68492712 0 1px,transparent 1px 5px),#c79d62;
+  box-shadow:inset 0 0 20px #64422199,0 8px 20px #03070670;
+}
+.kt-raid-warrant::after {
+  content:"";position:absolute;inset:5px;pointer-events:none;z-index:1;
+  border:1px solid #5c351875;border-radius:1px;
+}
+.kt-raid-warrant-text {position:relative;z-index:1;justify-self:start}
+.kt-raid-hero .kt-raid-issued {color:#51351e;font-size:10px;letter-spacing:.12em}
+.kt-raid-hero .kt-raid-wanted {
+  color:#701f1c;font:900 clamp(30px,10vw,47px)/1.01 Georgia,"Times New Roman",serif;letter-spacing:.012em;
+  margin:2px 0 3px;text-shadow:0 1px #ffe6a999;
+}
+.kt-raid-hero h2 {color:#2c190b;font-size:clamp(17px,5.4vw,25px);line-height:1.15;letter-spacing:.035em}
+.kt-raid-warrant-level {
+  display:inline-block;margin-top:6px;padding:2px 7px;
+  color:#ffe8b2;background:#472a1a;border:1px solid #996742;border-radius:3px;
+  font:700 12px/1.15 Georgia,serif;letter-spacing:.08em;
+}
+.kt-raid-royal {
+  display:grid;grid-template-columns:71px minmax(0,1fr);align-items:center;min-height:87px;
+  margin-top:9px;padding:2px 11px 0 4px;overflow:hidden;
+  border:1px solid #a97b4a76;border-radius:4px;
+  background:radial-gradient(ellipse at 0 100%,#82553770,transparent 70%),linear-gradient(115deg,#371e16,#241816 65%);
+  box-shadow:inset 0 0 0 2px #100a086e;
+}
+.kt-raid-royal img{width:73px;height:86px;align-self:end;object-fit:cover;object-position:50% 0;filter:drop-shadow(2px 2px 6px #080403ad)}
+.kt-raid-hero .kt-raid-speaker{color:#f0bf78;font-size:10px;letter-spacing:.04em;margin:0 0 4px}
+.kt-raid-hero .kt-raid-appeal{color:#fff0d2;font-size:13px;line-height:1.5;letter-spacing:0;font-weight:700;padding-bottom:5px}
+.kt-raid-body .kt-raid-caller:not([hidden]) {background:#2e2218;font-size:12px;padding:6px 9px}
+.kt-raid-loss {
+  display:grid;grid-template-columns:auto 1fr;align-items:start;gap:8px;
+  padding:7px 8px;border:1px solid #94695465;border-radius:5px;background:#241c1c;
+  color:#f5d9c5;font-size:12px;line-height:1.5;
+}
+.kt-raid-loss strong{color:#ffc39f;white-space:nowrap}
+@media (max-width:350px){
+  .kt-raid-hero{padding-inline:9px}.kt-raid-body{padding-inline:12px}.kt-raid-royal{grid-template-columns:58px minmax(0,1fr)}
+  .kt-raid-royal img{width:58px;height:76px}
+}
+
+/* Shared materials for the harbor's royal raid notices. */
+:is(.kt-raid-dialog,.kt-raid-entry,#ktLobby[data-raid-lobby],.kt-raid-depart) {
+  --royal-wood:url("../assets/tarot-kingdom-table/nassau-preview/clean-wood.webp");
+  --royal-plaque:url("../assets/tarot-kingdom-table/nassau-preview/tavern-plaque.webp");
+  --royal-crest:url("../assets/tarot-kingdom-table/kraken-raid-v1/royal-crest.webp");
+  --royal-corner:url("../assets/tarot-kingdom-table/kraken-raid-v1/royal-corner.webp");
+  --royal-anchor:url("../assets/tarot-kingdom-table/kraken-raid-v1/royal-anchor.webp");
+  --royal-lantern:url("../assets/tarot-kingdom-table/kraken-raid-v1/royal-lantern.webp");
+  --royal-compass:url("../assets/tarot-kingdom-table/kraken-raid-v1/royal-compass.webp");
+  --royal-flag:url("../assets/tarot-kingdom-table/kraken-raid-v1/royal-flag.webp");
+  --royal-sea:url("../assets/tarot-kingdom-table/role-ship-v1/role-ocean-backdrop-v1.webp");
+  --royal-filigree:inset 0 0 0 1px #281707,inset 0 0 0 3px #d79a50b0,inset 0 0 0 4px #432609,0 2px 4px #02060a99;
+  --royal-serif:"Yu Mincho","Hiragino Mincho ProN",Georgia,serif;
+}
+.kt-raid-dialog{
+  width:min(480px,calc(100% - 20px));max-height:calc(100dvh - 18px);border:2px solid #b57e37;border-radius:12px;
+  color:#f8e3b8;background:
+    linear-gradient(#0a201fe0 0%,#0b2929e8 45%,#0a2424c7 100%),
+    var(--royal-sea) center bottom/cover no-repeat,#081e22;
+  box-shadow:inset 0 0 0 2px #211408,inset 0 0 0 4px #e4aa58,inset 0 0 0 6px #653b16,inset 0 0 0 7px #d99f4d,0 18px 55px #000;
+}
+.kt-raid-crest{
+  height:49px;position:relative;margin:1px 0 -12px;z-index:1;pointer-events:none;
+  background:var(--royal-crest) center 50%/auto 60px no-repeat;
+}
+.kt-raid-crest::before,.kt-raid-crest::after,.kt-raid-body form::before,.kt-raid-body form::after{
+  content:"";position:absolute;width:48px;height:48px;pointer-events:none;background:var(--royal-corner) center/contain no-repeat;
+}
+.kt-raid-crest::before{top:0;left:0}.kt-raid-crest::after{top:0;right:0;transform:scaleX(-1)}
+.kt-raid-hero{padding:10px 15px 8px;position:relative}
+.kt-raid-hero::before,.kt-raid-hero::after{
+  content:"";position:absolute;z-index:1;top:38px;width:21px;height:46px;pointer-events:none;
+  background:var(--royal-lantern) center/contain no-repeat;filter:drop-shadow(0 0 5px #e7994378);
+}
+.kt-raid-hero::before{left:2px}.kt-raid-hero::after{right:2px}
+.kt-raid-warrant{
+  padding:10px 14px 12px 17px;min-height:148px;aspect-ratio:2.19;overflow:hidden;border:0;border-radius:4px;
+  background:url("../assets/tarot-kingdom-table/kraken-raid-v1/royal-wanted.webp") center/100% 100% no-repeat,#bd8a50;
+  box-shadow:0 5px 9px #010305;
+}
+.kt-raid-warrant::after{display:none}
+.kt-raid-dialog[data-crimson-raid] .kt-raid-warrant{
+  background-image:linear-gradient(100deg,transparent 49%,#6b07072b 66%,#930d103b),url("../assets/tarot-kingdom-table/kraken-raid-v1/royal-wanted.webp");
+}
+.kt-raid-hero .kt-raid-issued{font-family:var(--royal-serif);font-size:clamp(10px,2.9vw,14px);font-weight:800;letter-spacing:.05em;color:#291606}
+.kt-raid-hero .kt-raid-wanted{
+  padding:0 2px 2px 0;border-bottom:2px solid #8d1d22;justify-self:start;
+  font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:clamp(34px,10.9vw,58px);
+  line-height:.98;letter-spacing:-.065em;color:#761317;text-shadow:0 1px #e3b173,1px 0 #8a381b;
+}
+.kt-raid-warrant-text{display:grid;justify-items:start}
+.kt-raid-hero h2{
+  font-family:var(--royal-serif);font-size:clamp(17px,5vw,24px);letter-spacing:.025em;
+  color:#281204;text-shadow:0 1px #f2cb83;
+}
+.kt-raid-warrant-level{background:var(--royal-plaque) center/100% 100% no-repeat,#3b2113;box-shadow:var(--royal-filigree);padding:4px 12px}
+.kt-raid-royal{
+  grid-template-columns:88px minmax(0,1fr);gap:8px;min-height:92px;margin-top:7px;padding:3px 11px 1px 6px;
+  background:linear-gradient(100deg,#130e10ac,#32180874),var(--royal-wood) center/100% 100%;
+  border:1px solid #b57e3b;border-radius:5px;box-shadow:var(--royal-filigree);
+}
+.kt-raid-royal img{
+  width:85px;height:86px;border:1px solid #b77c37;border-radius:50% 46% 10% 10%;
+  background:radial-gradient(ellipse at 56% 25%,#593718,#26170a 75%);
+  box-shadow:0 0 0 1px #34200b,0 0 0 2px #d69849;
+}
+.kt-raid-hero .kt-raid-speaker{
+  display:flex;align-items:center;gap:5px;padding-bottom:2px;border-bottom:1px solid #a875377f;color:#f3ca79;
+  font:800 clamp(10px,3vw,13px)/1.25 var(--royal-serif);
+}
+.kt-raid-speaker::before{content:"♛";font:1.2em/1 Georgia,serif;color:#f4c46a}
+.kt-raid-hero .kt-raid-appeal{font:700 clamp(12px,3.4vw,15px)/1.45 var(--royal-serif);color:#ffefd1}
+.kt-raid-body{position:relative;padding:0 16px 22px;gap:8px}
+.kt-raid-body .kt-raid-caller:not([hidden]){
+  display:flex;align-items:center;gap:6px;min-height:35px;
+  color:#ffe0a0;border:1px solid #b98243;border-radius:6px;
+  background:var(--royal-plaque) center/100% 100%,#2a160c;box-shadow:var(--royal-filigree);
+  font:800 13px/1.35 var(--royal-serif);padding:3px 11px;
+}
+.kt-raid-caller::before,.kt-raid-guide-link::before,.kt-raid-board h3::before,.kt-raid-body #ktRaidOwn::before{
+  content:"";width:24px;height:24px;flex:none;background:var(--royal-compass) center/contain no-repeat;
+}
+.kt-raid-body #ktRaidOwn{display:flex;align-items:center;gap:7px;color:#ffeac3}
+.kt-raid-body #ktRaidOwn::before{background-image:var(--royal-lantern);height:27px}
+.kt-raid-dialog meter{appearance:none;height:12px;border-radius:10px;background:#071615;box-shadow:0 0 0 1px #160c03,0 0 0 2px #cb8d3d;margin:1px 0 0}
+.kt-raid-dialog meter::-webkit-meter-bar{height:12px;background:#101c17;border:1px solid #aa6e31;border-radius:10px}
+.kt-raid-dialog meter::-webkit-meter-optimum-value,.kt-raid-dialog meter::-webkit-meter-suboptimum-value,.kt-raid-dialog meter::-webkit-meter-even-less-good-value{
+  background:linear-gradient(#193f22,#87db68 45%,#4a9b36 52%,#215425);border-radius:10px;
+}
+.kt-raid-loss{background:linear-gradient(90deg,#1a0d0791,#190e08a6),var(--royal-wood) center/100% 100%;border-color:#bf8746;box-shadow:var(--royal-filigree);padding:7px 10px}
+.kt-raid-loss strong{font-family:var(--royal-serif);color:#f6ce86}
+:is(.kt-raid-dialog,.kt-raid-depart,#ktLobby[data-raid-lobby]){
+  --kt-control-face:#2b1b10 url("../assets/tarot-kingdom-table/action-gilded-walnut-v1.webp") center/100% 100% no-repeat;
+  --kt-control-main-face:#4e180e url("../assets/tarot-kingdom-table/action-gilded-red-v1.webp") center/100% 100% no-repeat;
+  --kt-control-shadow:0 1px 2px #150700;
+}
+:is(.kt-raid-dialog,.kt-raid-depart,#ktLobby[data-raid-lobby]) .kt-button{
+  min-height:44px;padding:5px 10px;font:800 clamp(13px,3.8vw,16px)/1.25 var(--royal-serif);
+}
+.kt-raid-dialog #ktRaidGuideLink{
+  gap:6px;color:#ffeac1;text-decoration:none;
+  font:800 clamp(13px,3.8vw,16px)/1.25 var(--royal-serif);
+  box-shadow:var(--royal-filigree);
+  background:linear-gradient(0deg,#002f3cdd,#087c8eb8),var(--royal-plaque) center/100% 100% no-repeat,#06343e;
+}
+.kt-raid-dialog .kt-raid-guide-link::before{width:22px;height:22px}
+.kt-raid-dialog .kt-raid-board{min-height:78px;border-top-color:#9d7445;padding:6px 0 3px;position:relative;isolation:isolate}
+.kt-raid-dialog .kt-raid-board::before{
+  content:"";position:absolute;z-index:-1;inset:0 0 -50px 20%;opacity:.5;pointer-events:none;
+  background:url("../assets/tarot-kingdom-table/role-ship-v1/nameless-ship.webp") right top/auto 110% no-repeat,var(--royal-sea) right bottom/auto 100% no-repeat;
+  mask-image:linear-gradient(90deg,transparent,#000 57%),linear-gradient(0deg,transparent,#000 34%);
+  mask-composite:intersect;
+}
+.kt-raid-dialog .kt-raid-board h3{display:flex;align-items:center;gap:6px;color:#f7ce80;font:800 15px/1.25 var(--royal-serif)}
+.kt-raid-board h3::before{background-image:var(--royal-flag);width:27px}
+.kt-raid-dialog .kt-raid-board ol{margin-top:3px;text-shadow:0 1px 3px #020305}
+.kt-raid-body form{margin:0;position:relative}
+.kt-raid-body form::before,.kt-raid-body form::after{width:38px;height:38px;bottom:-21px}
+.kt-raid-body form::before{left:-15px;transform:scaleY(-1)}.kt-raid-body form::after{right:-15px;transform:scale(-1)}
+.kt-raid-body::after{
+  content:"";position:absolute;pointer-events:none;left:50%;bottom:-1px;transform:translateX(-50%);
+  width:144px;height:25px;background:var(--royal-anchor) center/contain no-repeat;
+}
+.kt-raid-entry button[data-raid-alert]{
+  position:relative;isolation:isolate;padding:13px 100px 11px 14px;overflow:hidden;border:1px solid #c18c52;
+  background:linear-gradient(90deg,#10100ad9,#432210ba 57%,transparent 81%),
+  url("../assets/tarot-kingdom-table/kraken-raid-v1/royal-wanted.webp") right 45%/cover no-repeat,#2c1b13;
+  box-shadow:var(--royal-filigree);
+}
+.kt-raid-entry button[data-crimson-raid]{border-color:#df8f77}
+.kt-raid-entry button[data-raid-alert]::before{
+  content:"";pointer-events:none;position:absolute;top:2px;right:4px;width:76px;height:23px;
+  background:var(--royal-crest) center/contain no-repeat;
+}
+.kt-raid-entry button[data-raid-alert] :is(strong,small){font-family:var(--royal-serif);text-shadow:0 1px 3px #030302}
+#ktLobby[data-raid-lobby]{
+  background:linear-gradient(#11272aff 32%,#102829b0 75%,#081c22e8),var(--royal-sea) center bottom/auto 68% no-repeat,#102528 !important;
+  border:1px solid #b48045;border-radius:9px;box-shadow:var(--royal-filigree);
+}
+#ktLobby[data-raid-lobby] .nv-companion-title{
+  background:var(--royal-crest) center 0/78% 44px no-repeat;padding:39px 14px 8px !important;
+  text-align:center;min-height:0;aspect-ratio:auto;
+}
+#ktLobby[data-raid-lobby] .nv-companion-title h2{position:static;width:auto;height:auto;clip-path:none;white-space:normal;transform:none;font:800 clamp(15px,4.6vw,21px)/1.35 var(--royal-serif);color:#ffe0a0}
+#ktLobby[data-raid-lobby] .kt-lobby-heading{
+  padding:7px;border:1px solid #c38b49;border-radius:6px;box-shadow:var(--royal-filigree);
+  background:linear-gradient(#200f088a,#22110978),var(--royal-wood) center/100% 100%;
+}
+#ktLobby[data-raid-lobby] #ktRoomCapacity{background:none;border:none;box-shadow:none;padding:3px;font-size:19px;color:#f4c780}
+#ktLobby[data-raid-lobby] #ktRoomMembers li{background:linear-gradient(90deg,#102725,#081b20);border-color:#936233}
+.kt-raid-depart{
+  border-color:#c18b48;border-radius:8px;box-shadow:var(--royal-filigree),0 16px 48px #030507;
+  background:linear-gradient(#1e100deb,#251911df),var(--royal-wood) center/cover,#241610;
+}
+@media(max-width:350px){
+  .kt-raid-hero{padding-inline:11px}.kt-raid-body{padding-inline:12px}.kt-raid-crest{height:42px}
+  .kt-raid-warrant{padding-left:14px;min-height:134px}
+  .kt-raid-royal{grid-template-columns:61px minmax(0,1fr);gap:6px;min-height:82px}
+  .kt-raid-royal img{width:59px;height:68px}
+  .kt-raid-entry button[data-raid-alert]{padding-right:53px}
+  .kt-raid-entry button[data-raid-alert]::before{width:47px;height:19px}
+  .kt-raid-body form::before{left:-11px}.kt-raid-body form::after{right:-11px}
+}
+.kt-raid-warrant{width:100%;min-width:0;box-sizing:border-box}
+
+.kt-raid-body .kt-raid-caller,.kt-raid-loss,.kt-raid-board li{min-width:0;overflow-wrap:anywhere}
+#ktDialog.is-raid-report .kt-dialog-box {
+  border-color:#be8b47;
+  box-shadow:inset 0 0 0 2px #251205,inset 0 0 0 3px #a8783b,0 16px 46px #030509;
+  background:linear-gradient(180deg,#071c22df,#0f2829ec 65%,#20130be8),
+    #0d2428 url("../assets/tarot-kingdom-table/kraken-raid-v1/deck-and-ocean.webp") center bottom / 100% auto no-repeat;
+}
+#ktDialog.is-raid-report #ktDialogTitle {color:#ffd895;font-family:"Yu Mincho","Hiragino Mincho ProN",Georgia,serif}
+
+#ktSetup:has(#ktLobby[data-raid-lobby]:not([hidden])) .kt-raid-entry {display:none}

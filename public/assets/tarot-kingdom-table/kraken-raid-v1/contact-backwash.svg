@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 64" preserveAspectRatio="none">
+  <defs>
+    <!-- Displaced water rolls toward the viewer, away from the hull. -->
+    <g id="roller">
+      <path fill="#4b7179" d="M-9 20 C9 29 23 28 32 23 Q45 14 56 21 Q69 31 81 37 Q95 42 113 34 L118 29 Q110 43 93 45 Q77 49 61 39 Q42 24 33 29 Q16 40 -9 30Z"/>
+      <path fill="#83a4a5" d="M-8 23 Q15 32 33 24 Q44 17 53 20 Q60 23 63 29 L59 27 Q54 24 49 26 Q43 23 36 26 Q16 36 -8 28Z M53 25 Q66 28 77 36 Q89 43 105 37 L114 32 Q107 41 97 43 Q84 46 74 40 Q62 31 53 25Z"/>
+      <path fill="#cedbd3" d="M-7 24 Q6 28 14 28 L9 30 Q21 30 30 26 L25 29 Q29 29 35 24 Q43 17 52 21 L56 25 Q50 23 47 25 L44 24 L41 26 L40 24 Q31 30 23 31 Q13 35 -7 27Z M71 34 Q77 39 83 39 L80 40 Q88 44 98 40 L96 42 Q103 41 109 37 Q100 46 88 44 L89 45 Q79 44 71 36Z"/>
+      <path fill="#eef0dc" d="M30 26 Q42 17 50 21 L54 23 Q47 21 44 24 L42 23 Q39 22 30 27Z M76 37 Q83 41 93 42 Q85 44 81 41 L81 42Z"/>
+      <path fill="#9cb7b5" d="M-1 33 Q9 37 17 35 Q9 40 -2 35Z M23 36 Q30 34 35 30 Q30 36 23 37Z M60 34 Q67 37 73 43 Q66 39 60 36Z M80 48 Q91 49 98 46 Q91 51 80 49Z"/>
+      <g fill="#e4ebe0"><ellipse cx="40" cy="17" rx="1.5" ry="1.1"/><ellipse cx="44.6" cy="14.3" rx=".8" ry="1.5"/><ellipse cx="49" cy="17.5" rx="1.2" ry=".6"/><ellipse cx="77.5" cy="34" rx=".9" ry="1.4"/><ellipse cx="86" cy="37" rx="1.2" ry=".8"/></g>
+    </g>
+  </defs>
+  <use href="#roller" transform="translate(2,0)"/>
+  <use href="#roller" transform="translate(436,8) scale(-1.14,.93)"/>
+</svg>

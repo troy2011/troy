@@ -1,0 +1,1056 @@
+/* Nassau tavern: shared materials with a separate portrait composition for the menu. */
+.kt-tavern-theme {
+  --nv-ink: #fff4d8;
+  --nv-gold: #efd193;
+  --nv-brass: #a96d37;
+  --nv-edge: #63401f;
+  --nv-shadow: #0f0704;
+  --nv-wood: linear-gradient(102deg, rgb(255 181 101 / 4%), transparent 57%, rgb(0 0 0 / 12%)),
+             repeating-linear-gradient(2deg, rgb(238 169 95 / 3%) 0 1px, transparent 1px 6px, rgb(0 0 0 / 6%) 6px 9px),
+             linear-gradient(161deg, #3a2316, #20100a 78%);
+  color: var(--nv-ink);
+  background: radial-gradient(ellipse at 50% 38%, #412618, #140c07 70%, #080504);
+}
+.kt-tavern-theme [hidden] { display: none !important; }
+.kt-tavern-theme :is(button,a,summary,input):focus-visible {
+  outline: 3px solid #ffe2a6;
+  outline-offset: 3px;
+}
+.kt-tavern-main #ktApp:has(> .kt-tavern-setup:not([hidden])) {
+  max-width: 520px;
+  padding: 0;
+  background: #1b0d07;
+  box-shadow: 0 0 90px #000;
+}
+.kt-tavern-setup {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.kt-tavern-cover { position: relative; }
+/* Replace only the scenery band: the approved title and painted controls stay pixel-identical. */
+.kt-tavern-brand { position:relative; }
+.kt-tavern-brand::after {
+  content:""; position:absolute; inset:22% 0 45.1%; pointer-events:none;
+  background:var(--kt-harbor-art,url("../assets/tarot-kingdom-table/kingdom-scenes-v1/harbor.webp")) center 54% / cover no-repeat;
+  mask-image:linear-gradient(transparent,#000 13%,#000 87%,transparent);
+}
+.kt-tavern-setup[data-harbor="damaged"] {--kt-harbor-art:url("../assets/tarot-kingdom-table/kingdom-scenes-v1/harbor-damaged.webp")}
+.kt-tavern-setup[data-harbor="repairing"] {--kt-harbor-art:url("../assets/tarot-kingdom-table/kingdom-scenes-v1/harbor-repairing.webp")}
+.kt-harbor-recovery {
+  position:absolute;z-index:1;left:7%;right:7%;bottom:45.5%;margin:0;
+  pointer-events:none;padding:4px 8px;text-align:center;
+  background:#0a1114e8;border-block-start:1px solid #91724f;border-radius:2px;
+  color:#ffe8ba;font:700 clamp(12px,3.45vw,16px)/1.4 system-ui,sans-serif;
+  text-shadow:0 1px 2px #000;
+}
+html[lang="en"] .kt-tavern-brand::after { inset:19% 0 45.1%; }
+
+.kt-tavern-brand h1 { margin: 0; padding: 0; color: #ffe4a7; }
+.kt-tavern-title-art { display: block; width: 100%; height: auto; margin: 0; }
+.kt-title-en { display: none; }
+html[lang="en"] .kt-tavern-brand {
+  aspect-ratio: 500 / 950;
+  background: #190e08 url("../assets/tarot-kingdom-table/nassau-preview/tavern-room.webp") center / cover no-repeat;
+}
+html[lang="en"] .kt-tavern-title-art { display: none; }
+html[lang="en"] .kt-title-en {
+  display: block; text-align: center; padding: 7% 4%;
+  font: 700 clamp(1.6rem, 7vw, 2.65rem)/1.1 Georgia, serif;
+  color: #ffe5a9; text-shadow: 0 2px 5px #150803;
+  background: linear-gradient(#160a05d9, transparent);
+}
+.kt-title-en small { display: block; font: 700 .44em/1.8 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .16em; }
+/* Hit areas are proportional to the original 500 × 950 A artwork. */
+.kt-tavern-nav, .kt-tavern-nav-pair { display: contents; }
+.kt-tavern-cover .kt-tavern-plaque {
+  position: absolute;
+  top: var(--nv-top);
+  left: var(--nv-left);
+  width: var(--nv-width);
+  height: max(44px, var(--nv-height));
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+  appearance: none;
+  text-decoration: none;
+}
+.kt-tavern-cover .kt-title-shop {
+  position:absolute; z-index:1; inset: max(8px,env(safe-area-inset-top)) 9px auto auto;
+  width:clamp(46px,12.5vw,58px); aspect-ratio:1; min-height:44px; margin:0; padding:0;
+  border:0; border-radius:7px; font-size:0;
+  background:transparent url("../assets/tarot-kingdom-table/shop-v1/market-sign.webp") center / contain no-repeat;
+  box-shadow:0 3px 6px #090503b8;
+}
+.kt-tavern-cover .kt-title-shop::after {
+  content:"SHOP"; position:absolute; inset:auto 2px 4px; display:block;
+  color:#fff; text-align:center; font:900 clamp(11px,3.2vw,15px)/1 Arial,sans-serif;
+  letter-spacing:.07em; text-shadow:0 1px 2px #000,0 0 3px #000,0 0 5px #000; pointer-events:none;
+}
+.kt-tavern-cover .kt-title-shop:is(:hover,:focus-visible) { filter:brightness(1.18); }
+.kt-tavern-cover [data-tavern-mode="online"] { --nv-top: 55.6%; --nv-left: 5.8%; --nv-width: 88.6%; --nv-height: 12.7%; }
+.kt-tavern-cover [data-tavern-mode="rated"] { --nv-top: 69.8%; --nv-left: 9.4%; --nv-width: 82%; --nv-height: 7.6%; }
+.kt-tavern-cover [data-tavern-mode="practice"] { --nv-top: 78.6%; --nv-left: 9.4%; --nv-width: 82%; --nv-height: 7.6%; }
+.kt-tavern-cover .kt-tavern-nav-pair a { --nv-top: 88.75%; --nv-left: 9.4%; --nv-width: 38.6%; --nv-height: 5.6%; }
+.kt-tavern-cover #ktTavernSettings { --nv-top: 88.75%; --nv-left: 53%; --nv-width: 38.4%; --nv-height: 5.6%; }
+.kt-tavern-cover .kt-tavern-plaque:active { background: rgb(0 0 0 / 22%); }
+@media (hover: hover) {
+  .kt-tavern-cover .kt-tavern-plaque:hover { background: rgb(255 204 120 / 12%); }
+}
+.kt-tavern-live-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+html[lang="en"] .kt-tavern-cover .kt-tavern-plaque {
+  border: 1px solid #a9783b;
+  background: linear-gradient(155deg,#6b3e22,#2c150c 70%);
+  box-shadow: inset 0 0 0 2px #321a0d, 0 3px 9px #0f0704ad;
+}
+html[lang="en"] .kt-tavern-live-label {
+  position: static; width: auto; height: auto; overflow: visible;
+  clip-path: none; color: #ffe8b1; text-align: center;
+}
+html[lang="en"] .nv-companion-title {
+  background: var(--nv-wood); border-bottom: 1px solid #a9783b;
+  display: grid; place-items: center; aspect-ratio: auto; min-height: 72px;
+}
+html[lang="en"] .nv-companion-title .kt-tavern-live-label { margin: 0; font: 700 1.25rem Georgia, serif; }
+@media (min-width: 600px) {
+  .kt-tavern-main #ktApp:has(> .kt-tavern-setup:not([hidden])) {
+    max-width: clamp(360px, 52.6316svh, 520px);
+  }
+}
+@media (forced-colors: active) {
+  .kt-tavern-live-label { position: static; width: auto; height: auto; clip-path: none; color: ButtonText; background: ButtonFace; }
+}
+.kt-tavern-console {
+  padding: 5px clamp(15px, 5vw, 27px) max(24px, env(safe-area-inset-bottom));
+  background: linear-gradient(#190b05, #24120a);
+}
+.kt-tavern-console .kt-home-account { justify-content: center; padding: 0 .1rem; gap: .50rem; margin: .6rem 0; }
+.kt-tavern-console .kt-home-account > :is(button,a) { min-height: 44px; }
+.kt-tavern-console .kt-home-account p:empty { display: none; }
+.kt-tavern-theme :is(.kt-mode-panel,.kt-notes,#ktLobby,.kt-tavern-doc,.tt-menu,.kt-dialog-box,.kt-settings,.kt-avatar-shop-dialog) {
+  color: var(--nv-ink);
+  border-color: var(--nv-brass);
+  background: var(--nv-wood);
+  box-shadow: inset 0 0 0 2px #643a214d, inset 0 0 24px #180a05a8, 0 7px 24px #160904a0;
+}
+.kt-tavern-theme :is(.kt-tavern-doc,.tt-menu) {
+  margin-block: 22px;
+  padding: clamp(16px, 4.4vw, 28px);
+}
+.kt-tavern-theme :is(.kt-tavern-doc,.tt-menu) > :is(h1,.kt-eyebrow) { color: var(--nv-gold); }
+.kt-tavern-theme .kt-tavern-doc :is(li,p) { max-width: 70ch; overflow-wrap: anywhere; }
+.kt-tavern-theme .kt-tavern-doc :is(h2, h3) { color: var(--nv-gold); }
+.kt-tavern-theme :is(.kt-mode-panel,#ktLobby,.kt-dialog-box,.kt-settings) :is(h2,h3) { color: var(--nv-gold); }
+.kt-tavern-theme .kt-mode-panel { padding: 1rem; gap: .7rem; border-radius: 7px; }
+.kt-tavern-theme .kt-mode-panel input:not([type="checkbox"]) {
+  background: #1d110c;
+  color: var(--nv-ink);
+  border-color: var(--nv-edge);
+}
+.kt-tavern-theme :is(.tt-coach,.kt-settings) { border-color: var(--nv-brass); }
+@media (max-width: 349px) {
+  .kt-tavern-nav { margin-inline: 6.7%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kt-tavern-plaque { transition: none; }
+  #ktSetup.nv-on-page .kt-mode-options summary::after { transition: none; }
+}
+
+
+/* Source-board crops carry only stable illustration. All state and controls are live. */
+.nv-companion-title, .nv-tutorial-header { position: relative; }
+.nv-companion-title { aspect-ratio: var(--nv-hero-ratio); background: var(--nv-hero) center / 100% 100% no-repeat; }
+.nv-waiting { --nv-hero: url("../assets/tarot-kingdom-table/nassau-preview/waiting-top.webp"); --nv-hero-ratio: 418 / 189; }
+.nv-practice { --nv-hero: url("../assets/tarot-kingdom-table/nassau-preview/practice-top.webp"); --nv-hero-ratio: 419 / 382; }
+.nv-settings { --nv-hero: url("../assets/tarot-kingdom-table/nassau-preview/settings-top.webp"); --nv-hero-ratio: 419 / 171; }
+.nv-tutorial { --nv-hero: url("../assets/tarot-kingdom-table/nassau-preview/tutorial-top.webp"); --nv-hero-ratio: 419 / 151; }
+.nv-plate-back { position: absolute; z-index: 2; top: 13px; left: 15px; width: 45px; height: 45px; border: 0; border-radius: 6px; background: transparent; cursor: pointer; }
+.nv-plate-back:hover { background: #ffdeb534; }
+.nv-plate-back:active { background: #0005; }
+.kt-tavern-console > .nv-practice { display: none; }
+.kt-tavern-theme :is(#ktSetup.nv-on-page,#ktSetup:has(#ktLobby:not([hidden]))) > .kt-tavern-cover { display: none; }
+.kt-tavern-theme :is(#ktSetup.nv-on-page,#ktSetup:has(#ktLobby:not([hidden]))) > .kt-tavern-console {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: 0;
+  border: 1px solid #bc864b;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 3px #2f1a0d,0 10px 35px #090503;
+  background: url("../assets/tarot-kingdom-table/nassau-preview/clean-wood.webp") center / 100% auto repeat-y,#201208;
+}
+#ktSetup[data-nv-mode="practice"] .kt-tavern-console > .nv-practice { display: block; }
+#ktSetup.nv-on-page #ktCpuMode { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+#ktSetup.nv-on-page #ktTavernSeats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 5.6%;
+  padding: .55rem .8rem .85rem;
+  border: 1px solid #c28d53;
+  border-radius: 6px;
+  background: #1b100ac9;
+  color: #ffe5b2;
+}
+#ktSetup.nv-on-page #ktTavernSeats legend { margin-inline: auto; padding: 0 .4rem; color: #ffe5b2; font: 800 1.2rem var(--kt-serif); }
+#ktSetup.nv-on-page #ktTavernSeats label { flex: 1; text-align: center; }
+#ktSetup.nv-on-page #ktTavernSeats label:has([value="3"]) { order: -1; }
+#ktSetup.nv-on-page #ktTavernSeats label span { display: grid; place-items: center; min-height: 46px; color: #ffe8b8; background: #503823; border-color: #b88651; font: 800 1.15rem var(--kt-serif); }
+#ktSetup.nv-on-page #ktTavernSeats input:checked + span { color: #2c1908; background: linear-gradient(#f0cc78,#b7782c); }
+.kt-tavern-theme :is(#ktSetup.nv-on-page #ktTavernCpu,#ktTavernOnline:has(#ktLobby:not([hidden])),#ktLobby) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+#ktSetup.nv-on-page #ktStart { width: 100%; min-height: 65px; }
+#ktSetup.nv-on-page #ktTutorial { display: grid; place-items: center; width: 100%; min-height: 50px; padding: 6px 12px; font-size: 1.1rem; font-weight: 800; text-decoration: none; }
+#ktSetup.nv-on-page :is(.kt-home-account,.kt-notes),
+#ktSetup:has(#ktLobby:not([hidden])) :is(.kt-home-account,.kt-notes),
+#ktTavernOnline:has(#ktLobby:not([hidden])) > :not(#ktLobby,#ktOnlineStatus) { display: none; }
+#ktTavernOnline:has(#ktLobby:not([hidden])) > #ktOnlineStatus { order: 2; text-align: center; }
+#ktLobby { position: relative; display: grid; gap: .6rem; padding-bottom: 72px !important; background: url("../assets/tarot-kingdom-table/nassau-preview/waiting-foot.webp") center bottom / 100% auto no-repeat !important; }
+#ktLobby > :not(.nv-companion-title,.nv-plate-back) { margin-inline: 6%; }
+#ktLobby .kt-lobby-heading { display: grid; justify-items: stretch; gap: 7px; }
+#ktRoomCapacity { grid-row: 1; margin: 0; }
+#ktLobby h3 { margin: 0; text-align: center; padding: 5px; font-size: 1rem; }
+#ktLobby h3 strong { margin-left: .35rem; letter-spacing: .15em; }
+#ktRoomMembers { display: grid; gap: 5px; padding: 0; list-style: none; }
+#ktRoomMembers li { display: grid; grid-template-columns: 1.25rem minmax(0,1fr) auto; align-items: center; min-height: 41px; gap: .45rem; padding: 4px 9px; color: #ffe8bf; background: linear-gradient(100deg,#261308,#432412); border: 1px solid #996435; border-radius: 5px; }
+#ktRoomMembers li::before { content: ""; display: block; width: 1.25rem; height: 1.25rem; background: radial-gradient(circle at 50% 24%, currentColor 0 23%,transparent 25%),radial-gradient(ellipse at 50% 100%,currentColor 0 53%,transparent 56%); }
+#ktRoomMembers li.nv-seat-vacant::before { opacity: .40; }
+#ktRoomMembers span { overflow-wrap: anywhere; }
+#ktRoomMembers small { padding: 2px 5px; border: 1px solid #ad7842; border-radius: 3px; }
+.kt-tavern-theme :is(#ktStart,#ktTutorial,#ktRoomCapacity,#ktRoomStart,#ktRoomLeave,#ttPlay,#ttPass) {
+  color: #fff0cd;
+  border: 1px solid #bc8248;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 2px #271305;
+  background: url("../assets/tarot-kingdom-table/nassau-preview/tavern-plaque.webp") center / 100% 100% no-repeat,#43230f;
+  font-family: var(--kt-serif);
+  text-shadow: 0 2px 3px #0e0701;
+}
+#ktRoomCapacity { padding: 14px 5px; text-align: center; font-size: clamp(1.05rem, 5.4vw, 1.5rem); font-weight: 800; }
+#ktRoomStart { min-height: 52px; }
+#ktRoomLeave { justify-self: center; padding-inline: 1.2rem; }
+#ktRoomStart:disabled { filter: grayscale(.65); opacity: .6; }
+.kt-tavern-theme #ktSettingsDialog { width: min(94vw, 455px); max-height: 96svh; min-height: min(720px, 93svh); padding: 0 0 65px; border: 1px solid #ae793f; border-radius: 5px; background: url("../assets/tarot-kingdom-table/nassau-preview/settings-foot.webp") center bottom / 100% auto no-repeat,url("../assets/tarot-kingdom-table/nassau-preview/clean-wood.webp") center / 100% auto repeat-y,#201208; }
+#ktSettingsDialog .nv-companion-title { display: block; margin: 0; }
+#ktSettingsDialog .kt-settings-option { margin: 0 5%; padding: 14px 10px; border: 1px solid #875827; background: #21140acc; color: #ffe6b5; }
+#ktSettingsDialog .kt-settings-option input { accent-color: #c88d42; }
+#ktSettingsDialog .kt-settings-option select { min-height:36px; padding:4px 8px; color:#f4dcb5; background:#281b15; border:1px solid #a67b4a; border-radius:4px; font:inherit; color-scheme:dark; }
+#ktSettingsDialog form > p { margin: 24px 10px; text-align: center; }
+#ktSettingsDialog a { color: #ffe7b6; }
+.kt-tavern-tutorial #ttApp { max-width: 460px; }
+.kt-tavern-theme.kt-tavern-tutorial :is(#ttMenu,#ttTable) { position: relative; margin: 0; padding: 0 0 90px; border-radius: 5px; border: 1px solid #ae793f; background: url("../assets/tarot-kingdom-table/nassau-preview/tutorial-foot.webp") center bottom / 100% auto no-repeat,url("../assets/tarot-kingdom-table/nassau-preview/clean-wood.webp") center / 100% auto repeat-y,#201208; }
+.kt-tavern-tutorial #ttTable { gap: .4rem; }
+.kt-tavern-tutorial :is(#ttTable,#ttMenu) > :not(.nv-companion-title,.nv-tutorial-header,.nv-plate-back) { margin-inline: 4%; }
+.kt-tavern-tutorial .tt-bar { position: static; box-shadow: none; border-color: #a47440; min-height: 45px; background: #312011; }
+.kt-tavern-tutorial .tt-hand { overflow: auto; padding-block: 10px; }
+.kt-tavern-tutorial .tt-coach { border-color: #9f6a35; background: #26170d; color: #ffe4ad; }
+.kt-tavern-tutorial .tt-actions { position: relative; inset: auto; box-shadow: none; background: transparent; padding-bottom: 0; }
+.kt-tavern-tutorial #ttPlay { order: -1; }
+
+
+.kt-tavern-theme #ktSetup.nv-on-page #ktTavernCpu {
+  padding: 14px 7% 0;
+  background: none;
+}
+.kt-tavern-theme #ktSetup.nv-on-page .kt-mode-actions { grid-template-columns: minmax(0,1fr); }
+.kt-tavern-theme :is(#ktSetup.nv-on-page #ktStart,#ktLobby #ktRoomStart,#ktLobby #ktRoomLeave) {
+  border-color: #c69453;
+  color: #fff0cd;
+  background: url("../assets/tarot-kingdom-table/nassau-preview/tavern-plaque.webp") center / 100% 100% no-repeat,#43230f;
+  font: 800 clamp(1.15rem,5.8vw,1.65rem) var(--kt-serif);
+  text-shadow: 0 2px 4px #150702;
+}
+#ktLobby #ktRoomStart { width: auto; justify-self: stretch; margin-top: 0; }
+#ktLobby #ktRoomLeave { font-size: 1.08rem; }
+#ktLobby #ktRoomCapacity { font-size: clamp(1.1rem,6.3vw,1.65rem); }
+#ktLobby .kt-lobby-heading h3 { color: #ffe3b0; }
+#ktSettingsDialog .kt-settings-option { min-height: 75px; margin-top: -1px; }
+#ktSettingsDialog .kt-settings-option strong { font: 800 1.15rem var(--kt-serif); }
+#ktSettingsDialog input[role="switch"] { appearance: none; width: 59px; height: 31px; border-radius: 99px; border: 1px solid #b88a56; background: radial-gradient(circle at 14px 50%,#e2c69e 0 10px,transparent 11px),#49301d; }
+#ktSettingsDialog input[role="switch"]:checked { background: radial-gradient(circle at calc(100% - 14px) 50%,#fff1ce 0 10px,transparent 11px),#80552e; }
+@media (forced-colors: active) { #ktSettingsDialog input[role="switch"] { appearance: auto; } }
+.kt-tavern-tutorial #ttTable .tt-field { background: radial-gradient(ellipse at 48% 30%,#614128,#25160d 83%); border-color: #aa783e; }
+
+
+#ktRoomMembers li { grid-template-columns: 40px minmax(0,1fr) auto; min-height: 48px; padding: 3px 9px; }
+#ktRoomMembers li::before { justify-self: center; }
+#ktRoomMembers li.nv-seat-with-icon::before { display: none; }
+#ktRoomMembers .nv-player-avatar {
+  display: block;
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  border-radius: 6px;
+  border: 1px solid #a66d37;
+  background: #110805;
+}
+
+
+/* Give the first switch its own visible top rail beneath the hero art. */
+#ktSettingsDialog .nv-settings + .kt-settings-option {
+  position: relative;
+  margin-top: 9px;
+  border-top: 2px solid #c68b4f;
+  border-radius: 6px 6px 0 0;
+  box-shadow: inset 0 2px #2b1509;
+}
+#ktSettingsDialog .nv-settings + .kt-settings-option::before,
+#ktSettingsDialog .nv-settings + .kt-settings-option::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 3px;
+  inline-size: 8px;
+  block-size: 8px;
+  border-block-start: 1px solid #a77341;
+  pointer-events: none;
+}
+#ktSettingsDialog .nv-settings + .kt-settings-option::before { inset-inline-start: 3px; border-inline-start: 1px solid #a77341; }
+#ktSettingsDialog .nv-settings + .kt-settings-option::after { inset-inline-end: 3px; border-inline-end: 1px solid #a77341; }
+
+
+
+/* One continuous source panel; fixed top/bottom proportions, clean wood behind live controls. */
+.kt-tavern-theme #ktSettingsDialog {
+  container-type: inline-size;
+  padding-bottom: 0;
+  background: #211309;
+}
+#ktSettingsDialog > form {
+  position: relative;
+  isolation: isolate;
+  min-height: min(718px, calc(93svh - 2px));
+  padding-bottom: 32px;
+}
+#ktSettingsDialog > form::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-image: url("../assets/tarot-kingdom-table/nassau-preview/settings-wood-continuous.webp") 171 0 91 0 fill / 40.81cqw 0 21.72cqw 0 stretch;
+}
+html[lang="en"] .kt-tavern-theme #ktSettingsDialog { border-image-source: none; background: var(--nv-wood); }
+#ktSettingsDialog .nv-settings { background: none; }
+
+
+/* The tutorial body shares the same continuous source frame as its heading. */
+.kt-tavern-theme.kt-tavern-tutorial :is(#ttMenu,#ttTable) {
+  container-type: inline-size;
+  isolation: isolate;
+  background: #201208;
+}
+.kt-tavern-theme.kt-tavern-tutorial :is(#ttMenu,#ttTable)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-image: url("../assets/tarot-kingdom-table/nassau-preview/tutorial-wood-continuous.webp") 151 0 110 0 fill / 36.0382cqw 0 26.253cqw 0 stretch;
+}
+.kt-tavern-tutorial :is(#ttMenu,#ttTable) .nv-tutorial { background: none; }
+.kt-tavern-tutorial #ttTable > :not(.nv-tutorial-header) { margin-inline: 6%; }
+.kt-tavern-tutorial #ttTable .tt-actions { margin-bottom: 6px; }
+
+/* Continue the existing framed settings material below the preference switches. */
+#ktSettingsDialog .kt-settings-account {
+  margin: 16px 5% 0;
+  padding: 9px 12px 12px;
+  border: 1px solid #a77341;
+  box-shadow: inset 0 0 0 2px #21150b;
+  background: #22140ce8;
+  color: #ffe6b5;
+}
+.kt-settings-account h3 {
+  margin: 0 0 9px;
+  padding: 0 0 7px;
+  border-bottom: 1px solid #745031;
+  font: 800 1rem var(--kt-serif);
+}
+.kt-settings-account .kt-settings-rating { display: grid; gap: 3px; }
+/* Signed out there is no rating to show: hide the empty heading rather than leave it standing alone. */
+.kt-settings-account .kt-settings-rating:has(#ktAccount:empty) { display: none; }
+.kt-settings-account #ktAccount { margin: 0; color: #f4dfb6; font-size: .83rem; line-height: 1.5; }
+.kt-settings-account-actions { display: grid; gap: 8px; margin-top: 10px; }
+.kt-settings-account-actions > button { width: 100%; min-height: 46px; margin: 0; padding: 6px 12px;  }
+.kt-settings-account-actions .kt-role-record-entry { display: flex; justify-content: space-between; align-items: center; }
+.kt-settings-account-actions .kt-role-record-entry::after { content: "›"; font-size: 20px; line-height: 1; color: #d2a168; }
+.kt-settings-account-actions .kt-avatar-shop-icon, .kt-settings-account-actions .kt-avatar-shop-token { width: 28px; height: 28px; font-size: 16px; }
+.kt-settings-account-actions > button[hidden] { display: none; }
+
+/* ---- Menu pages (2026-11-21): every menu choice is a full screen page with a visible back button. ---- */
+
+/* The menu itself fits the screen: the art is sized by the shorter side and sits in the middle. */
+.kt-tavern-main #ktApp:has(> #ktSetup[data-nv-mode=""]:not([hidden])) {
+  max-width: min(520px, 52.6316svh);
+  justify-content: center;
+}
+#ktSetup[data-nv-mode=""] > .kt-tavern-console { display: none; }
+
+/* The foot illustration closes every page at the bottom of the screen. */
+.kt-tavern-theme #ktSetup.nv-on-page:not(:has(#ktLobby:not([hidden]))) > .kt-tavern-console {
+  padding-bottom: calc(21% + env(safe-area-inset-bottom));
+  background:
+    url("../assets/tarot-kingdom-table/nassau-preview/practice-foot.webp") center bottom / 100% auto no-repeat,
+    url("../assets/tarot-kingdom-table/nassau-preview/clean-wood.webp") center / 100% auto repeat-y,
+    #201208;
+}
+
+/* Practice keeps its painted heading; on short screens its lower edge is cropped instead of pushing the page into a scroll. */
+#ktSetup[data-nv-mode="practice"] .nv-practice {
+  max-height: 34svh;
+  background-size: 100% auto;
+  background-position: center top;
+}
+
+/* Online and CPU pages: a helm, a live title and a rule beneath, in the style of the painted headings. */
+.nv-page-head { display: none; }
+#ktSetup:is([data-nv-mode="online"],[data-nv-mode="rated"]):not(:has(#ktLobby:not([hidden]))) .nv-page-head {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 12px 64px 14px;
+  background: var(--nv-page-head-art, radial-gradient(ellipse at 50% 30%, #ffc76b1f, transparent 70%));
+}
+.nv-page-helm { width: min(132px, 42vw); height: auto; filter: drop-shadow(0 3px 4px #0a0402); }
+#ktSetup[data-nv-mode="online"] .nv-page-head {
+  --nv-page-head-art:linear-gradient(180deg,#100b0790 4%,#100b0710 35%,#201208 100%),
+    url("../assets/tarot-kingdom-table/kingdom-scenes-v1/port-tavern.webp") center 55% / cover no-repeat;
+}
+#ktSetup[data-nv-mode="online"] .nv-page-helm { visibility:hidden; }
+#ktLobby[data-port-tavern] .nv-waiting {
+  background:linear-gradient(180deg,#100b0745,#100b0720 42%,#201208df),
+    url("../assets/tarot-kingdom-table/kingdom-scenes-v1/port-tavern.webp") center 57% / cover no-repeat;
+}
+#ktLobby[data-port-tavern] .nv-waiting .kt-tavern-live-label {
+  position:absolute; inset:auto 0 8%; width:auto; height:auto; clip-path:none;
+  margin:0; text-align:center; color:#ffe5bc;
+  font:800 clamp(1.3rem,6.2vw,2rem)/1.15 var(--kt-serif); text-shadow:0 2px 5px #190c06,0 0 9px #190c06;
+}
+#ktLobby[data-port-tavern] .nv-plate-back {
+  border:1px solid #b98953; background:#1a0f0be5;
+}
+#ktLobby[data-port-tavern] .nv-plate-back::before {
+  content:""; position:absolute; width:11px; height:11px; left:17px; top:16px;
+  border-left:2px solid #f7dfa6; border-bottom:2px solid #f7dfa6; rotate:45deg;
+}
+
+.nv-page-title {
+  margin: -4px 0 0;
+  color: #f7dfa6;
+  font: 800 clamp(1.75rem, 8.6vw, 2.35rem)/1.15 var(--kt-serif);
+  letter-spacing: .1em;
+  text-shadow: 0 2px 0 #3a1a07, 0 0 14px #ffb85a59;
+  white-space: nowrap;
+}
+.nv-page-head::after {
+  content: "";
+  width: min(240px, 70%);
+  height: 2px;
+  margin-top: 6px;
+  background: linear-gradient(90deg, transparent, #d9a75e 25% 75%, transparent);
+}
+
+/* One back button for every page. Practice paints its own arrow; the others draw one. */
+.nv-page-back { z-index: 3; }
+#ktSetup:has(#ktLobby:not([hidden])) .nv-page-back { display: none; }
+#ktSetup:is([data-nv-mode="online"],[data-nv-mode="rated"]) .nv-page-back::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: 18px;
+  width: 13px;
+  height: 13px;
+  border-bottom: 3px solid #f6e3bd;
+  border-left: 3px solid #f6e3bd;
+  border-radius: 1px;
+  transform: rotate(45deg);
+  filter: drop-shadow(0 1px 1px #0008);
+}
+
+/* The online entry form, laid out like the other pages instead of a stock panel. */
+.kt-tavern-theme #ktSetup[data-nv-mode="online"] #ktTavernOnline:not(:has(#ktLobby:not([hidden]))) {
+  margin: 0;
+  padding: 14px 7% 0;
+  gap: 12px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+#ktSetup[data-nv-mode="online"] #ktOnlineMode { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+.kt-room-rule { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 .5rem; min-width:0; margin:0; padding:0; border:0; }
+.kt-room-rule legend { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+.kt-room-rule label { display:flex; align-items:center; gap:.4rem; min-height:44px; color:#fff0cd; cursor:pointer; }
+.kt-room-rule input { flex:none; width:18px; height:18px; margin:0; accent-color:#d6a751; }
+#ktRoomRulesSummary { margin-block:0; color:#ffe5b2; font-size:.94rem; text-align:center; }
+#ktSetup[data-nv-mode="online"] .kt-mode-heading { display: contents; }
+#ktSetup[data-nv-mode="online"] .kt-online-name {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  color: #ffe5b2;
+  font: 800 1rem var(--kt-serif);
+}
+#ktSetup[data-nv-mode="online"] :is(#ktNickname,#ktJoinCode) {
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid #a77341;
+  border-radius: 6px;
+  color: #fff0cd;
+  background: #170d07;
+  font-size: 1rem;
+}
+#ktSetup[data-nv-mode="online"] #ktJoinCode { letter-spacing: .12em; }
+#ktSetup[data-nv-mode="online"] .kt-join { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.kt-tavern-theme #ktSetup.nv-on-page :is(#ktCreateRoom,#ktRatedCpu,#ktJoinRoom,#ktResume) {
+  border: 1px solid #c69453;
+  border-radius: 5px;
+  color: #fff0cd;
+  background: url("../assets/tarot-kingdom-table/nassau-preview/tavern-plaque.webp") center / 100% 100% no-repeat, #43230f;
+  box-shadow: inset 0 0 0 2px #271305, 0 4px 10px #0008;
+  font-family: var(--kt-serif);
+  text-shadow: 0 2px 3px #0e0701;
+}
+.kt-tavern-theme #ktSetup.nv-on-page :is(#ktCreateRoom,#ktRatedCpu) {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 62px;
+  font-size: clamp(1.15rem, 5.8vw, 1.55rem);
+  font-weight: 800;
+}
+.kt-tavern-theme #ktSetup.nv-on-page #ktJoinRoom { min-height: 48px; padding-inline: 1.1rem; font-size: 1.05rem; }
+#ktSetup.nv-on-page :is(#ktOnlineStatus, #ktRatedCpuStatus):empty { display: none; }
+#ktSetup.nv-on-page :is(#ktOnlineStatus, #ktRatedCpuStatus) { margin: 0; padding: 8px 10px; border-left: 3px solid #d39a52; color: #ffe2ad; background: #1a0e07cc; font-size: .9rem; }
+#ktSetup.nv-on-page .kt-mode-caption { color: #e9cd98; font-size: .88rem; line-height: 1.6; text-align: center; }
+
+/* CPU and practice pages. The CPU page's few controls sit in the middle of the space, not at its top. */
+#ktSetup[data-nv-mode="rated"] #ktTavernSeats { margin-top: auto; }
+.kt-tavern-theme #ktSetup[data-nv-mode="rated"] #ktTavernCpu { margin-bottom: auto; }
+#ktSetup.nv-on-page .kt-mode-actions { display: grid; gap: 10px; }
+#ktSetup.nv-on-page #ktRatingSetup { margin: 4px 0 0; border-color: #a77341; background: #1a0e07cc; }
+#ktSetup.nv-on-page .kt-mode-options {
+  border: 1px solid #875827;
+  border-radius: 6px;
+  background: #21140acc;
+  color: #ffe6b5;
+}
+#ktSetup.nv-on-page .kt-mode-options summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 12px;
+  font: 800 1rem var(--kt-serif);
+  cursor: pointer;
+  list-style: none;
+}
+#ktSetup.nv-on-page .kt-mode-options summary::-webkit-details-marker { display: none; }
+#ktSetup.nv-on-page .kt-mode-options summary::after { content: "›"; color: #d2a168; font-size: 1.4rem; transition: transform .15s; }
+#ktSetup.nv-on-page .kt-mode-options[open] summary::after { transform: rotate(90deg); }
+#ktSetup.nv-on-page .kt-mode-options .kt-check { margin: 0; padding: 0 12px 6px; }
+
+/* Short phones: tighten the page so it still fits without scrolling. */
+@media (max-height: 640px) {
+  #ktSetup:is([data-nv-mode="online"],[data-nv-mode="rated"]) .nv-page-head { padding-block: 6px 8px; }
+  .nv-page-helm { width: min(100px, 32vw); }
+  .nv-page-title { font-size: clamp(1.5rem, 7.5vw, 2rem); }
+  .kt-tavern-theme #ktSetup.nv-on-page :is(#ktCreateRoom,#ktRatedCpu) { min-height: 54px; }
+  #ktSetup.nv-on-page #ktStart { min-height: 56px; }
+  .kt-tavern-theme #ktSetup[data-nv-mode="online"] #ktTavernOnline:not(:has(#ktLobby:not([hidden]))) { gap: 7px; padding-top: 7px; }
+  #ktSetup.nv-on-page #ktTavernSeats { padding: .35rem .7rem .6rem; }
+  #ktSetup.nv-on-page #ktTavernSeats label span { min-height: 42px; }
+}
+
+.kt-home-resume { position: absolute; z-index: 2; inset: 12px 0 auto; display: grid; justify-items: center; padding-inline: 12px; pointer-events: none; }
+.kt-home-resume > button {
+  pointer-events: auto; min-height: 44px; padding: 7px 16px;
+  border: 1px solid #d7a85e; border-radius: 7px;
+  background: linear-gradient(#4b2c16, #23140b); color: #ffe7ae;
+  font: 800 1rem var(--kt-serif); box-shadow: 0 3px 12px #000b;
+}
+.kt-home-resume > button:disabled { opacity: .75; cursor: progress; }
+.kt-home-resume > button[hidden], .kt-home-resume > p:empty { display: none; }
+.kt-home-resume > p { margin: 6px 0 0; padding: 5px 10px; background: #21140a; border-radius: 4px; color: #ffdfaf; }
+
+@font-face {
+  font-family:"Shop Original Mincho"; font-weight:900; font-style:normal; font-display:swap;
+  src:url("../assets/tarot-kingdom-table/shop-v1/shop-a-mincho.otf") format("opentype");
+}
+/* The approved A illustration supplies the exact Japanese lettering and plaques. */
+.kt-tavern-theme #ktShopHub {
+  box-sizing:border-box; position:fixed; margin:auto; width:min(100vw,460px);
+  height:min(100dvh,747px); max-width:100vw; max-height:100dvh;
+  padding:0; border:0; border-radius:0; overflow:auto;
+  background:#110905; box-shadow:0 0 32px #000c;
+}
+.kt-shop-hub::backdrop { background:#090503d9; }
+.kt-shop-hub-content { width:100%; height:100%; min-height:450px; position:relative; text-align:center; }
+.kt-shop-a-art { display:block; width:100%; height:100%; position:absolute; inset:0; pointer-events:none; }
+.kt-tavern-theme .kt-shop-hub #ktShopHubTitle {
+  position:absolute; inset:10% 27% auto; height:8%; margin:0;
+  display:grid; place-items:center; font:900 clamp(1.8rem,8vw,3.1rem)/1 Georgia,serif; color:#ffe5a8;
+}
+.kt-tavern-theme .kt-shop-hub :is(.kt-shop-hub-categories > .kt-shop-art-action,#ktShopHubClose) {
+  position:absolute; left:8.99%; width:83.5%; height:11.67%; min-height:44px;
+  display:grid; place-items:center; box-sizing:border-box; margin:0; padding:0;
+  border:0; border-radius:0; background:none; color:#ffebbd; box-shadow:none; transform:none;
+  font:900 clamp(1.12rem,6.2vw,1.85rem)/1.1 "Shop Original Mincho","Yu Mincho","Noto Serif CJK JP",Georgia,serif;
+  text-shadow:0 2px 1px #190800; cursor:pointer;
+}
+.kt-shop-a-crew { top:48.09%; }
+.kt-shop-a-ship { top:61.87%; }
+.kt-tavern-theme #ktShopHub :is(.kt-shop-a-back,.kt-shop-a-flag).kt-shop-art-action {
+  top:74.72%; width:40.6%; height:8.65%; font-size:clamp(1.02rem,4.6vw,1.48rem);
+}
+.kt-tavern-theme #ktShopHub .kt-shop-a-flag.kt-shop-art-action { left:51.9%; }
+.kt-tavern-theme .kt-shop-hub #ktShopHubClose { top:84.1%; left:33%; width:36%; height:6.3%; font-size:1.12rem; }
+.kt-shop-a-plaque { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.kt-shop-a-label { position:relative; z-index:1; }
+.kt-shop-hub :is(.kt-shop-art-action,#ktShopHubTitle) .kt-shop-a-label { pointer-events:none; }
+html:not([lang=en]) .kt-shop-hub :is(#ktShopHubTitle,.kt-shop-a-crew,.kt-shop-a-ship,#ktShopHubClose) .kt-shop-a-label {
+  position:absolute; width:1px; height:1px; overflow:hidden; white-space:nowrap; clip-path:inset(50%);
+}
+html:not([lang=en]) .kt-shop-hub :is(.kt-shop-a-crew,.kt-shop-a-ship,#ktShopHubClose) .kt-shop-a-plaque { display:none; }
+html[lang=en] .kt-shop-hub #ktShopHubTitle {
+  inset:9.8% 22.5% auto; height:8.1%;
+  background:linear-gradient(90deg,transparent,#170e07 9%,#160d06 91%,transparent);
+}
+.kt-shop-a-plaque { clip-path:polygon(6% 0,94% 0,96% 13%,100% 23%,100% 77%,96% 87%,94% 100%,6% 100%,4% 87%,0 77%,0 23%,4% 13%); }
+.kt-shop-hub :is(.kt-shop-art-action,#ktShopHubClose):hover { background-color:#ffd88412; }
+.kt-shop-hub :is(.kt-shop-art-action,#ktShopHubClose):focus-visible { outline:2px solid #fff0aa; outline-offset:1px; }
+
+.kt-shop-destination {
+  box-sizing:border-box; width:min(100vw,460px); height:min(100dvh,820px); max-width:100vw; max-height:100dvh;
+  margin:auto; padding:0; border:1px solid #6e4728; color:#ffe9b7;
+  background:#231108 url("../assets/tarot-kingdom-table/nassau-preview/clean-wood.webp") center / cover;
+  box-shadow:0 12px 60px #000d; overflow:hidden;
+}
+.kt-shop-destination[open] { display:flex; flex-direction:column; }
+.kt-shop-destination::backdrop,.kt-shop-item::backdrop { background:#0a0504d9; }
+.kt-shop-destination picture { display:block; flex:none; background:#150b06; }
+.kt-shop-scene { display:block; width:100%; height:auto; max-height:min(43dvh,352px); object-fit:contain; }
+.kt-shop-scene-title {
+  margin:0; padding:.6rem .5rem; text-align:center; letter-spacing:.06em;
+  color:#ffdf9b; background:#1f1008; font:800 clamp(1.36rem,5.7vw,2rem)/1.2 Georgia,serif;
+  text-shadow:0 2px 2px #110702;
+}
+html[lang=ja] .kt-shop-scene-title, #ktCrewRoomTitle { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); }
+html[lang=en] .kt-shop-scene { max-height:min(36dvh,310px); }
+.kt-shop-stock { flex:1 1 0; min-height:0; overflow:auto; overscroll-behavior:contain; padding:2px 8px 12px; }
+.kt-stock-balance { flex:none; margin:0; padding:5px 8px 7px; text-align:center; color:#ffe0a0; font-size:.8rem; }
+.kt-stock-grid { display:grid; grid-template-columns:repeat(var(--kt-stock-columns,3),minmax(0,1fr)); gap:var(--kt-stock-gap,6px); }
+.kt-stock-grid-five { --kt-stock-columns:5; --kt-stock-gap:4px; --kt-stock-padding:3px; --kt-stock-name-size:clamp(.61rem,2.65vw,.78rem); }
+.kt-stock-card {
+  display:grid; grid-template-rows:auto auto 1fr; gap:4px; align-content:start; min-width:0; min-height:80px;
+  padding:var(--kt-stock-padding,5px); border:1px solid #b58145; border-radius:6px; color:#ffebc1; cursor:pointer;
+  background:linear-gradient(155deg,#53301a,#24150c 76%); box-shadow:inset 0 0 0 2px #26170f,0 2px 4px #150805;
+  font:inherit; text-align:center;
+}
+.kt-stock-card strong { font-size:var(--kt-stock-name-size,clamp(.65rem,2.9vw,.86rem)); line-height:1.13; overflow-wrap:anywhere; }
+.kt-stock-card small { align-self:end; font-size:.68rem; color:#f6ca79; }
+.kt-stock-thumb {
+  display:block; width:100%; height:auto; aspect-ratio:1.2; object-fit:cover; background:#160d08;
+  border-radius:3px; border:1px solid #9e703d; box-sizing:border-box;
+}
+#ktCardBackRoom .kt-stock-thumb { aspect-ratio:2 / 3; width:83%; margin-inline:auto; object-fit:contain; }
+#ktShipyardRoom .kt-stock-thumb { object-fit:contain; background:#193544 url("../assets/tarot-kingdom-table/shop-v2/stock-sea.svg") center / cover no-repeat; }
+.kt-flag-room-head { flex:none; text-align:center; padding:15px 10px 12px; background:#24170ee8; color:#ffe9b7; border-bottom:1px solid #8a6036; margin-bottom:7px; }
+.kt-flag-room-head > p { margin:0; font:700 .78rem/1 Georgia,serif; letter-spacing:.14em; color:#dbaf78; }
+.kt-flag-room-head h2 { margin:3px 0; font:800 1.6rem/1.22 "Yu Mincho",serif; }
+.kt-flag-summary { font-size:.9rem; color:#f7dba0; }
+.kt-flag-room-head small { display:block; font-size:.73rem; margin-top:4px; }
+.kt-flag-grid { --kt-stock-columns:2; --kt-stock-gap:7px; --kt-stock-name-size:clamp(.72rem,3.0vw,.94rem); }
+.kt-flag-grid .kt-stock-thumb { aspect-ratio:2 / 1; object-fit:contain; background:#211c18; }
+.kt-flag-detail-art { display:block; width:100%; aspect-ratio:2 / 1; object-fit:contain; margin:28px auto 9px; background:#211c18; border-radius:3px; }
+.kt-flag-state { display:inline-block; margin:3px 0 8px; color:#ccb69b; }
+.kt-flag-state[data-unlocked="true"],.kt-stock-card .kt-flag-tile-progress[data-unlocked="true"] { color:#ffe5a9; }
+.kt-flag-condition,.kt-flag-detail-count { margin:.7em 0; font-size:.91rem; line-height:1.5; }
+.kt-shop-destination-actions { flex:none; padding:5px 8% max(6px,env(safe-area-inset-bottom)); }
+.kt-shop-destination-actions > form { margin:0 auto; width:44%; }
+.kt-tavern-theme .kt-shop-destination-actions [data-shop-back] {
+  min-height:44px; width:100%; margin:0; color:#ffebc0;
+  border:0; background:transparent url("../assets/tarot-kingdom-table/nassau-preview/tavern-plaque.webp") center / 100% 100% no-repeat;
+  font:800 .94rem/1.2 "Yu Mincho",serif;
+}
+.kt-shop-item {
+  box-sizing:border-box; max-height:92dvh; width:min(92vw,410px); margin:auto; overflow:auto;
+  border:2px solid #bd8b54; border-radius:10px; padding:12px; color:#ffebc0; text-align:center;
+  background:#2b190f url("../assets/tarot-kingdom-table/nassau-preview/clean-wood.webp") center / cover;
+  box-shadow:inset 0 0 0 3px #573419,0 12px 36px #000c;
+}
+.kt-shop-item > form { position:absolute; top:8px; right:8px; z-index:2; }
+.kt-shop-item > form button { width:44px; min-height:44px; margin:0; padding:0; font-size:1.4rem; }
+.kt-stock-detail-art { display:block; width:100%; height:min(49dvh,325px); object-fit:contain; background:#180e09; border-radius:5px; }
+.kt-shop-item h2 { margin:.58em 0 .25em; font:800 clamp(1rem,4.4vw,1.45rem)/1.2 "Yu Mincho",serif; }
+.kt-stock-ship-stage { position:relative; container-type:inline-size; }
+.kt-stock-ship-stage::after {
+  content:""; position:absolute; inset:0 0 auto; height:38%;
+  background:linear-gradient(180deg,rgb(21 11 7 / 69%),transparent); border-radius:5px 5px 0 0;
+  pointer-events:none;
+}
+.kt-shop-item .kt-stock-ship-name {
+  position:absolute; z-index:1; inset:clamp(19px, 10%, 30px) 16px auto;
+  margin:0; padding-inline:18px; pointer-events:none;
+  color:#ffe0a0; text-align:center; text-wrap:balance; overflow-wrap:anywhere;
+  text-shadow:0 2px 3px #190e08,0 0 13px #221006,0 0 22px #221006;
+}
+.kt-stock-ship-reading {
+  display:block; margin-bottom:.28em; color:#f0d4a5;
+  font:600 clamp(.72rem,3.5cqw,.94rem)/1.24 "Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;
+}
+.kt-stock-ship-english {
+  display:block;
+  font:700 clamp(1.65rem,10.7cqw,2.9rem)/1.04 "KT Almendra",serif;
+  -webkit-text-stroke:.055em #281508; paint-order:stroke fill;
+}
+.kt-stock-ship-english.is-long { font-size:clamp(1.48rem,8.5cqw,2.45rem); }
+
+.kt-stock-item-price { font-weight:700; color:#f8cb76; }
+.kt-stock-item-lore { margin:.5em auto .8em; max-width:34ch; line-height:1.55; overflow-wrap:anywhere; }
+.kt-shop-item [role=status] { font-size:.85rem; }
+.kt-shop-item [role=status]:empty { display:none; }
+
+/* Death signals danger while it is the top card. It never intercepts taps. */
+.kt-field-top[data-field-omen]::before,.kt-field-top[data-field-omen]::after {
+  content:""; position:absolute; width:clamp(160px,36cqi,250px); height:123%; bottom:-14%; left:50%;
+  pointer-events:none; border-radius:58% 42% 48% 52%;
+  background:
+    radial-gradient(ellipse 29% 13% at 23% 72%,rgb(102 50 155 / 66%),transparent 95%),
+    radial-gradient(ellipse 20% 16% at 14% 58%,rgb(140 78 192 / 51%),transparent 97%),
+    radial-gradient(ellipse 15% 17% at 21% 39%,rgb(112 64 161 / 43%),transparent 98%),
+    radial-gradient(ellipse 25% 13% at 76% 77%,rgb(146 79 191 / 62%),transparent 96%),
+    radial-gradient(ellipse 19% 13% at 87% 61%,rgb(122 67 172 / 51%),transparent 96%),
+    radial-gradient(ellipse 42% 12% at 53% 92%,rgb(83 41 132 / 64%),transparent 99%);
+  filter:blur(6px); animation:kt-death-omen 3.6s ease-in-out infinite alternate both;
+}
+.kt-field-top[data-field-omen]::before { z-index:-1; }
+.kt-field-top[data-field-omen]::after { height:63%; bottom:-19%; animation-delay:-1.65s; animation-duration:4.4s; opacity:.58; }
+.kt-field-top[data-field-omen]:has(.is-arriving)::before,.kt-field-top[data-field-omen]:has(.is-arriving)::after { display:none; }
+/* Each omen is quiet, with a distinct material rather than a full-screen effect. */
+.kt-field-top[data-field-omen="devil"]::before,.kt-field-top[data-field-omen="devil"]::after {
+  background:
+    radial-gradient(ellipse 38% 13% at 30% 84%,#64161eca,transparent 98%),
+    radial-gradient(ellipse 29% 20% at 19% 68%,#2b0815cc,transparent 98%),
+    radial-gradient(ellipse 31% 18% at 78% 73%,#3d131dcc,transparent 95%),
+    radial-gradient(ellipse 33% 13% at 66% 90%,#8a2023b2,transparent 98%);
+  filter:blur(5px); animation-name:kt-devil-omen; animation-duration:5.4s;
+}
+@keyframes kt-devil-omen {
+  0%{transform:translate(-54%,7%) scale(.93,.81);opacity:.56}
+  100%{transform:translate(-45%,4%) scale(1.09,.96);opacity:.91}
+}
+.kt-field-top[data-field-omen="knight"]::before,.kt-field-top[data-field-omen="knight"]::after {
+  width:84%; height:33%; bottom:-10%; filter:blur(4px);
+  background:radial-gradient(ellipse at center,#1d100ed9,transparent 70%);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .kt-field-top[data-field-omen="knight"] > .kt-card:not(.is-arriving) {
+    animation:kt-knight-tremor 640ms linear infinite;
+  }
+}
+@keyframes kt-knight-tremor {
+  0%,13%,21%,32%,100%{translate:0 0}
+  7%,27%{translate:-1.1px 0}
+  17%{translate:1px 0}
+}
+.kt-field-top[data-field-omen="hanged"]::before,.kt-field-top[data-field-omen="hanged"]::after {
+  background:radial-gradient(ellipse 33% 42% at 50% 84%,#d58b38a6,transparent 100%),
+             linear-gradient(88deg,transparent 49%,#ffcf7a4a 50%,transparent 51%);
+  filter:blur(5px); transform-origin:50% 88%;
+}
+.kt-field-top[data-field-omen="tower"]::before,.kt-field-top[data-field-omen="tower"]::after {
+  background:radial-gradient(ellipse 31% 18% at 35% 68%,#dff6ffb5,transparent 100%),
+             radial-gradient(ellipse 23% 26% at 75% 74%,#668aff92,transparent 100%);
+  filter:blur(4px); animation-duration:1.85s;
+}
+.kt-field-top[data-field-omen="star"]::before,.kt-field-top[data-field-omen="star"]::after {
+  background:radial-gradient(ellipse 45% 17% at 50% 79%,#5ec4d4aa,transparent 100%),
+             radial-gradient(ellipse 32% 4% at 42% 88%,#d0fbf5b2,transparent 100%);
+  filter:blur(3px);
+}
+.kt-field-top[data-field-omen="moon"]::before,.kt-field-top[data-field-omen="moon"]::after {
+  background:radial-gradient(ellipse 48% 29% at 65% 82%,#d6ddf7c2,transparent 95%),
+             radial-gradient(ellipse 36% 22% at 35% 87%,#544b8f99,transparent 98%);
+}
+.kt-field-top[data-field-omen="sun"]::before,.kt-field-top[data-field-omen="sun"]::after {
+  background:radial-gradient(ellipse 46% 32% at 51% 75%,#ffd57aa6,transparent 100%),
+             radial-gradient(ellipse 29% 18% at 62% 94%,#cc6e335c,transparent 99%);
+}
+.kt-field-top[data-field-omen="judgement"]::before,.kt-field-top[data-field-omen="judgement"]::after {
+  background:radial-gradient(ellipse 36% 21% at 50% 83%,transparent 65%,#f6d0829e 82%,transparent 100%);
+  filter:blur(3px); animation-duration:3.1s;
+}
+/* Judgement alone reveals the votive. After retrieval, snuff the flame before the wax fades. */
+.kt-judgement-candle {
+  position:absolute; z-index:2; width:27px; height:40px; pointer-events:none; visibility:hidden;
+}
+.kt-grave-button > .kt-judgement-candle { left:50%; bottom:calc(100% - 2px); translate:-50% 0; }
+.kt-judgement-candle i { position:absolute; display:block; }
+.kt-candle-halo {
+  inset:-8px -12px -6px; border-radius:50%;
+  background:radial-gradient(ellipse at 50% 45%,#f1b45c63 5%,#a65a2637 34%,transparent 69%);
+  animation:kt-candle-light 1.09s ease-in-out infinite alternate;
+}
+.kt-candle-wax {
+  left:8px; bottom:4px; width:11px; height:18px; border-radius:48% 48% 32% 32% / 12% 12% 8% 8%;
+  background:linear-gradient(90deg,#6e4929,#c18b57 19%,#f6d098 46%,#dbad77 60%,#97643e 89%,#623e28);
+  box-shadow:inset 0 1px 0 #fff1b4,1px 3px 3px #1e110c;
+}
+.kt-candle-wax::after {
+  content:""; position:absolute; top:0; left:3px; width:2px; height:8px;
+  border-radius:0 0 70% 70%; background:linear-gradient(#f9daa2,#cd9b69);
+}
+.kt-candle-wick { left:13px; bottom:21px; width:1px; height:4px; background:#423326; }
+.kt-candle-flame {
+  left:10px; bottom:24px; width:7px; height:12px; transform-origin:50% 94%;
+  border-radius:66% 34% 55% 46% / 80% 63% 40% 29%;
+  background:radial-gradient(ellipse at 50% 75%,#fffbed 16%,#ffdc97 46%,#ef783c 74%,transparent 96%);
+  filter:drop-shadow(0 0 2px #ffcc74);
+  animation:kt-candle-flicker .83s ease-in-out infinite alternate;
+}
+.kt-judgement-candle.is-lit { visibility:visible; }
+.kt-judgement-candle:not(.is-lit) :is(.kt-candle-flame,.kt-candle-halo) { visibility:hidden; animation:none; }
+.kt-judgement-candle.is-extinguishing { animation:kt-candle-out 540ms linear both; }
+@keyframes kt-candle-out {
+  0%, 42% { visibility:visible; opacity:1; }
+  99% { visibility:visible; opacity:0; }
+  100% { visibility:hidden; opacity:0; }
+}
+@keyframes kt-candle-flicker {
+  0%{transform:rotate(-10deg) scale(.87,1.10);opacity:.84}
+  31%{transform:rotate(6deg) scale(1.10,.92);opacity:1}
+  64%{transform:rotate(-2deg) scale(.98,1.04)}
+  100%{transform:rotate(13deg) scale(.88,.91);opacity:.89}
+}
+@keyframes kt-candle-light { from{opacity:.53} to{opacity:.93} }
+@media (prefers-reduced-motion:reduce) {
+  .kt-candle-flame,.kt-candle-halo {animation:none;}
+  .kt-judgement-candle.is-extinguishing { animation-timing-function:steps(1,end); animation-duration:280ms; }
+}
+@keyframes kt-death-omen {
+  0%{transform:translate(-58%,5%) rotate(-5deg) scale(.90,.91);opacity:.48}
+  100%{transform:translate(-43%,-11%) rotate(6deg) scale(1.15,1.13);opacity:.81}
+}
+@media (prefers-reduced-motion:reduce) {
+  .kt-field-top[data-field-omen]::before,.kt-field-top[data-field-omen]::after { animation:none; transform:translateX(-50%);opacity:.55; }
+}
+
+/* Warn, draw the public discards to center, then strike once. */
+.kt-death-reap { pointer-events:none; overflow:visible; }
+.kt-death-reap.is-moving {
+  background:radial-gradient(ellipse at 50% 44%,rgb(17 9 28 / 79%) 17%,rgb(15 8 25 / 31%) 62%,transparent 80%);
+  animation:kt-death-dim 1610ms linear both;
+}
+.kt-death-reap-trail {
+  position:absolute; inset:calc(var(--kt-reap-field-y,57%) - 27%) -2% auto; width:104%; height:49%; overflow:visible;
+  animation:kt-death-slash 455ms 600ms ease-out both;
+}
+.kt-death-reap-trail path { fill:#e5d4ff; stroke:#b08deb; stroke-width:1.5; filter:drop-shadow(0 0 8px #a05ce2); }
+.kt-death-reap-title {
+  position:absolute; left:50%; top:calc(var(--kt-reap-field-y,57%) + 14%); transform:translate(-50%,-50%);
+  color:#fff0ff; text-shadow:0 2px 2px #1a0f27,0 0 13px #6d498f,0 0 26px #251233;
+  font:700 clamp(1.35rem,6.1vw,3.35rem)/1 "KT Almendra",Georgia,serif;
+  letter-spacing:.085em; white-space:nowrap;
+}
+.kt-death-reap.is-moving .kt-death-reap-title { animation:kt-death-title 820ms 595ms ease-out both; }
+.kt-death-reap-card {
+  perspective:450px; animation:kt-death-card 1610ms linear both; pointer-events:none;
+}
+.kt-death-reap-flip {
+  position:relative; width:100%; height:100%; transform-style:preserve-3d;
+  animation:kt-death-flip 1610ms linear both;
+}
+.kt-death-reap-flip > .kt-death-reap-face,.kt-death-reap-flip > .kt-death-reap-back {
+  position:absolute; inset:0; width:100%; height:100%; backface-visibility:hidden; border-radius:5px;
+  box-shadow:0 0 11px rgb(188 138 232 / 56%);
+}
+.kt-death-reap-face { transform:rotateY(180deg); }
+@keyframes kt-death-dim { 0%,100%{opacity:0} 25%,74%{opacity:1} }
+@keyframes kt-death-slash {
+  0%{clip-path:inset(0 100% 0 0);opacity:0}
+  20%{opacity:1}
+  57%{clip-path:inset(0 0 0 0);opacity:1}
+  100%{clip-path:inset(0 0 0 0);opacity:0}
+}
+@keyframes kt-death-title { 0%,100%{opacity:0} 11%,78%{opacity:1} }
+@keyframes kt-death-card {
+  0%{opacity:0;transform:scale(var(--kt-reap-initial))}
+  7%{opacity:1;transform:translate(-2px,-2px) rotate(-4deg) scale(var(--kt-reap-initial))}
+  11%{opacity:1;transform:translate(3px,-7px) rotate(4deg) scale(.67)}
+  15%{opacity:1;transform:translate(-3px,-13px) rotate(-4deg) scale(.76)}
+  20%{opacity:1;transform:translate(2px,-22px) rotate(2deg) scale(.83);animation-timing-function:cubic-bezier(.14,.71,.28,1)}
+  37%,41%{opacity:1;transform:translate(var(--kt-reap-gx),var(--kt-reap-gy)) rotate(0) scale(1)}
+  45%{opacity:1;transform:translate(calc(var(--kt-reap-gx) + 3px),calc(var(--kt-reap-gy) - 5px)) rotate(3deg) scale(1.02)}
+  48%,64%{opacity:1;transform:translate(var(--kt-reap-gx),var(--kt-reap-gy)) rotate(0) scale(.96);animation-timing-function:cubic-bezier(.49,.06,.74,.7)}
+  88%{opacity:.95;transform:translate(var(--kt-reap-dx),var(--kt-reap-dy)) rotate(10deg) scale(.28)}
+  100%{opacity:0;transform:translate(var(--kt-reap-dx),var(--kt-reap-dy)) rotate(10deg) scale(.20)}
+}
+@keyframes kt-death-flip { 0%,25%{transform:rotateY(0deg)} 37%,64%{transform:rotateY(180deg)} 86%,100%{transform:rotateY(360deg)} }
+
+/* Devil's private decision remains usable under the dark felt treatment. */
+.kt-table.is-devil-choice .kt-felt::after {
+  background:radial-gradient(ellipse at 50% 61%,rgb(65 19 20 / 26%),rgb(18 5 8 / 81%) 72%);
+}
+.kt-choice-label[lang="en"] {
+  font-family:"KT Almendra",Georgia,serif;
+}
+.kt-table.is-devil-choice .kt-choice-label {
+  font:700 clamp(1rem,4.55vw,2.25rem)/1 "KT Almendra",Georgia,serif;
+  color:#ffd3a1; border-color:#a65745; letter-spacing:.09em;
+}
+.kt-devil-resolution {
+  position:absolute; pointer-events:none; display:grid; place-items:center;
+  box-sizing:border-box; color:#ffd3a1; letter-spacing:.085em;
+  font:700 clamp(1.15rem,5.15vw,3.15rem)/1 "KT Almendra",Georgia,serif;
+  text-shadow:0 2px 3px #210709, 0 0 14px #83352c;
+  background:radial-gradient(ellipse at 50% 57%,rgb(68 20 23 / 17%),rgb(24 5 9 / 76%) 73%);
+  animation:kt-devil-contract 1210ms ease-out both;
+}
+.kt-fx-card.kt-devil-swap-back { filter:drop-shadow(0 0 6px #a65a50); }
+.kt-card.is-devil-inbound { opacity:0!important; }
+.kt-card.is-devil-arrival { animation:kt-devil-arrival 500ms ease-out both; }
+@keyframes kt-devil-contract { 0%,100%{opacity:0} 18%,78%{opacity:1} }
+@keyframes kt-devil-arrival {
+  0%{filter:brightness(1.55) drop-shadow(0 0 11px #f9b17b)}
+  100%{filter:none}
+}
+/* Only a seat that loses a doubloon gives up a soul. */
+.kt-devil-soul-chest,.kt-devil-soul-wisp,.kt-devil-soul-loss,.kt-devil-soul-trail {
+  pointer-events:none; transform-origin:center; z-index:1;
+}
+.kt-devil-soul-chest {
+  width:clamp(66px,15vw,102px); line-height:0;
+  filter:drop-shadow(0 0 12px #9e476da8);
+  animation:kt-devil-soul-chest-in 1120ms ease both;
+}
+.kt-devil-soul-chest svg,.kt-devil-soul-wisp svg { width:100%;height:auto;overflow:visible }
+.kt-devil-chest-mouth { animation:kt-devil-soul-mouth 1120ms ease both }
+.kt-devil-soul-wisp {
+  width:clamp(26px,8vw,44px); line-height:0;
+  filter:drop-shadow(0 0 7px #eb8dbb) drop-shadow(0 0 14px #ab3f73);
+  animation:kt-devil-soul-pull 920ms var(--kt-soul-delay,0ms) both;
+  z-index:2;
+}
+.kt-devil-soul-body { fill:#ffdded;stroke:#f098bc;stroke-width:2; }
+.kt-devil-soul-trail { inset:0;width:100%;height:100%;overflow:visible; }
+.kt-devil-soul-trail path {
+  fill:none;stroke:#e78bb6;stroke-width:3;stroke-linecap:round;
+  stroke-dasharray:1 8;filter:drop-shadow(0 0 5px #fa9adc);
+  animation:kt-devil-soul-thread 770ms ease both;
+}
+.kt-devil-soul-loss {
+  z-index:3;padding:.27em .42em;border-radius:.4em;
+  background:#240e1d;border:1px solid #ad577a;color:#ffdfeb;
+  font:800 clamp(.8rem,3.4vw,1.1rem)/1 Georgia,serif;white-space:nowrap;
+  text-shadow:0 1px #220914;
+  animation:kt-devil-soul-loss 1040ms ease both;
+}
+@keyframes kt-devil-soul-chest-in {
+  0%,100%{opacity:0;transform:translate(-50%,-44%) scale(.82)}
+  16%,75%{opacity:1;transform:translate(-50%,-44%) scale(1)}
+  86%{opacity:1;transform:translate(-50%,-44%) scale(1.045)}
+}
+@keyframes kt-devil-soul-mouth { 0%,45%,100%{opacity:.36} 76%{opacity:.95} }
+@keyframes kt-devil-soul-pull {
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.48)}
+  24%{opacity:1;transform:translate(-50%,calc(-50% - 15px)) rotate(-9deg) scale(1.05)}
+  56%{opacity:.93;transform:translate(calc(-50% + var(--kt-soul-lurchX)),calc(-50% + var(--kt-soul-lurchY))) rotate(16deg) scale(.84);animation-timing-function:cubic-bezier(.62,.02,.93,.36)}
+  96%{opacity:.76;transform:translate(calc(-50% + var(--kt-soul-x)),calc(-50% + var(--kt-soul-y))) scale(.13)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--kt-soul-x)),calc(-50% + var(--kt-soul-y))) scale(.03)}
+}
+@keyframes kt-devil-soul-thread { 0%,100%{opacity:0;stroke-dashoffset:15} 25%{opacity:.5} 74%{opacity:.28;stroke-dashoffset:0} }
+@keyframes kt-devil-soul-loss {
+  0%,100%{opacity:0;transform:translate(-50%,-50%)}
+  16%,78%{opacity:1;transform:translate(-50%,-80%)}
+}
+
+/* Quiet gift and a separate, personal Knight vanishing beat. */
+.kt-hanged-slip {
+  position:absolute; pointer-events:none; box-shadow:0 5px 12px #1a0c07a8;
+  animation:kt-hanged-slip 760ms cubic-bezier(.24,.26,.32,.97) both;
+}
+@keyframes kt-hanged-slip {
+  0%,12%{transform:translate(0,0) rotate(-3deg) scale(.92);opacity:.95}
+  82%{transform:translate(var(--kt-hanged-x),var(--kt-hanged-y)) rotate(-3deg) scale(.90);opacity:.96}
+  100%{transform:translate(var(--kt-hanged-x),var(--kt-hanged-y)) rotate(-3deg) scale(.88);opacity:0}
+}
+.kt-knight-vanish-card,.kt-knight-vanish-title { position:absolute; pointer-events:none; }
+.kt-knight-vanish-card { animation:kt-knight-vanish-card 720ms ease-in-out both; }
+.kt-knight-vanish-card > .kt-card { width:100%;height:100%; pointer-events:none; }
+.kt-knight-vanish-title {
+  color:#f4e0b7; font:700 clamp(1.32rem,6vw,2.75rem)/1 "KT Almendra",Georgia,serif;
+  letter-spacing:.10em; text-shadow:0 2px 3px #29130a, 0 0 10px #713f22;
+  animation:kt-knight-vanish-title 690ms ease-out both;
+}
+@keyframes kt-knight-vanish-card {
+  0%,24%{opacity:1;transform:translate(0,0);filter:none}
+  60%{opacity:.5;transform:translate(7px,-4px) scaleX(.84);filter:brightness(.36)}
+  92%,100%{opacity:0;transform:translate(14px,-8px) scaleX(.73);filter:brightness(0)}
+}
+@keyframes kt-knight-vanish-title {
+  0%,100%{opacity:0;transform:translate(-50%,-50%)}
+  22%,72%{opacity:1;transform:translate(-50%,-50%)}
+}
+@media (prefers-reduced-motion:reduce) {
+  .kt-knight-vanish-title { animation:none;transform:translate(-50%,-50%); }
+}
+.kt-ability-title-art { display:block; width:clamp(185px,58vw,337px); height:auto; object-fit:contain; }
+.kt-ability-transfer {
+  transform:translate(-50%,-50%); pointer-events:none; white-space:nowrap;
+  font:700 clamp(1.25rem,5.15vw,2.5rem)/1.15 "KT Almendra",Georgia,serif;
+  color:#e1f2ff; text-shadow:0 2px 4px #101624,0 0 10px #456d9c,0 0 18px #222d43;
+  animation:kt-ability-transfer-title 650ms ease-out both;
+}
+.kt-ability-transfer.is-resurrection {
+  color:#fff3cd; text-shadow:0 2px 4px #412e13,0 0 10px #b28445,0 0 19px #755131;
+}
+@keyframes kt-ability-transfer-title { 0%,100%{opacity:0} 18%,80%{opacity:1} }
+
+/* These land on the printed element in the card art, not on the entire tableau. */
+.kt-major-landing { position:absolute; aspect-ratio:1; pointer-events:none; transform:translate(-50%,-50%); }
+.kt-major-landing i { position:absolute; display:block; pointer-events:none; }
+.kt-major-landing.is-tower i:first-child {
+  left:32%; bottom:45%; width:53%; height:118%;
+  clip-path:polygon(69% 0,30% 38%,60% 37%,10% 100%,40% 55%,10% 60%,42% 0);
+  background:linear-gradient(#d2ebff99,#f2fbff 53%,#66aaff);
+  filter:drop-shadow(0 0 5px #acc9ff);
+  animation:kt-tower-light 380ms ease-out both;
+}
+.kt-major-landing.is-tower i:nth-child(2) { inset:20%; background:radial-gradient(circle,#eef8ff,#a9d8ff50 37%,transparent 67%); animation:kt-element-bloom 500ms ease-out both; }
+.kt-major-landing.is-star i:first-child { inset:17%; background:radial-gradient(circle,#fffde4 4%,#ffdaa98e 37%,transparent 67%); animation:kt-element-bloom 580ms ease-out both; }
+.kt-major-landing.is-star i:nth-child(n+2) { inset:8% 48%; background:linear-gradient(transparent,#fffaf0,transparent); animation:kt-star-glint 540ms ease-out both; }
+.kt-major-landing.is-star i:nth-child(3) { rotate:90deg; }
+.kt-major-landing.is-moon i {
+  inset:45% -7% 12%; border-radius:50%; background:radial-gradient(ellipse at center,#e7edff9f,#909dc266 42%,transparent 67%);filter:blur(3px);
+  animation:kt-moon-mist 725ms ease-out both;
+}
+.kt-major-landing.is-moon i:nth-child(2){rotate:-24deg; animation-delay:40ms;}
+.kt-major-landing.is-moon i:nth-child(3){rotate:17deg; animation-delay:28ms;}
+.kt-major-landing.is-sun i:first-child { inset:-6%; background:radial-gradient(circle,#fff9d9 4%,#ffd189ba 24%,#f9a14156 41%,transparent 68%); animation:kt-element-bloom 670ms ease-out both; }
+.kt-major-landing.is-sun i:nth-child(2) { inset:15%; border-radius:50%; border:1px solid #fff6c59c; box-shadow:0 0 12px #ffcb58a8; animation:kt-sun-ring 650ms ease-out both; }
+@keyframes kt-element-bloom { 0%,100%{opacity:0;transform:scale(.49)} 23%{opacity:1;transform:scale(.97)} 72%{opacity:.48;transform:scale(1.15)} }
+@keyframes kt-tower-light { 0%{opacity:0;clip-path:polygon(69% 0,30% 38%,60% 37%,10% 71%,40% 47%,10% 60%,42% 0)} 18%{opacity:1} 53%{opacity:.85} 100%{opacity:0} }
+@keyframes kt-star-glint { 0%,100%{opacity:0;transform:scaleY(.28)} 24%{opacity:1;transform:scaleY(1)} 75%{opacity:.3;transform:scaleY(.65)} }
+@keyframes kt-moon-mist { 0%{opacity:0;transform:translate(-13%,11%) scale(.53)} 31%{opacity:.86} 100%{opacity:0;transform:translate(28%,-47%) scale(1.36)} }
+@keyframes kt-sun-ring { 0%{opacity:0;transform:scale(.37)} 28%{opacity:.76} 100%{opacity:0;transform:scale(1.46)} }

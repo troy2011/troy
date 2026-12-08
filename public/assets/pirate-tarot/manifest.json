@@ -1,12 +1,10 @@
 {
   "schemaVersion": 2,
-  "assetVersion": "v8-01b6796d2bdce280",
-  "sourceEdition": "Pirate Tarot latest / adopted Cups3 heavy oil v2 and Cups10 ten-cups v8b / 2026-10-24 / Tower and Seven of Wands adopted 2026-11-05 / Magician pipe adopted 2026-11-05 / Temperance wings adopted 2026-11-05",
-  "frontRevision": "v8",
-  "sourceManifestSha256": "3f5de5ed6f2c453f2cc8f303dd054be437b03a6ee873377069921d41346db67d",
-  "completedManifestSha256": "0f6de1895dd146c6c3f6e21f985837fc5023d82148fddeae599cb25bafbad1c9",
+  "assetVersion": "20261129-round-minor-square-major-aces-glow-cup9-fe892a0c0a37a7bb",
+  "sourceEdition": "Pirate Tarot approved print faces / 2026-11-30 final Ace chest glow and painterly Nine of Cups",
+  "frontRevision": "20261129-round-minor-square-major",
   "majorFrame": "02 航海の天測儀・枠全体編集v15／オーディンの目",
-  "policy": "Verified adopted complete fronts, frames and names retained. Isotropic contain fit with transparent padding; no crop or fill. Originals read-only.",
+  "policy": "Final canonical printed fronts. Isotropic contain fit with transparent padding. Existing card back byte-identical.",
   "encoding": {
     "format": "webp",
     "effort": 5,
@@ -40,24 +38,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/major/00_The_Fool.png",
-        "sha256": "8e92b372ad92ed87912550b4e8dd9a306d65a96bd54e7854c619f4f7fd383992",
-        "bytes": 5803058,
+        "sha256": "6123a7eb9c3a694acc6d425d805153017ebbfd1c2f30c36a5e5aeb5c88489c3c",
+        "bytes": 5738258,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/major-0.webp",
-        "bytes": 182808,
+        "bytes": 179780,
         "width": 640,
         "height": 960,
-        "sha256": "f8259bab3119e2d475192798bf46b1ae69c362c4531a942819e924eb3c8ac029"
+        "sha256": "163010118ca97297a68e6d9d46f71f617b09a3758041bd4c662818a3ec65f188"
       },
       "thumbs": {
         "path": "thumbs/major-0.webp",
-        "bytes": 14308,
+        "bytes": 14228,
         "width": 160,
         "height": 240,
-        "sha256": "a61fda066c1967827c04100c923323dd477c772f24cdf2d795a7b0587fc5f8a9"
+        "sha256": "29c297085c4a0d552e99b4eeee0c3b66493bedd7d79837d3928c86850fa1be73"
       }
     },
     {
@@ -72,24 +70,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/major/01_The_Magician.png",
-        "sha256": "a69e44fd5c9517c9be693990e4d7637035fa043cbf6dc1a8c0b0591ee8f2d26f",
-        "bytes": 5494334,
+        "sha256": "28c1380aa8f42d4c37fc09d8bd735b42a28603a0a4912eb0f5b3f5a2f530e52f",
+        "bytes": 5433431,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/major-1.webp",
-        "bytes": 143182,
+        "bytes": 140668,
         "width": 640,
         "height": 960,
-        "sha256": "c0acd66a8af18cd752294606c07602bcdafc5f0d8b0747bf3f4c0a9e612a1e92"
+        "sha256": "47d1982385f8fe04331d4f8db4d66041eef372eb71a8b475985fb9239fb290b3"
       },
       "thumbs": {
         "path": "thumbs/major-1.webp",
-        "bytes": 12864,
+        "bytes": 12556,
         "width": 160,
         "height": 240,
-        "sha256": "cc277a543d3352954ac1ea44be851e2bd8f46d96dfe7b3cfd76f3e02b224e28c"
+        "sha256": "6f472184bc53a5d7cf6367fac3760d9ea4f187fda3aa43e8b1ca413533ecb3b6"
       }
     },
     {
@@ -104,24 +102,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/major/02_The_High_Priestess.png",
-        "sha256": "001f864f1c69a58a80ebeff8b3d8cf2343d5e6687c40a645290baa8d7fb74175",
-        "bytes": 5182084,
+        "sha256": "face196ada6999f0de85708ad3b43986421b292288eebf1635acd76b5333a8b9",
+        "bytes": 5117181,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/major-2.webp",
-        "bytes": 128112,
+        "bytes": 126134,
         "width": 640,
         "height": 960,
-        "sha256": "6e1a309c261c4194b50af2c5bed0de11b26a8bf9d63158c9b3da85877ca8ca35"
+        "sha256": "823789690125c6f32f870dfdf11acfd55985805688ddf9cbd1d1870fea773843"
       },
       "thumbs": {
         "path": "thumbs/major-2.webp",
-        "bytes": 11534,
+        "bytes": 11492,
         "width": 160,
         "height": 240,
-        "sha256": "dcfd9ef361f1f8343e2e728fbe4eeaeae1dd7bd75296c31e2cf4205a6c21cba4"
+        "sha256": "3e4fce71902d4cba898919639a5c6a9241fc3165417681da9b8d38c4e2312cc5"
       }
     },
     {
@@ -136,24 +134,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/major/03_The_Empress.png",
-        "sha256": "d02fd1c1bdff45263bca9b39c9f2ba43a7b7a168e1608d9fb6fd62d80f9f1fa3",
-        "bytes": 5777632,
+        "sha256": "539a33e5b977fb257e603f08e761b582192afd7dc1c08c3e21568dcc54ba4628",
+        "bytes": 5709132,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/major-3.webp",
-        "bytes": 168036,
+        "bytes": 165836,
         "width": 640,
         "height": 960,
-        "sha256": "b1414db6cd112c0d313eeb8e8241f29648d0692edcb2fc5da989f74c2d305398"
+        "sha256": "bbcaa20878210f701d32148e0a4b89607c830f39b1040ab1ae932703d4d1057b"
       },
       "thumbs": {
         "path": "thumbs/major-3.webp",
-        "bytes": 14190,
+        "bytes": 14116,
         "width": 160,
         "height": 240,
-        "sha256": "be9b6fc0b9550b1c127a597abd4677028fb013d743e15a40731bba865da11f6b"
+        "sha256": "2745503fa0befeb12e0ee0d05a30ed22036219df262249a77132edad61a5b8fc"
       }
     },
     {
@@ -168,24 +166,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/major/04_The_Emperor.png",
-        "sha256": "0ee7d7c077bf1e7c5d49f63369120832b12d5789e15c9f539840d6805888b927",
-        "bytes": 5399041,
+        "sha256": "89bd44a0c6ba7f3f10d64e716a9b3d52193af59fe79d7a4bbc8df7a5a6a0d7bb",
+        "bytes": 5331643,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/major-4.webp",
-        "bytes": 158290,
+        "bytes": 156108,
         "width": 640,
         "height": 960,
-        "sha256": "dc2174b9b223e7058ec79f58f5245a15f011470b70aff57212bf10d292096e56"
+        "sha256": "937ed9341a044dd57b69e853165a79e82f1bdbf00721e87c08f0ebb2e5bf412b"
       },
       "thumbs": {
         "path": "thumbs/major-4.webp",
-        "bytes": 12078,
+        "bytes": 12040,
         "width": 160,
         "height": 240,
-        "sha256": "462cba35b7a37a5c733e2b55f1c3a5120fa239b7ae6c2af634e5e7586f9e55e9"
+        "sha256": "72e901428119b3c903366eef5859a17647ef989b55fe6a921146860cf6e7a227"
       }
     },
     {
@@ -200,24 +198,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/major/05_The_Hierophant.png",
-        "sha256": "14cc807d6e8278c43432304fd4b02edd39c93244404417dbe617a38cfeb7656a",
-        "bytes": 5536521,
+        "sha256": "8c790e3813f2ea85b6709581e2d6e4448d5e9ac6253011f637eebaebc03921bf",
+        "bytes": 5471866,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/major-5.webp",
-        "bytes": 170744,
+        "bytes": 168742,
         "width": 640,
         "height": 960,
-        "sha256": "58c65c5a2927d64f60b0b2db5e867678da0f9bdae9e0c421d998f623b9e75017"
+        "sha256": "9bbb2025dec2f27682a38f8f05963424451487798738b84d04afa4842952bbcd"
       },
       "thumbs": {
         "path": "thumbs/major-5.webp",
-        "bytes": 13946,
+        "bytes": 13870,
         "width": 160,
         "height": 240,
-        "sha256": "cc3334558f69caf38fe4d76bd673840577f0f8fea6c03009b756e94858b6719d"
+        "sha256": "d70851c87b19e0f8e4ac019ca94d83ead062ecc7f10da04ddc65170b838ded60"
       }
     },
     {
@@ -232,24 +230,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/major/06_The_Lovers.png",
-        "sha256": "0812b1ae49b32a3ac38ddbaa77a9ddd491da40d55212c2537bc618652117519c",
-        "bytes": 5711751,
+        "sha256": "4e72a088766a85566ea3b4a2731cfbe635cb8b7e11b74a530b32e2f63b9e97c9",
+        "bytes": 5634446,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/major-6.webp",
-        "bytes": 166380,
+        "bytes": 158144,
         "width": 640,
         "height": 960,
-        "sha256": "1fec44424763a1df4f4c5845e2f8d7ca0baffbeacb4df94b91d2571ae366bd89"
+        "sha256": "41ec112795bb4e75df77286def3a9f945eb1d2e46e76984ffd597f312c60f649"
       },
       "thumbs": {
         "path": "thumbs/major-6.webp",
-        "bytes": 14166,
+        "bytes": 12940,
         "width": 160,
         "height": 240,
-        "sha256": "008fcf399435b6e7689a7b44a71900d8221bb8543d7497e281057b2828d1217f"
+        "sha256": "96eae01b17ea5bc563ad94425aa3e39cc3421e43e3519b85df9619c71958cc7b"
       }
     },
     {
@@ -264,24 +262,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/major/07_The_Chariot.png",
-        "sha256": "ddb6ffa946e1563de1300bf7118696e8c3b6f6bb94c26bbf2b6e08c2a0d0adf6",
-        "bytes": 5761036,
+        "sha256": "e08720293e28cbe850c22533e949f78bdf8faef90dbbc56311a9613e819eaf76",
+        "bytes": 5697946,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/major-7.webp",
-        "bytes": 182476,
+        "bytes": 181748,
         "width": 640,
         "height": 960,
-        "sha256": "ce1925e4118534f5ed688e08c6e4a71eacf8dc0ac41dc9d66a5b2a06b674acca"
+        "sha256": "c6a1e7d6be39af8c77c1987f342c03cec3429159a3ee30b71d92ead36abc8862"
       },
       "thumbs": {
         "path": "thumbs/major-7.webp",
-        "bytes": 14636,
+        "bytes": 14454,
         "width": 160,
         "height": 240,
-        "sha256": "4904abc56bde3703f527bc51ee4e702f466fea0fb7639585efd4956a2bf56933"
+        "sha256": "820b6d9a4da2233e3ae42cddd1c1a4ce51d5d89775f22b28053a4418c28c8aa5"
       }
     },
     {
@@ -296,24 +294,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/major/08_Strength.png",
-        "sha256": "eeb9273515fe1e69c5ff73fbae45608945a4be16e6b27a8151dfe3702a24870c",
-        "bytes": 5348264,
+        "sha256": "7de2b4640019470a96f8816243e10c47f0410bd3fee06ab858c353e61680cc30",
+        "bytes": 5285860,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/major-8.webp",
-        "bytes": 145534,
+        "bytes": 143338,
         "width": 640,
         "height": 960,
-        "sha256": "59eaf2f1678a25e6723e56f1823dfc05155b43a8647011faaa9e0e5fe3eb0e1f"
+        "sha256": "698c052a2fe8374ae54747eeeb7e92739084a076a9fda19f6a9caea00a26ab97"
       },
       "thumbs": {
         "path": "thumbs/major-8.webp",
-        "bytes": 12282,
+        "bytes": 12240,
         "width": 160,
         "height": 240,
-        "sha256": "2b4338e516b1d3dc510422b78a20fbf94f7eb3e1d0984392f6bd22939b49f23c"
+        "sha256": "69dee43a3da4cb2e69900e062c77e352430bc7cb1247ec888a429a2d69d64ef7"
       }
     },
     {
@@ -328,24 +326,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/major/09_The_Hermit.png",
-        "sha256": "27d0c0a5aa883555c78059895e0daa929b33ffe2aa7e1395af7a0598b8b630dc",
-        "bytes": 4978525,
+        "sha256": "3a1fdffc60b293a30f725774b7f3419a2698d76820d5bb9fa2e73bf2df7f0b7a",
+        "bytes": 4920304,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/major-9.webp",
-        "bytes": 144480,
+        "bytes": 142254,
         "width": 640,
         "height": 960,
-        "sha256": "b0ad467f2769f616c9c53fe93b1f57f0e441910d7154259881b9fe9d3870ede2"
+        "sha256": "1817cb105988bcf3de1a9684b93e01a4369fafe48be0fc13fcd6b8890d79f22a"
       },
       "thumbs": {
         "path": "thumbs/major-9.webp",
-        "bytes": 11188,
+        "bytes": 11174,
         "width": 160,
         "height": 240,
-        "sha256": "f9690adcec497b8b2c83b96390f09f3c217f9d217b72d65eb4f92e2475210dec"
+        "sha256": "f8f295d5d38975624fbac7da997c02d2d27b41bb12b115a3eeef11797f4e236e"
       }
     },
     {
@@ -360,24 +358,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/major/10_Wheel_of_Fortune.png",
-        "sha256": "36e32af445b0961d115c29e60be94451455cfcb5de495ac48bfeb8c03e0dc6d5",
-        "bytes": 5604039,
+        "sha256": "1717342cb05484c9578657f449a0a852e736721db842500f9fd69d9e0a2a4476",
+        "bytes": 5540901,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/major-10.webp",
-        "bytes": 188306,
+        "bytes": 183560,
         "width": 640,
         "height": 960,
-        "sha256": "4e6951f172eef496d3464ee2726a23dc420ba8ffe64894aa110a5cf84ca6dffc"
+        "sha256": "e37ee73539d24ab2105549f4dd8f5dfe06227bbcc35ff69b67ea8606d9dc28bb"
       },
       "thumbs": {
         "path": "thumbs/major-10.webp",
-        "bytes": 13658,
+        "bytes": 13642,
         "width": 160,
         "height": 240,
-        "sha256": "7a415c5ae6e569cc5e381fd2b88441411e25f64db76cd4e155e0d75487acdc15"
+        "sha256": "4b83f6514dd7a0be767293f1567a19ae7c04ae36308ca62cc7225b7a14f7fddd"
       }
     },
     {
@@ -392,24 +390,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/major/11_Justice.png",
-        "sha256": "cf441c575bb4d3ffb58a3a4d6bba50f747a7018fba55d5ae40184315ce36c98a",
-        "bytes": 5361603,
+        "sha256": "8cec5b81ba1e4e8de13441835268771f3911c20ecf7ed6f94aafc96b44b016e8",
+        "bytes": 5299605,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/major-11.webp",
-        "bytes": 150618,
+        "bytes": 147458,
         "width": 640,
         "height": 960,
-        "sha256": "fa36c8c141b6ab746e4babcb688bba7b25ed1d23ef5fffeb21a461a637aaacb6"
+        "sha256": "e7a8d010ae72dcd3d229a8a9bfbe6136338ae49af341bf2cd4e526f0dcaf3e2b"
       },
       "thumbs": {
         "path": "thumbs/major-11.webp",
-        "bytes": 12010,
+        "bytes": 12024,
         "width": 160,
         "height": 240,
-        "sha256": "9f2b7e62500a40df4bfb1d8158b4bc937b4551ccfabc815661bebe37af68d82b"
+        "sha256": "1c037044a93104e7fae8158457b4a191b9285a5d243234d2ab396366af8e9b76"
       }
     },
     {
@@ -424,24 +422,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/major/12_The_Hanged_Man.png",
-        "sha256": "3c85984092883691aea65127e5ebabdd69e3ca003752dba5b452d7198621d90b",
-        "bytes": 4934426,
+        "sha256": "1275873c7dfb63c6385fbad32bd75dcbe0b434a13632537d633fcefee9529064",
+        "bytes": 4868483,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/major-12.webp",
-        "bytes": 118118,
+        "bytes": 114904,
         "width": 640,
         "height": 960,
-        "sha256": "252d19610571a120342335bd184d59b8a7ee689deb5244b93f8564839ee4a9b0"
+        "sha256": "563de103234ec37fa9f1e7bdd2e2c6e9d6079fc27b9f51154a4f7b09d007bb50"
       },
       "thumbs": {
         "path": "thumbs/major-12.webp",
-        "bytes": 10936,
+        "bytes": 10904,
         "width": 160,
         "height": 240,
-        "sha256": "4c496e7deed20c46aabadebfcc3c310e2e2120ec0e55609ae373967053e0f822"
+        "sha256": "ac196b6181bd05a1d67a42c6c1f36ba924ac7947bbf51487f3de0ec752db2071"
       }
     },
     {
@@ -456,24 +454,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/major/13_Death.png",
-        "sha256": "bcd643cb2184b8eef0b7c323a495e34fb870a96d59d6e741304b6de66764028e",
-        "bytes": 4879088,
+        "sha256": "fdf82292f4e74b92c389e5f9d7e52d146c10e36431ce13ad99e9c973c2f14185",
+        "bytes": 4817505,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/major-13.webp",
-        "bytes": 136236,
+        "bytes": 133950,
         "width": 640,
         "height": 960,
-        "sha256": "936e69a5d369f31f32cf2b3867754331d86d5239d4a60b25984d1d9289c3fddc"
+        "sha256": "82647f780bea05d1ffd4dc6a96633de3769ce6d0698cb2a3e2fa7a2ec446d016"
       },
       "thumbs": {
         "path": "thumbs/major-13.webp",
-        "bytes": 11282,
+        "bytes": 11262,
         "width": 160,
         "height": 240,
-        "sha256": "4c1201f226531a09c1fa07e7a7dbe5206088f5ca0af1e119d87e59a20adc3413"
+        "sha256": "2da6982d8ff68d162445dd7ccc8ba58be8b877addf9607f4f60d786d33ff179f"
       }
     },
     {
@@ -488,24 +486,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/major/14_Temperance.png",
-        "sha256": "63e6917abfbc2f2193bb55de5cc90fbcce7435025c31d02db917b9a6af5fd870",
-        "bytes": 5561316,
+        "sha256": "ecf339b75baf6068b9297feb5be6e1a305ed77765ca392a64e5f8f187d48791d",
+        "bytes": 5496428,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/major-14.webp",
-        "bytes": 151250,
+        "bytes": 148166,
         "width": 640,
         "height": 960,
-        "sha256": "fe562d984160318a409feab6b0cd32a3a9d89349356b23c6170a9fbeb892d0e3"
+        "sha256": "bb4ed6afd29ab68efee20f73186951a52853c4f520ef1cd45d0ebaf74c49a4e6"
       },
       "thumbs": {
         "path": "thumbs/major-14.webp",
-        "bytes": 13104,
+        "bytes": 13016,
         "width": 160,
         "height": 240,
-        "sha256": "4a2355bf5e0c4f8a34f1e2009a59311ff5d9e3168100abe4af9e17310d4ff19a"
+        "sha256": "00152d64c8394e8d2d0db0105568894576a506213269a45aad5f35769e4cf3b8"
       }
     },
     {
@@ -520,24 +518,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/major/15_The_Devil.png",
-        "sha256": "f68ef57ebfca68ebe13deafdbdc6be9602415b4ca2fce11da12cfda510856da0",
-        "bytes": 5221216,
+        "sha256": "7f5f950c45b42647e7828752aa64ded1beb321287881e14268783ab8dcb3de25",
+        "bytes": 5158524,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/major-15.webp",
-        "bytes": 156880,
+        "bytes": 154862,
         "width": 640,
         "height": 960,
-        "sha256": "9dc1333643f26c6bfdf4f2f5d389a84ec903dc8c7eb5842b22fdc6a8f81d8d91"
+        "sha256": "3a72b4b6753b018fe5ec6bd57dcc16f5282d24d628c0f38fd3b28f2227545337"
       },
       "thumbs": {
         "path": "thumbs/major-15.webp",
-        "bytes": 12318,
+        "bytes": 12292,
         "width": 160,
         "height": 240,
-        "sha256": "72e9f90ba58e2f4511ad572a474ff5ee1329518c270c8a5265f0740a51c8a431"
+        "sha256": "065e8f656a2dac66994fd77300d403829468df9129a90dfba2a226bdce891cf9"
       }
     },
     {
@@ -552,24 +550,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/major/16_The_Tower.png",
-        "sha256": "91a743f1891a8ee28eda8d681c040a65845bd4a36c21dd7c3f8bc7964363a618",
-        "bytes": 5374604,
+        "sha256": "2fdc6e8cca62ab9d0570c49ae8a6fc29d89baa95bb2088bc037e78aa7d92e610",
+        "bytes": 5304508,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/major-16.webp",
-        "bytes": 155282,
+        "bytes": 153496,
         "width": 640,
         "height": 960,
-        "sha256": "4c92dc8fb245d7ea76d9421321119ca69e06e43c750900140dc41220ddfaef96"
+        "sha256": "d7e26cd8e692bd02e88ab20cd52db32c9d89638fe8cdf6b69f1c0140ad0be7c0"
       },
       "thumbs": {
         "path": "thumbs/major-16.webp",
-        "bytes": 12962,
+        "bytes": 12896,
         "width": 160,
         "height": 240,
-        "sha256": "884041a7489d2f628f414f37dc7eccc109a9a9cef2517b43f8cd18d51f26b947"
+        "sha256": "36f4e6264cce8b1dba9477a472a12e771b632f1c250cfe987ffedf2809c8b9f9"
       }
     },
     {
@@ -584,24 +582,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/major/17_The_Star.png",
-        "sha256": "0a5cd409fb9d9edb8cf60e05eb4581db77edbdc6f6cd5e4e1e7fa83b04cdeb52",
-        "bytes": 5151724,
+        "sha256": "e96dee745fa30cdc16b659d83875bfd5249d57a1676edebeafc00785fc24e6ab",
+        "bytes": 5085685,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/major-17.webp",
-        "bytes": 141626,
+        "bytes": 139132,
         "width": 640,
         "height": 960,
-        "sha256": "75ae3944748d43df304d9802f39cc9d9eb74b735f1f4ab4aa0c3499852bf5414"
+        "sha256": "9e6c15003f44beb79943bb382f4ff09effb3fcbbc3a33b03d9877273ad076f11"
       },
       "thumbs": {
         "path": "thumbs/major-17.webp",
-        "bytes": 11100,
+        "bytes": 11014,
         "width": 160,
         "height": 240,
-        "sha256": "8a471c8a07939e6a2276294808479028fb0a2bfc7c03eddc287bcbab4ca93a81"
+        "sha256": "3058732a895995d0bd4157dd2d83bdd3374e83f624b279ddf31948edfe01e8b0"
       }
     },
     {
@@ -616,24 +614,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/major/18_The_Moon.png",
-        "sha256": "415bb52e8f73c9cf50363a2c4c254e794a6b101176120f68460e2c3380386eb7",
-        "bytes": 5552943,
+        "sha256": "a375a89932a89a6873b5b48703a33e1f19fe83c1b8728ec3bb8710cc5bd9618c",
+        "bytes": 5479170,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/major-18.webp",
-        "bytes": 162530,
+        "bytes": 160260,
         "width": 640,
         "height": 960,
-        "sha256": "913352476fcb3189a7a5a2769b0a369bf4977e4c29d67c38dbbadcf428370856"
+        "sha256": "72670bdca0ed9e560aaa0f3acc78fa5859415afda72f1356eb7626e631ee140d"
       },
       "thumbs": {
         "path": "thumbs/major-18.webp",
-        "bytes": 13088,
+        "bytes": 12964,
         "width": 160,
         "height": 240,
-        "sha256": "842896c0025fee5da689c13853109585633a255e89496249d10dda91dad30093"
+        "sha256": "18de48b3e7dccafea593f8b51ce4ee376e7abc0976e6fa61effdd1426b4fd188"
       }
     },
     {
@@ -648,24 +646,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/major/19_The_Sun.png",
-        "sha256": "40408a208704c4490c402f69e29f371e50120cd391640a7428d8eb59addf95f2",
-        "bytes": 5677877,
+        "sha256": "261b8dbd68ca05b710569751ce415425e119b1be6ad5909e1628943565477016",
+        "bytes": 5600871,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/major-19.webp",
-        "bytes": 145724,
+        "bytes": 143366,
         "width": 640,
         "height": 960,
-        "sha256": "a276209cadec202e618b40fa08c2fbc7d2e556ac264d288a5173d8977ca90f74"
+        "sha256": "7822a99696085a1beab148412fda86bb17f6c21ace12233d81b261b169b1c9a2"
       },
       "thumbs": {
         "path": "thumbs/major-19.webp",
-        "bytes": 12470,
+        "bytes": 12344,
         "width": 160,
         "height": 240,
-        "sha256": "7db29c545fa861ef7c9ebf6551bb4ed108cc1821cbdd29f43812d59b43bef36f"
+        "sha256": "558bdd8786de1bbde697efab2b9cae85abeb74b045da0e1a3b92b81b8fb53462"
       }
     },
     {
@@ -680,24 +678,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/major/20_Judgement.png",
-        "sha256": "fa801dc0ad685eb80193637c52ccf178cb7cfcfe84ec4041e82cd53c016da16e",
-        "bytes": 5638141,
+        "sha256": "2b617b90e4328946e64e824335a29488f2bb24c6a3967396b372b341a3718332",
+        "bytes": 5575753,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/major-20.webp",
-        "bytes": 158828,
+        "bytes": 157120,
         "width": 640,
         "height": 960,
-        "sha256": "a50f994d77769bdc90b363c0e813c7da24722745d579ae7adeb6ba4921ee001b"
+        "sha256": "5736e9c2d4495b021bfab935c46960a5202ead913cb02f011de0ae11e2aa079b"
       },
       "thumbs": {
         "path": "thumbs/major-20.webp",
-        "bytes": 13216,
+        "bytes": 13214,
         "width": 160,
         "height": 240,
-        "sha256": "38743341fb5af6026c7ca664f1419f1363e437ebbf231da4cf1a224144c492aa"
+        "sha256": "d9819947d51b8f0fd1cc5e34e70ecca2ffe4c15cea1328fc38260e9eee920224"
       }
     },
     {
@@ -712,56 +710,56 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/major/21_The_World.png",
-        "sha256": "1a8f2c01fa735a383719565a4fc3e2a3e5ce38ea0640a38608b6c00f5e074876",
-        "bytes": 5596594,
+        "sha256": "1d844ec7c15039eca8d2a08ecbed4bdddd8ffedad5cf7777303fe83b2a8ae1a4",
+        "bytes": 5531190,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/major-21.webp",
-        "bytes": 162214,
+        "bytes": 162112,
         "width": 640,
         "height": 960,
-        "sha256": "3fa9d2590b3397d4d4fa547bf221574d5bdc8c8a16053bc2c2160d1c3f29301a"
+        "sha256": "5bbc37e45e85be95791b3c2900e40f023dc204500850d7fae78b1f9f497de003"
       },
       "thumbs": {
         "path": "thumbs/major-21.webp",
-        "bytes": 13474,
+        "bytes": 13420,
         "width": 160,
         "height": 240,
-        "sha256": "e8110eba2ba980a22c04011457cb7b0b9edd7350aec15f9d8d27d8c192446bfe"
+        "sha256": "29bc95614ec750990ae7e6fe307bb818aa518fc459911ccd1e19fa27534b3d17"
       }
     },
     {
       "id": "sword-1",
       "sourceId": "swords-01",
       "label": "剣のエース",
-      "selectedVersion": "ソードのエース・風からの誕生／固定9一覧#3／2026-10-21採用",
+      "selectedVersion": "2026-11-30 approved final Ace chest glow with green ground reflection",
       "source": "art/swords/01_Ace_of_Swords.png",
-      "sourceSha256": "9419e1f9b1c250865fe6f0572ae2516ba440a41bd4abd3e189d995a1aaba496a",
-      "sourceBytes": 2918939,
+      "sourceSha256": "c85f9f6325a095da98a0eb3427455d311325bf12a162ebb6be462d8c662890fa",
+      "sourceBytes": 2489739,
       "sourceWidth": 1024,
       "sourceHeight": 1536,
       "renderSource": {
-        "path": "完成版/PNG/swords/01_Ace_of_Swords.png",
-        "sha256": "3f80a533b65740492268e9e2b2e6f34b2128be8266bd05eec40468944ad2d320",
-        "bytes": 5279405,
+        "path": "aces-glow-approved-20261130/swords/card.png",
+        "sha256": "82a792f155966e2e38df41e3c5644175e92f89e46fcd3e2d2bf9fe64309cd11e",
+        "bytes": 5053260,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/sword-1.webp",
-        "bytes": 130108,
+        "bytes": 110626,
         "width": 640,
         "height": 960,
-        "sha256": "153db02ee76ae157a42b77717ea42561e4b85c414f2273a1dc192aa34fafc1bf"
+        "sha256": "6b63bdec01937495411c18f7e7452b21ccece01a791585c4f7d57a82643f459d"
       },
       "thumbs": {
         "path": "thumbs/sword-1.webp",
-        "bytes": 11404,
+        "bytes": 9194,
         "width": 160,
         "height": 240,
-        "sha256": "9826d6d79d8f2672906e9119e89a30a866071311d15a6292a3c3d94b70f95e71"
+        "sha256": "bede19ec0b340bb893ffc3b69f2733cb17610a9de6d65a2038342b9435d20904"
       }
     },
     {
@@ -775,56 +773,56 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/swords/02_Two_of_Swords.png",
-        "sha256": "a96c1bdf24e69ab1828214bcce0358fd2bddf30ca47ec1dec3a51177041dd4fb",
-        "bytes": 4855620,
+        "sha256": "27f5eff2c5d3c3ed5aef254ce84eb3175641cc8ad7535716329e197bc73b6933",
+        "bytes": 4854071,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/sword-2.webp",
-        "bytes": 120634,
+        "bytes": 123348,
         "width": 640,
         "height": 960,
-        "sha256": "a95ebea8d3a388e612487acba3ca3a8f6fd504c3c967a8462e6f4ab74f73c472"
+        "sha256": "3b65e9aac1ffc753e5d4cb9d8c4803dd8304cf4234ac92a442753302ddfdb16a"
       },
       "thumbs": {
         "path": "thumbs/sword-2.webp",
-        "bytes": 9624,
+        "bytes": 9718,
         "width": 160,
         "height": 240,
-        "sha256": "2f1dbb8f1f5aa7018a9919974370aaf3143057b730c421fbc810d4491676ad2b"
+        "sha256": "f33df6bfaef305afe84b60ddb00a3d8252f869b468d36bddb6126c7381110cf8"
       }
     },
     {
       "id": "sword-3",
       "sourceId": "swords-03",
       "label": "剣の3",
-      "selectedVersion": "ソード3 v1・宝箱の心臓と3本の剣／2026-10-22採用",
+      "selectedVersion": "2026-11-30 approved localized Three of Swords artwork",
       "source": "art/swords/03_Three_of_Swords.png",
-      "sourceSha256": "fdfdc5e9fc1cb4b4656a78576948c3aac29bcbe1c171622bd110c58187bbabdd",
-      "sourceBytes": 2705897,
+      "sourceSha256": "02e45fc8ed03813d9bdac37554f37a30104abe83d4284e32000cb705537c1f46",
+      "sourceBytes": 2517361,
       "sourceWidth": 1024,
       "sourceHeight": 1536,
       "renderSource": {
-        "path": "完成版/PNG/swords/03_Three_of_Swords.png",
-        "sha256": "7753baa94bd20791327dca68802bbc235c51c40c86e9090aeb60ccbc20f0c0b5",
-        "bytes": 4883685,
+        "path": "sword3-approved-20261130/swords/card.png",
+        "sha256": "314415a7f7ffc279e77c2f1dcb1d8be29abbe371dbcc7eb2a4c40e6c09ae874e",
+        "bytes": 4776615,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/sword-3.webp",
-        "bytes": 136546,
+        "bytes": 134972,
         "width": 640,
         "height": 960,
-        "sha256": "ea9079398487bbccfffb2b7e8d0b6ce468e3b271239b61c5cec6c17694a856c2"
+        "sha256": "41dcb098d9da47c9c6127818b19236f2dde61e3d06cb7815510b5dba7d027692"
       },
       "thumbs": {
         "path": "thumbs/sword-3.webp",
-        "bytes": 9994,
+        "bytes": 10090,
         "width": 160,
         "height": 240,
-        "sha256": "b01907e86511205eddbf476d7029c8b5c1f17afbf24724e588ce86bc9d3cd992"
+        "sha256": "1ce32041cdb61ddd04d7023b11a3ea8ad0e197e908c59f554d13f79f85c111f1"
       }
     },
     {
@@ -839,24 +837,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/swords/04_Four_of_Swords.png",
-        "sha256": "bf8a66b8c96c462e08d0f1e10f37852779cf1a9fff0aed528c0a3fbe1120602e",
-        "bytes": 4950764,
+        "sha256": "aae7c4515390f14412a3de3842ed8137853c6be6191399490a08cd4c9e264f4d",
+        "bytes": 4938396,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/sword-4.webp",
-        "bytes": 122698,
+        "bytes": 124906,
         "width": 640,
         "height": 960,
-        "sha256": "b4ef7d4d05c14ba5153460dd884923c5827f0ced542e3fac5343a61550bfe06c"
+        "sha256": "6bc9cda1d0eaf23c13145a2505445d072b637fb376a4fd2b65d8a3de3a97b5c0"
       },
       "thumbs": {
         "path": "thumbs/sword-4.webp",
-        "bytes": 9940,
+        "bytes": 9992,
         "width": 160,
         "height": 240,
-        "sha256": "4d96f0187809b6b1b53c0074e445c45bb2048abb8be7fb8c7070a612fa383345"
+        "sha256": "89ec74d3bdbf202748448ed1fa8e803c92c58ce18fa2b4a630df93090a57ad23"
       }
     },
     {
@@ -871,24 +869,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/swords/05_Five_of_Swords.png",
-        "sha256": "629eb7877589f58447f66e4fdcdfa9e044ef1bd2fd478c0f89c23dfbfe419ee6",
-        "bytes": 4936516,
+        "sha256": "be0d26553a1303b12b82170463cd43ff63ca8a013ea791142ec4af0e8cbbe62b",
+        "bytes": 4937693,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/sword-5.webp",
-        "bytes": 127040,
+        "bytes": 129658,
         "width": 640,
         "height": 960,
-        "sha256": "406dbb6529358479aeb4884693dd9ae40a5e80d6e0f3a57198a87ab348039ba0"
+        "sha256": "79856ac43da76bd9cb4ba8f0b8ac9c6a677e27010367354868ac2ac51f5e35b7"
       },
       "thumbs": {
         "path": "thumbs/sword-5.webp",
-        "bytes": 10346,
+        "bytes": 10406,
         "width": 160,
         "height": 240,
-        "sha256": "c57d4cbdad854b4e7834fcb77ae4a5141e6983eb4f83c9290df29dc23596f07a"
+        "sha256": "ad614777fd31ce70bda1d436c0f1a52fbd947a8d05f2af2ba7d8a2f81d236531"
       }
     },
     {
@@ -902,24 +900,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/swords/06_Six_of_Swords.png",
-        "sha256": "520a07dfff76fa7c7d6610f441d2579893a16a05e9c72326b9e7a123a440a5e7",
-        "bytes": 5015160,
+        "sha256": "8d0e78bc60a0c3a09d7bac470d7eea54264ad3ca804b8e116cdec4091e381fea",
+        "bytes": 5018556,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/sword-6.webp",
-        "bytes": 131838,
+        "bytes": 132346,
         "width": 640,
         "height": 960,
-        "sha256": "4644424ae35bc7bb8993e19dc9061df29f19e9ac2839555f44798aa7823e56aa"
+        "sha256": "917c0431a3e63fe3ef9be9a7537866edb616132e3b36902a4a18ade1a68b8981"
       },
       "thumbs": {
         "path": "thumbs/sword-6.webp",
-        "bytes": 9456,
+        "bytes": 9478,
         "width": 160,
         "height": 240,
-        "sha256": "d8f74da6c2fa07d8dd568c43613ea50591752b7f13b9e10d7c7616d501b8a439"
+        "sha256": "12c1c44d1081cc68149e516436b07dfb55edb34b7654140c47003a16ea09f453"
       }
     },
     {
@@ -934,24 +932,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/swords/07_Seven_of_Swords.png",
-        "sha256": "3af17973994bbeca7ed993443274cb892dcc66b9b09f6c931251adc1248dac32",
-        "bytes": 5193296,
+        "sha256": "01ff4d3c09637b49d8018ec9857f1e20891542e0be83f39b38cb8498c0735264",
+        "bytes": 5193058,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/sword-7.webp",
-        "bytes": 137150,
+        "bytes": 139342,
         "width": 640,
         "height": 960,
-        "sha256": "13726b73334fe2364425970956a0a9c194e06edd79e05723112d495631d830ee"
+        "sha256": "60a34718691983896c73a2001454f2806e390280010aca3a33564a8b8398207e"
       },
       "thumbs": {
         "path": "thumbs/sword-7.webp",
-        "bytes": 11172,
+        "bytes": 11158,
         "width": 160,
         "height": 240,
-        "sha256": "2f5cdb57a5e32f3b06760ef53ca1dd4f49116e04f670ccf968c938be99831398"
+        "sha256": "48c5a0b9bb7ceabbe1526a4380659ea85730e9ac0d942f04e4097c46594e1192"
       }
     },
     {
@@ -966,24 +964,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/swords/08_Eight_of_Swords.png",
-        "sha256": "c72da5b342adcaed5d0dc95409d11b3d7aff4f6eb860aacaf636319c2a024854",
-        "bytes": 5023183,
+        "sha256": "e14e4c5697d468c8eafb5363c3dec2a28a91cb56bf798f5aa33c5e9186969a66",
+        "bytes": 5030612,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/sword-8.webp",
-        "bytes": 133764,
+        "bytes": 135230,
         "width": 640,
         "height": 960,
-        "sha256": "0eb1ff929c76180dc8146583ed72b17f33d454cc3bc282aea10ceb3b16e30960"
+        "sha256": "c4df21c8e21387612d288ffc125d2f177866de610441eeba2e35c7b44088a6aa"
       },
       "thumbs": {
         "path": "thumbs/sword-8.webp",
-        "bytes": 9510,
+        "bytes": 9608,
         "width": 160,
         "height": 240,
-        "sha256": "95a218c3a9cb747e2a9915e80a3220b24eff9b8fce3995e5909b8564c5fa76a6"
+        "sha256": "74ddd7c7fb7d5b54a0146fe361f76e36ab03b408289f675165b6e46453f91a8f"
       }
     },
     {
@@ -998,24 +996,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/swords/09_Nine_of_Swords.png",
-        "sha256": "41e5769275111b27241efbbde616efc7f0178fcab658a8226e5dbb6342f39a3a",
-        "bytes": 4636709,
+        "sha256": "aacb309b94ec2a8f07f14f9fd5a606dc4b6aef592ef4617f31bb093f3f3bbc44",
+        "bytes": 4624601,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/sword-9.webp",
-        "bytes": 116152,
+        "bytes": 118680,
         "width": 640,
         "height": 960,
-        "sha256": "24087212bb3ed81b9075d665abd95e71cd09102d08a5a6d58576b16f2d322512"
+        "sha256": "e45e91bfee009d22372c2f55e1941e5c4f6c55956e8006c2d55dccdac3a695c6"
       },
       "thumbs": {
         "path": "thumbs/sword-9.webp",
-        "bytes": 9230,
+        "bytes": 9266,
         "width": 160,
         "height": 240,
-        "sha256": "340d8e6b06641db5d3e5c0bd090a632dc44cf108c3b24f254b0ee0765ae1697d"
+        "sha256": "8e8ad45dea26cb150138ccd7f58a918a6c7393280c401c206efdcfda6b8696f1"
       }
     },
     {
@@ -1030,24 +1028,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/swords/10_Ten_of_Swords.png",
-        "sha256": "646148ca998faa05616e13e22a735d0a50d564f938eae099af491b54115123ad",
-        "bytes": 4936073,
+        "sha256": "300aecf9f8420c0f8b3f472a9059b7f7796ee9a4dfbdc732a75b7398112da119",
+        "bytes": 4938581,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/sword-10.webp",
-        "bytes": 143216,
+        "bytes": 146102,
         "width": 640,
         "height": 960,
-        "sha256": "fcb01fa7f46430d3a7e5d2e60e00206704e948a8b10c0e5afbeff054b5f57727"
+        "sha256": "a51fae3d0f5a991fe78c362ed57fee314392e363f061d63bc412973dd88e9a6f"
       },
       "thumbs": {
         "path": "thumbs/sword-10.webp",
-        "bytes": 10698,
+        "bytes": 10780,
         "width": 160,
         "height": 240,
-        "sha256": "f0e3894315b8c05e358a91c0568f2549a593c3bb7657c3598e3d2e756f7b3de1"
+        "sha256": "9d1186be73122bf9bbc23789edba8148a3d59e6e4c52c0bf00abff3d5633d78e"
       }
     },
     {
@@ -1062,24 +1060,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/swords/11_Page_of_Swords.png",
-        "sha256": "0071fa44bfd71b576eed4566223f838eadf79b529c99b336bfe74790aeea940a",
-        "bytes": 5415006,
+        "sha256": "40b91035e47d68aa96902b7945a1a6153274a9d25a34de699f3cb070ff34f181",
+        "bytes": 5414373,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/sword-page.webp",
-        "bytes": 145870,
+        "bytes": 145550,
         "width": 640,
         "height": 960,
-        "sha256": "cf5b4e5846bbe5a5fd12d0b613ae4c41f0cb3f48828326d663a31a76e30ca1aa"
+        "sha256": "42b4d5ab24223a8ae5d399f2b649286d905292a43a2c85b2a3d6c6cd02ceda76"
       },
       "thumbs": {
         "path": "thumbs/sword-page.webp",
-        "bytes": 11514,
+        "bytes": 11542,
         "width": 160,
         "height": 240,
-        "sha256": "332d6523791f475f086a64c6535c3506583d1735b66aebdb1f4d7552cbc8eb89"
+        "sha256": "d51a10b68008a280dc6150ccd469c89c0b739830e88fbb199a9d505fdc9c442e"
       }
     },
     {
@@ -1094,24 +1092,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/swords/12_Knight_of_Swords.png",
-        "sha256": "1c60d8d83883d051eb785de8c8840356370a385b070ef6767694cae8a7a85fd5",
-        "bytes": 5315433,
+        "sha256": "04bc3d03da8a90e46cc33e140b30ea8f8b7008ff6b3d05885bf8a2b237f929d5",
+        "bytes": 5314063,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/sword-knight.webp",
-        "bytes": 144498,
+        "bytes": 144930,
         "width": 640,
         "height": 960,
-        "sha256": "206f2659af35a4c0e3d18549989ff3491cc6887004f7f88b86311caddd84c444"
+        "sha256": "8f59decb46d0cc144ffe2fd27fc5de4ce20deafa48a23ffbb5946082f0248568"
       },
       "thumbs": {
         "path": "thumbs/sword-knight.webp",
-        "bytes": 11656,
+        "bytes": 11716,
         "width": 160,
         "height": 240,
-        "sha256": "3d50a9ec42f40b2bcf73b67ca6abbf2208308e07d182e0410cc3387806260704"
+        "sha256": "667c30fcf12e87e9628b222a96f2c60c5776ac498c25c1fa1fc1842998ffc294"
       }
     },
     {
@@ -1126,24 +1124,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/swords/13_Queen_of_Swords.png",
-        "sha256": "71627bae5c106a6c6ba2207ec784799ae3d27d63ea197e8975aa659710ea7d33",
-        "bytes": 5465026,
+        "sha256": "d5ee6afcf40b0e388cabe54cc12a108d4cc70737cb4b7030a0db86ba0a0fd1e4",
+        "bytes": 5462227,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/sword-queen.webp",
-        "bytes": 158614,
+        "bytes": 158338,
         "width": 640,
         "height": 960,
-        "sha256": "678f6c3229abc11cbf4229019e4620b0b2f0018c7502f21a3aeb7908162d794d"
+        "sha256": "9397f904944123bbd3769f08a41600d480dbde4873b7b6451d5c04bdc5ce31c1"
       },
       "thumbs": {
         "path": "thumbs/sword-queen.webp",
-        "bytes": 11950,
+        "bytes": 12024,
         "width": 160,
         "height": 240,
-        "sha256": "332d679764989a892a40300d8dab1f82b1b626880c8581fa901e94cb0ff52570"
+        "sha256": "63fe09fca7e19faa4c51b2bf29da035c0277b2d6be1a13e95fc7cfc211c43e80"
       }
     },
     {
@@ -1158,56 +1156,56 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/swords/14_King_of_Swords.png",
-        "sha256": "bfb7c3a236b822bac415ef242168a40a0433a371c1fc706416aa28bee74359e5",
-        "bytes": 5235148,
+        "sha256": "334b6e20edcd6fc9c728bbb87902f59b1ec990e0d9a6a0499164caed394f4cd0",
+        "bytes": 5224153,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/sword-king.webp",
-        "bytes": 140410,
+        "bytes": 140060,
         "width": 640,
         "height": 960,
-        "sha256": "3f97fdbb972392d5e6808406732fea4459b4246628717c90241aeb3bb94cef63"
+        "sha256": "1d5d2f4ed0ef53871406c18f347e155a478cfa883ded5cdab79d9974cc7f9664"
       },
       "thumbs": {
         "path": "thumbs/sword-king.webp",
-        "bytes": 11128,
+        "bytes": 11120,
         "width": 160,
         "height": 240,
-        "sha256": "f9ef02d5d317e4bd6230380375fbd721d32471a011b8a98b310c2bd75c6269ad"
+        "sha256": "6ea47ea730529bcfd3d27bd6eaf5ac57bc3946ef84437760c65e99899da7dbb1"
       }
     },
     {
       "id": "cup-1",
       "sourceId": "cups-01",
       "label": "杯のエース",
-      "selectedVersion": "カップのエース・水からの誕生／固定9一覧#2／2026-10-21採用",
+      "selectedVersion": "2026-11-30 approved final Ace chest glow with green ground reflection",
       "source": "art/cups/01_Ace_of_Cups.png",
-      "sourceSha256": "08636d4b12d9782a2e87cc0cefd12f010a9a93d77ff9d3eb8891833aa1b67522",
-      "sourceBytes": 3342893,
+      "sourceSha256": "8fdba9c71d87cf88007d8a2512324ca79716686f67b627570df1d9ba195d5b2d",
+      "sourceBytes": 2486518,
       "sourceWidth": 1024,
       "sourceHeight": 1536,
       "renderSource": {
-        "path": "完成版/PNG/cups/01_Ace_of_Cups.png",
-        "sha256": "56cd12a13f5df5c68920547bf960d501fabe24045b2b1536a8dc0c16a0ed4c27",
-        "bytes": 5544813,
+        "path": "aces-glow-approved-20261130/cups/card.png",
+        "sha256": "4c1ce8b046f7250d7970841fe7da418419b3bb76e438b401e95a02724d4aa283",
+        "bytes": 4921005,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/cup-1.webp",
-        "bytes": 172088,
+        "bytes": 128856,
         "width": 640,
         "height": 960,
-        "sha256": "fdb35e812310686dc3363fd13e8767925a6226fce87853164a7952ad1203839e"
+        "sha256": "e4f41ba495284b33155c5f17db55390e0d69345928ae23d8754350c98e218840"
       },
       "thumbs": {
         "path": "thumbs/cup-1.webp",
-        "bytes": 12286,
+        "bytes": 10286,
         "width": 160,
         "height": 240,
-        "sha256": "3287b3463923c166c8e7708a9356939d0b4d2b5186e68c38ed4ed0e3f054fc33"
+        "sha256": "92f82a3ae42f9bda6ac0490a9093120c6f18e50766b8a8b1dea430bd091f6d68"
       }
     },
     {
@@ -1222,24 +1220,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/cups/02_Two_of_Cups.png",
-        "sha256": "31d3488127eca795e0d9f4d25fdafce932206321c2d0b14c3142a0c3b83748bd",
-        "bytes": 5290345,
+        "sha256": "23d459a9870c9bfbad8abbc7040a01a396b8628429209659c69e19277cf3693b",
+        "bytes": 5254454,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/cup-2.webp",
-        "bytes": 129612,
+        "bytes": 130394,
         "width": 640,
         "height": 960,
-        "sha256": "3627241c18b3f27847fa9f7e50ff45cefdad6d7ca2eb10e5af36af716c4ec68a"
+        "sha256": "1e5d4da7ab5e6852899502f74d8b7848b2e8e299ca11c29c26b168d4a7301744"
       },
       "thumbs": {
         "path": "thumbs/cup-2.webp",
-        "bytes": 11022,
+        "bytes": 11018,
         "width": 160,
         "height": 240,
-        "sha256": "6b6ecc293c365179cf81e3add0c74b99fd6e2cd60d5204578a33d1a66ee930ad"
+        "sha256": "065451e2211177ab34b03bae3623fbf99af859127debba0b774d61862f1f7050"
       }
     },
     {
@@ -1254,24 +1252,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/cups/03_Three_of_Cups.png",
-        "sha256": "30ccdbf189bc13bf3fefe8f5fa4d234bd3d9516f6ca536763813a967c058f313",
-        "bytes": 5228621,
+        "sha256": "a2fb00b9665a7da70872c9a4b7f98ca01732aa0a5eac299c2dcd737856fa0997",
+        "bytes": 5193967,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/cup-3.webp",
-        "bytes": 125578,
+        "bytes": 127014,
         "width": 640,
         "height": 960,
-        "sha256": "58f4e1d12616ad6fc0b2995edb6e4bcd03e647b53398f5d14559315f46c43451"
+        "sha256": "d9a796ad935d1edc40776d8602b2468b39d0f32c4f9bbc325605804a6a9c6e12"
       },
       "thumbs": {
         "path": "thumbs/cup-3.webp",
-        "bytes": 10418,
+        "bytes": 10542,
         "width": 160,
         "height": 240,
-        "sha256": "c5663965da4c87bf485cfdb4f746c1cada072147d26932b775a2cd0a78104a00"
+        "sha256": "88f23ddf7df9f69297401af833255add34ec31c8793127ad12d2fff90f60934d"
       }
     },
     {
@@ -1286,24 +1284,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/cups/04_Four_of_Cups.png",
-        "sha256": "fc53c0772b273dba528a2f225249c25139e0206aa234025b2c452ef96d261ee0",
-        "bytes": 5191595,
+        "sha256": "a30b73e3f4028c0c709b4f8e20a979c3dcba4e21e6dfa25d77e401d77cef5cd8",
+        "bytes": 5158474,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/cup-4.webp",
-        "bytes": 133862,
+        "bytes": 134884,
         "width": 640,
         "height": 960,
-        "sha256": "a3f3e30f0194ee2a4075be17213463fca1b375fbc0d45ff5a76b512e0d195d0e"
+        "sha256": "69e98aac2a104218a0ae58174c40e668e66fd643f87b6f07dd57558fd4c261e5"
       },
       "thumbs": {
         "path": "thumbs/cup-4.webp",
-        "bytes": 10674,
+        "bytes": 10744,
         "width": 160,
         "height": 240,
-        "sha256": "c2c8fa7fe33109da60a315b49f532bf8c13c6719e5548d39f08a401ad95a204a"
+        "sha256": "6c31deced685dc86de8ef0503edfe74df50588c740ef2317c908ae40ba60a63c"
       }
     },
     {
@@ -1318,24 +1316,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/cups/05_Five_of_Cups.png",
-        "sha256": "0b808ef55f399b1f191c2b40a5a242b6a5d6c626e87d779a9e5f8918be3ce8eb",
-        "bytes": 5000366,
+        "sha256": "0ac7a909cd6040d6d75b981563016255a7a6beaf7928e039d49d43fb484c710b",
+        "bytes": 4964502,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/cup-5.webp",
-        "bytes": 137888,
+        "bytes": 137760,
         "width": 640,
         "height": 960,
-        "sha256": "27e3345fc387a05c79c50b17205b6143aae35f82420db40a993ea324eaf73989"
+        "sha256": "378b12c1b7742791d000c695aa2d6a5db293be10829b1fd1c31a95dd4f15004a"
       },
       "thumbs": {
         "path": "thumbs/cup-5.webp",
-        "bytes": 9604,
+        "bytes": 9708,
         "width": 160,
         "height": 240,
-        "sha256": "41cf226a6016fc44b9e18fa671afc73d572489c099ace24c1af202281068cfa2"
+        "sha256": "03b9e0c3dc44db1cefd5f236e8dd4a9ab5013b3e5e632c86e088f34f42e64d89"
       }
     },
     {
@@ -1350,24 +1348,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/cups/06_Six_of_Cups.png",
-        "sha256": "60bb214bb020ca8cb7dcdb20ad0175a9700ad5ba26c95974ec37d95ed7ecd452",
-        "bytes": 5490970,
+        "sha256": "dd3014382d79ce21ede71e9772e5e0db1bb6fe29dd48f0ed23b038d5034256d6",
+        "bytes": 5456391,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/cup-6.webp",
-        "bytes": 165100,
+        "bytes": 165020,
         "width": 640,
         "height": 960,
-        "sha256": "d45f6adfe259c073b94ed7e2fa83b44469c60a6d54954be95984708bf71e3b40"
+        "sha256": "08e7e5d68d26918a97a9ee6ef516378d3b54caef50fed50eb8c1a4a4b71806ab"
       },
       "thumbs": {
         "path": "thumbs/cup-6.webp",
-        "bytes": 11972,
+        "bytes": 11962,
         "width": 160,
         "height": 240,
-        "sha256": "d1b5aa7b9f7598b683bec3d44977abcdaded13a36c9a12c9ab60690f4db129ea"
+        "sha256": "f2e12b09b1553a2ee632d86e19014d6fc319735f5533a6355ce4a77456f1e648"
       }
     },
     {
@@ -1382,24 +1380,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/cups/07_Seven_of_Cups.png",
-        "sha256": "379ad2d9d8e0d51445b58240a77fac894c43e2e30705c1d6870834bfcb7c718e",
-        "bytes": 5429738,
+        "sha256": "c0101aed2be6d397b48839e6da5bae0addd0c4ca155c23e08bc20b9d95362357",
+        "bytes": 5398304,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/cup-7.webp",
-        "bytes": 152230,
+        "bytes": 152092,
         "width": 640,
         "height": 960,
-        "sha256": "bf7345d9dd7b5f3b1b1f1eca81e7f53e8ee58175c697d23377b78599858642d1"
+        "sha256": "e27fe36678e26557d176fc08d476fbfd73610b43c82d28a0e4059e86857c1cad"
       },
       "thumbs": {
         "path": "thumbs/cup-7.webp",
-        "bytes": 11440,
+        "bytes": 11520,
         "width": 160,
         "height": 240,
-        "sha256": "f7346bbe14e8307fcfd3d4c7fed5569fe9813f2d954882ec108d72830c657a54"
+        "sha256": "22f94bc86ca6bf7c60eb9f8e311c927e44413aead57345c8ffd7a178289ea297"
       }
     },
     {
@@ -1413,56 +1411,56 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/cups/08_Eight_of_Cups.png",
-        "sha256": "7db18f24a3f7afeb80f1113b715153063a513130a41aec6146cf5a37e5bfe28c",
-        "bytes": 5071961,
+        "sha256": "115955a6daa5e1be6edfdff4849a904d1c3c5497d5ae758a2066006052731253",
+        "bytes": 5035753,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/cup-8.webp",
-        "bytes": 148010,
+        "bytes": 148162,
         "width": 640,
         "height": 960,
-        "sha256": "fd9d69fd8b437abf19aaab2babb42328592f1ca0bcf5d21ab6b8479c2105b12f"
+        "sha256": "ba8c6771a870ace796be714011a4fa901d85560ca1dfadd4f232ce930edd3db1"
       },
       "thumbs": {
         "path": "thumbs/cup-8.webp",
-        "bytes": 10586,
+        "bytes": 10774,
         "width": 160,
         "height": 240,
-        "sha256": "a14a90d88264b5b473b7bdb2cffb6d199338bb7f61de40ba7fb34537051bfa65"
+        "sha256": "b68a144db441d9c676a27343982b0d186a1ed5f2d154f49a705172987a289f3a"
       }
     },
     {
       "id": "cup-9",
       "sourceId": "cups-09",
       "label": "杯の9",
-      "selectedVersion": "カップ9・獲得した宝／固定9一覧#6／2026-10-21採用",
+      "selectedVersion": "2026-11-30 approved painterly Nine of Cups, no treasure chest",
       "source": "art/cups/09_Nine_of_Cups.png",
-      "sourceSha256": "6e6c64434594244e0f008c141cb3388e4297ac64d4c5f13ee5f90bc41e401af1",
-      "sourceBytes": 2631102,
+      "sourceSha256": "9c96887b649d2ce4fd65be9a1beb220e329cd4421d8136091c6543ee5fd6bed5",
+      "sourceBytes": 2106295,
       "sourceWidth": 1024,
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/cups/09_Nine_of_Cups.png",
-        "sha256": "ff6c302428fcf7151c7c0d6060d2f18f42355de3ddf5086f61195b171e2b1a86",
-        "bytes": 4864898,
+        "sha256": "447d9e445fb2ba68dc7060b5af416afb389422c05d53178c9d829341e54685cb",
+        "bytes": 4608943,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/cup-9.webp",
-        "bytes": 130396,
+        "bytes": 98674,
         "width": 640,
         "height": 960,
-        "sha256": "5d188cc68f2c16d741f878ac6048a23f263bcac6a1fa52da113b27315a28ff0e"
+        "sha256": "650359e811391173e7ee10348bfb899848d89b47ed621f82d85c627056842830"
       },
       "thumbs": {
         "path": "thumbs/cup-9.webp",
-        "bytes": 10554,
+        "bytes": 8948,
         "width": 160,
         "height": 240,
-        "sha256": "76bf2c07035cc339f44f93892840c396944d3c9ee78d5cb0c8840a1324bd88f0"
+        "sha256": "4f40aa83577b0485741018b593818ffe28ecab085ffa606a01378d1f9b309be9"
       }
     },
     {
@@ -1477,24 +1475,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/cups/10_Ten_of_Cups.png",
-        "sha256": "6cfbd29dfa661be4b3cb96a683b967528c3a580fcf18734d2b11a87d84d9901c",
-        "bytes": 5145301,
+        "sha256": "11afd16feac53eb52714dbe261ff0fc6c8347675a4cf76ce5726483ac86fda30",
+        "bytes": 5110342,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/cup-10.webp",
-        "bytes": 131532,
+        "bytes": 131700,
         "width": 640,
         "height": 960,
-        "sha256": "4037176259a5319d4220b2d411c9b93484815d3071e553b1c3f7af6f450de8b3"
+        "sha256": "34ecbaa4d813ae7d89a1c3bd6466e87cd10597bae78659c09e2883bb16981ece"
       },
       "thumbs": {
         "path": "thumbs/cup-10.webp",
-        "bytes": 11280,
+        "bytes": 11444,
         "width": 160,
         "height": 240,
-        "sha256": "d5afdb53eb67688468e8a87d54e9e80dfe74ba333a840d75919fcc996b543a65"
+        "sha256": "1715d826e91e28e4324de1dfee938ed8b6fd9efe3a3a1a92683fbc77793b92c5"
       }
     },
     {
@@ -1509,24 +1507,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/cups/11_Page_of_Cups.png",
-        "sha256": "0fbaf317d53aed17ccbc2fecaa3399a40f5cb2c25b02c2b1f8fcf4109b306a69",
-        "bytes": 5226606,
+        "sha256": "50b91f45f4ac5e91eb6568edde89618e5512d5fda720511d59d8f4947fa9a300",
+        "bytes": 5192376,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/cup-page.webp",
-        "bytes": 125140,
+        "bytes": 124956,
         "width": 640,
         "height": 960,
-        "sha256": "adeaf8f358f0ccfc4366debcb34e6349216086541967f08953e17c8f05b23678"
+        "sha256": "3ee7666e1e0c3e63ac4c0b5b55adc8be795b382cae17c6992cc93345032c7de4"
       },
       "thumbs": {
         "path": "thumbs/cup-page.webp",
-        "bytes": 10402,
+        "bytes": 10590,
         "width": 160,
         "height": 240,
-        "sha256": "f346ea6fbd57bd189e762848823cbbb4cff8590ecc2f306f9810f551fafff698"
+        "sha256": "72450e43359ec4bf4ce9dd0d9089d4fc4d78de55aa467fee24060aec176c376a"
       }
     },
     {
@@ -1541,24 +1539,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/cups/12_Knight_of_Cups.png",
-        "sha256": "6f92014a242f97816292258e53aa3c56afd0f06ddbbd56d04595b7443f5a21e3",
-        "bytes": 5224557,
+        "sha256": "37534237a8b09a5fe1297105b2d6d4c9253709cd8380ecb1c9f0ffa22ad31632",
+        "bytes": 5192592,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/cup-knight.webp",
-        "bytes": 132568,
+        "bytes": 132522,
         "width": 640,
         "height": 960,
-        "sha256": "93fc6f202cb9791c674f6c0ac844562ef01b80dddfef4dadf7f554674dc2feb1"
+        "sha256": "4501cca2fb751f040e615425b8da1fe6e7698ab2a2d061102ad06eb1b1306cde"
       },
       "thumbs": {
         "path": "thumbs/cup-knight.webp",
-        "bytes": 10794,
+        "bytes": 10872,
         "width": 160,
         "height": 240,
-        "sha256": "5e1509f4dd0e803355d068a2f1068015202be305213f6e1d8d9598447d5ab54a"
+        "sha256": "d23a01bfcfb1eb22ac86a3f18f519e834421cbc5a2bba8723128a044d0a911a4"
       }
     },
     {
@@ -1573,24 +1571,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/cups/13_Queen_of_Cups.png",
-        "sha256": "499cfcbd8743fadb64c06d48f58e0c719e14b9bdc2bd505f2a98eaf6603a7269",
-        "bytes": 5071008,
+        "sha256": "131cae5daa84b089374b7cc52219302db3131ad37b4c898f3ce60b5f9985a417",
+        "bytes": 5037794,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/cup-queen.webp",
-        "bytes": 125250,
+        "bytes": 125818,
         "width": 640,
         "height": 960,
-        "sha256": "295c028190e778ec3c8dea85e3b610ae694f3feba29bed502334b49926ead22e"
+        "sha256": "7aea6880fec99de1f19f5691f1885f00bbf01fc2b2bd92d1157e72846186f5ff"
       },
       "thumbs": {
         "path": "thumbs/cup-queen.webp",
-        "bytes": 10814,
+        "bytes": 10872,
         "width": 160,
         "height": 240,
-        "sha256": "2a0e08aced95ba2596cf0c87767b9388fbaa3a3e478addf5c55825a239d1240a"
+        "sha256": "08bf40da848c262dcd237f7fe9fbcb6f3f068fc8d0def760c642ffb59d702a5b"
       }
     },
     {
@@ -1605,56 +1603,56 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/cups/14_King_of_Cups.png",
-        "sha256": "461091c5c358ebbbd68c6017c1ec5eadab4e774dc2d2a0b1a47f6e22ddfc05dc",
-        "bytes": 5609656,
+        "sha256": "e34d531451c460e4383b09bb416f19b59674d3d540931a1d229324a1c4a206ee",
+        "bytes": 5571148,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/cup-king.webp",
-        "bytes": 168004,
+        "bytes": 166028,
         "width": 640,
         "height": 960,
-        "sha256": "475a75631adfae23a81933d020447c8d0cae09d24d650ee49a90a448bad2f1a9"
+        "sha256": "bc920919d077ef88ea7db2960661e9e5669158eb5e06d75554e226735e2c5ddd"
       },
       "thumbs": {
         "path": "thumbs/cup-king.webp",
-        "bytes": 13258,
+        "bytes": 13286,
         "width": 160,
         "height": 240,
-        "sha256": "d34c4e33d31ff164fa8fda3b29cb445ec2a1fe63d2514fe8618f6597fbd4ca15"
+        "sha256": "4cb8e5653d5d17d7c9b828bbef079c71cb9ec082f9b0ca70962a197ade708630"
       }
     },
     {
       "id": "wand-1",
       "sourceId": "wands-01",
       "label": "銃／ワンドのエース",
-      "selectedVersion": "ワンドのエース・炎からの誕生／固定9一覧#1／2026-10-21採用",
+      "selectedVersion": "2026-11-30 approved final Ace chest glow with green ground reflection",
       "source": "art/wands/01_Ace_of_Wands.png",
-      "sourceSha256": "ca12e7ac0deaac8a26cdf8500ca5d3ef9e40ef6b940e27b99599272ef0ac955f",
-      "sourceBytes": 2892734,
+      "sourceSha256": "01229cd6f9aad18456a074fa591ad1f300db096e39de4b75f5eedcb8365b6c5b",
+      "sourceBytes": 2358271,
       "sourceWidth": 1024,
       "sourceHeight": 1536,
       "renderSource": {
-        "path": "完成版/PNG/wands/01_Ace_of_Wands.png",
-        "sha256": "a87895679eb95341be21a9b09a090c8791d100277274fc64e0bb5528db5d0774",
-        "bytes": 5234768,
+        "path": "aces-glow-approved-20261130/wands/card.png",
+        "sha256": "0832d5785d8f0595abf141dd2c414572ac09885d2d4bb90fa8a46036b1cb12ec",
+        "bytes": 5002636,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/wand-1.webp",
-        "bytes": 155000,
+        "bytes": 120398,
         "width": 640,
         "height": 960,
-        "sha256": "8d7c679366d8d25dc69b8f178d16b5b52160e74519a14e71838c43fac3fffcc2"
+        "sha256": "73d933394bd475954293d2b1deaf827dc20139b6d9fd4628b66d292097a11527"
       },
       "thumbs": {
         "path": "thumbs/wand-1.webp",
-        "bytes": 11732,
+        "bytes": 9806,
         "width": 160,
         "height": 240,
-        "sha256": "60f6d8b228cae28d20bbce378d5a5875d51e2e54715e9343be40a7b01e4cae07"
+        "sha256": "7a46080b5e02a322cbae01877f11a541a40a11b8516b4abf2560e3e1dd2df678"
       }
     },
     {
@@ -1669,24 +1667,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/wands/02_Two_of_Wands.png",
-        "sha256": "d316f9cbce2379116c50582eb4973ffa5b88ab6c4db8241425d50f71ce2f70fa",
-        "bytes": 5048847,
+        "sha256": "dedeb303409e8f1734b9b8adf92527900c70aa9f5730c39e6143eaf731c66e1a",
+        "bytes": 5035868,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/wand-2.webp",
-        "bytes": 123486,
+        "bytes": 126900,
         "width": 640,
         "height": 960,
-        "sha256": "72d92f5fc640c1a236d56daa1b2d5b5f78f8295874ba1f5b44e1324038c5bd5e"
+        "sha256": "3a27723c68dbf379c6429df938fddd6cde2cffda2b9495f1033b524d0ceb1792"
       },
       "thumbs": {
         "path": "thumbs/wand-2.webp",
-        "bytes": 9626,
+        "bytes": 9766,
         "width": 160,
         "height": 240,
-        "sha256": "58ded82a755a4946e08886bf21ccbe48ed569bf6916d57ddeef789d25ff455e7"
+        "sha256": "ab1d87c0e03b19401c4352b88fa02311448ee0451d8479fd376638f994221349"
       }
     },
     {
@@ -1701,24 +1699,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/wands/03_Three_of_Wands.png",
-        "sha256": "d0febe558938b603deec17da82c7350907ea176c9b91c0d516cc7e3e8f670a46",
-        "bytes": 5130138,
+        "sha256": "31b7f89beef6257ef6cf7185fb14a7ca087fd442aacaabdce3a2fe764236bc62",
+        "bytes": 5118805,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/wand-3.webp",
-        "bytes": 133338,
+        "bytes": 136768,
         "width": 640,
         "height": 960,
-        "sha256": "de0a678409339ac3e7a225633bd98738fcbdc85848a096776a5cb0f877145295"
+        "sha256": "b05009beb2d21e0a890ae008464683f0d2f77bb3fa8e9570d52eb692a8f7a537"
       },
       "thumbs": {
         "path": "thumbs/wand-3.webp",
-        "bytes": 10130,
+        "bytes": 10110,
         "width": 160,
         "height": 240,
-        "sha256": "c7744953d1b338d59660e536efb854011e41dc143d25897255eafd9cf1f0f209"
+        "sha256": "9c4e065b8fe612c174afa4dfe5a7305d4d3382156dc3941de84d5dd4a8779837"
       }
     },
     {
@@ -1733,24 +1731,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/wands/04_Four_of_Wands.png",
-        "sha256": "7d3a53ff0cb7ee3bd6cb9c117fb345b2879aa86479f284e5382afecaeebb2d12",
-        "bytes": 4994942,
+        "sha256": "3f9776a995c61771f2d09d97c2077694191fc1a97dfcc4befe44e4b67b5c32c8",
+        "bytes": 4980959,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/wand-4.webp",
-        "bytes": 128696,
+        "bytes": 131246,
         "width": 640,
         "height": 960,
-        "sha256": "1a45be49c8a5c15a5f284d9bf987969fa57d4a723a1c04afa4800e5ef835eb28"
+        "sha256": "45ca2233954b560f1db4ba4162d90cb6e7a8e636f36872b4cbe96595157d2111"
       },
       "thumbs": {
         "path": "thumbs/wand-4.webp",
-        "bytes": 9620,
+        "bytes": 9820,
         "width": 160,
         "height": 240,
-        "sha256": "f89f96dad88b88b2deb365397aa85446bf3d9cc7d585c8abedb94d761d3b3861"
+        "sha256": "9fe7b6088d18461d59424875ba0848d276d741f8ef591b32478b58f6d1724020"
       }
     },
     {
@@ -1765,24 +1763,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/wands/05_Five_of_Wands.png",
-        "sha256": "c61b45b1ff7ece73f74adc71bb91be39cafc6b16775b842df6b25b4d0ffc20f9",
-        "bytes": 5151346,
+        "sha256": "fd3f1c42908186bfc560dc845877326194dc73e7f98578283c648bb633953169",
+        "bytes": 5139879,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/wand-5.webp",
-        "bytes": 146882,
+        "bytes": 148272,
         "width": 640,
         "height": 960,
-        "sha256": "7354d6475f18fc52cd19edc2e809c40927971b0cd082dbabdab7341cadfc2e79"
+        "sha256": "b2daf7a6ae0b510d1f49dfe8898044c945b43aa16f9fc5465578ed952a209cd8"
       },
       "thumbs": {
         "path": "thumbs/wand-5.webp",
-        "bytes": 11082,
+        "bytes": 11084,
         "width": 160,
         "height": 240,
-        "sha256": "17322e9ab3e5d47393d7e84d403211aac35eddd1c22bfa9cf538d31c365d1f04"
+        "sha256": "93d5d05fa319a41569691cb6993e187c588128d5a569fc84d86a9c8d5640020d"
       }
     },
     {
@@ -1797,24 +1795,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/wands/06_Six_of_Wands.png",
-        "sha256": "eaab22376eafb481e4fe538d40e8702695a9afa522ebbb3f6f57d31e44ffe933",
-        "bytes": 5664923,
+        "sha256": "c7b4e90e0b25afc512016be0ac424bbcab8e7b21289a8ab925971619862405c4",
+        "bytes": 5656915,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/wand-6.webp",
-        "bytes": 169422,
+        "bytes": 170672,
         "width": 640,
         "height": 960,
-        "sha256": "c589bcdd0dd43001cced08808c2a88ad7fc12b03ddd68e5b58ad1104b9df15bd"
+        "sha256": "f407fc03d146d689386988a110d0173db234a8eaabae6466d7fbafc7d9f83074"
       },
       "thumbs": {
         "path": "thumbs/wand-6.webp",
-        "bytes": 12724,
+        "bytes": 12698,
         "width": 160,
         "height": 240,
-        "sha256": "6ca6c6b51abcb3acaccef4bb846c209914642f531c965c61fbb506a2e2c73648"
+        "sha256": "8a17799572b966792ee43476acad85f10d0b9c54d2b62c2b5a8418bcd75e5cff"
       }
     },
     {
@@ -1829,24 +1827,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/wands/07_Seven_of_Wands.png",
-        "sha256": "a8879b7c2020e5c3321569ebed8cb23c6dc9035af7cbebd6141855a6812c20e3",
-        "bytes": 5228351,
+        "sha256": "cb778846d5ef8f750fc342335013a2dfa5ffe4c816e84e6dec0e30fae9dd46d5",
+        "bytes": 5231928,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/wand-7.webp",
-        "bytes": 132646,
+        "bytes": 134238,
         "width": 640,
         "height": 960,
-        "sha256": "05aa26b89ca352f6635e3bc70c36104821521cea0548f210b163309230421569"
+        "sha256": "df694fa49c012f2451e3a62ad273936ce80d8b626ec0b5c40f0e44ae0511c20e"
       },
       "thumbs": {
         "path": "thumbs/wand-7.webp",
-        "bytes": 9996,
+        "bytes": 10242,
         "width": 160,
         "height": 240,
-        "sha256": "922a5a12e1050e3bfee247a43642759ae141dbc1a54f5357d2d0d82aa091359c"
+        "sha256": "fdc14f9320504a2120126341741603a37785dfd80263a00d215785e4aaa05e0c"
       }
     },
     {
@@ -1861,24 +1859,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/wands/08_Eight_of_Wands.png",
-        "sha256": "5a4e3ce1ed42d2273ad6012b3ef8bdcb549a0b8dad25647b0a21c1aed02ef500",
-        "bytes": 5098106,
+        "sha256": "6a6a8d51e0c22c4048f42cbe4d1a1e7fe1347029b247cfd12abd17a47ee3c3d0",
+        "bytes": 5096289,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/wand-8.webp",
-        "bytes": 131714,
+        "bytes": 131430,
         "width": 640,
         "height": 960,
-        "sha256": "b84b5d595a435c9a9e0500bf166760a2fd91699b59a36754e54817d47e1231cd"
+        "sha256": "abd81472882975d1918151872f8508f05733e20d943dfc99c747e73548ce20bb"
       },
       "thumbs": {
         "path": "thumbs/wand-8.webp",
-        "bytes": 10516,
+        "bytes": 10626,
         "width": 160,
         "height": 240,
-        "sha256": "85f6313d7394f0467262552be4d0e14b2fc4d1c72e611a1f068932dc5588e76c"
+        "sha256": "812a7a37e46636948d03d3eff8f4ce849ebbd4d33de5c7245b7a08b3e4643337"
       }
     },
     {
@@ -1893,24 +1891,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/wands/09_Nine_of_Wands.png",
-        "sha256": "623d84fc821f131337b49a070646633232cf78ceca3c850882b1b3a314f7f32b",
-        "bytes": 5287397,
+        "sha256": "3023921eef1a221f26683682bc7ca2b10b9d6e7722b7f1c74c43543f19e1515c",
+        "bytes": 5283046,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/wand-9.webp",
-        "bytes": 146482,
+        "bytes": 147610,
         "width": 640,
         "height": 960,
-        "sha256": "3efd9551200297f0e58db4dd5721756adff06f6eb29b4181d1038c542fedf463"
+        "sha256": "101e85041965000945e7d15bd54b18c2de19bf4f3210edbb3d95bc7094a97a52"
       },
       "thumbs": {
         "path": "thumbs/wand-9.webp",
-        "bytes": 11100,
+        "bytes": 11290,
         "width": 160,
         "height": 240,
-        "sha256": "fec8c9b223f8b6810b4b3f34e52f5a58aa90ed6c7eb8fee7963a936835dcaf95"
+        "sha256": "d61ecca4669e1a14ab727d9ad060171644497b8e00b1520f082cda61e756f966"
       }
     },
     {
@@ -1925,24 +1923,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/wands/10_Ten_of_Wands.png",
-        "sha256": "e5e29253c96bef705ed3d3a80e4fa395b1cb9f282d4b61eb0da321f666ecb13f",
-        "bytes": 5164458,
+        "sha256": "fba217bce5c7ae78861e2fb37f8df067ea227512123c669ba17bdce90e89c5a7",
+        "bytes": 5159842,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/wand-10.webp",
-        "bytes": 140690,
+        "bytes": 144018,
         "width": 640,
         "height": 960,
-        "sha256": "6e027a0cad4fdee60e9cc5eff3662dc7c156a10a4e838c40de2c2e2193396a03"
+        "sha256": "76cd82cee4ad0bcbc56f3f845d49b83f10950087e860f83bd7957be66e38011f"
       },
       "thumbs": {
         "path": "thumbs/wand-10.webp",
-        "bytes": 10400,
+        "bytes": 10520,
         "width": 160,
         "height": 240,
-        "sha256": "2f9ca2fe6499fcfe387b07cebce90319a8bf936302f7b81b620decacb098c700"
+        "sha256": "e175371c1a29b81c7de959baca313716e22f440f155e60a9615184cbdc2752fb"
       }
     },
     {
@@ -1957,24 +1955,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/wands/11_Page_of_Wands.png",
-        "sha256": "a16c4327462d6d0eef6c86657edbf54aace32e4bfae84f00dc866c8b60d3f75f",
-        "bytes": 5227593,
+        "sha256": "7874272f2b8f2fb988c7b47f819f908e9055b35324b36b076fc7ec7d02bf9ef6",
+        "bytes": 5221501,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/wand-page.webp",
-        "bytes": 135746,
+        "bytes": 138502,
         "width": 640,
         "height": 960,
-        "sha256": "d8849a8f3f9afdd9f2e4e2d25871982d50bfaec8b636dfaf5358f47d7a70676c"
+        "sha256": "cb244bbff5712abc20e620d9a844d640ec947d6ddacf0862476d28bf7804073e"
       },
       "thumbs": {
         "path": "thumbs/wand-page.webp",
-        "bytes": 10966,
+        "bytes": 11016,
         "width": 160,
         "height": 240,
-        "sha256": "14e9a5d9c47413a2f746249c6ad44ea272f4fcef7b9dbefc0a2324205ddbacca"
+        "sha256": "f41170a4ad221320ba57ef4f2bb1157dabf79b47f730ec69c74f792c9bee4e46"
       }
     },
     {
@@ -1989,24 +1987,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/wands/12_Knight_of_Wands.png",
-        "sha256": "e9cc96756826799549a5ef0435ffce40c347fd5a5b1a982bb91927e1e136ea05",
-        "bytes": 5422606,
+        "sha256": "4afd8aad3977dd0eb4cb210c8235be58bce22a320a01124fbffbff7c5c02c5b2",
+        "bytes": 5414145,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/wand-knight.webp",
-        "bytes": 143814,
+        "bytes": 143322,
         "width": 640,
         "height": 960,
-        "sha256": "c2fdecc3e04d918b508a342306098d004b5d8a593640ad43d5dee684d5b936ed"
+        "sha256": "b07ee2b23087db5e6012f4a8e235ea9bfef45f7ea81ce91685e63c06d0ddf7ef"
       },
       "thumbs": {
         "path": "thumbs/wand-knight.webp",
-        "bytes": 11118,
+        "bytes": 11318,
         "width": 160,
         "height": 240,
-        "sha256": "7011bc671fce52850c5b175b47310d2b41b163669c55311855aeadf271bfedd7"
+        "sha256": "ef17eefb0940e15804e6456e1312cf465aded1555155acf419cace013455c285"
       }
     },
     {
@@ -2021,24 +2019,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/wands/13_Queen_of_Wands.png",
-        "sha256": "b1ed4112df06a769944f96fd845300188f6ea2c10f77a6891e8a44c69e6c1b53",
-        "bytes": 5420972,
+        "sha256": "8fbf8a1b83b5a564985d83f7a6531ccbc0a485993a02f14f81f2014d3e19c487",
+        "bytes": 5407664,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/wand-queen.webp",
-        "bytes": 152684,
+        "bytes": 154098,
         "width": 640,
         "height": 960,
-        "sha256": "8df861266515c9b61f6cdea6f2414d8a3dfb87aa814e59c728df6c15d6904c5b"
+        "sha256": "3399035bbf5ec480caaec99a3f06dd196de7c2d92ae1d55c73844bb2fb74077b"
       },
       "thumbs": {
         "path": "thumbs/wand-queen.webp",
-        "bytes": 11032,
+        "bytes": 11224,
         "width": 160,
         "height": 240,
-        "sha256": "d94b2c80436803f494623758170d24f8b8af7eae4a39dcc8372aa86ea6d4c5d3"
+        "sha256": "f52a862da64a1763b6d32f50a096a161a0941870dd7be416b2d0c4cc7d08ecbd"
       }
     },
     {
@@ -2053,56 +2051,56 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/wands/14_King_of_Wands.png",
-        "sha256": "b2fde5c31188470d0c31bd414fa7bd8975772595b762d9ac274ef5a160829555",
-        "bytes": 5445794,
+        "sha256": "74ab6ac42357fab89a03b89ee5c8906e8f24d114790af81395f06c52c88c80b8",
+        "bytes": 5425378,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/wand-king.webp",
-        "bytes": 156970,
+        "bytes": 159406,
         "width": 640,
         "height": 960,
-        "sha256": "c7d577a2507b361f7a94b6aca229702a7d654a6a17c459630aa3dd78279db7cf"
+        "sha256": "5d3df32b91613594658aa974a30b4984bcdf0f4310444cda87d8ff7edc4d9e07"
       },
       "thumbs": {
         "path": "thumbs/wand-king.webp",
-        "bytes": 11732,
+        "bytes": 11868,
         "width": 160,
         "height": 240,
-        "sha256": "1edf139425dac78303c308a3862fb55b0f6b0efb172110da83fa03021671d4a6"
+        "sha256": "45dba660a2eaf8466c1fe871d66db371bc0caa42b088e762ae58f8f045c56c9d"
       }
     },
     {
       "id": "pentacle-1",
       "sourceId": "coins-01",
       "label": "金貨のエース",
-      "selectedVersion": "ペンタクルのエース・土からの誕生／固定9一覧#4／2026-10-21採用",
+      "selectedVersion": "2026-11-30 approved final Ace chest glow with green ground reflection",
       "source": "art/coins/01_Ace_of_Coins.png",
-      "sourceSha256": "6523e2e1890e4b9adff740d8b5600599e452561e48462ff1d3eed625c640ca31",
-      "sourceBytes": 3035928,
-      "sourceWidth": 1024,
-      "sourceHeight": 1536,
+      "sourceSha256": "f7d24d78b856171c7749a37df10f0ace283096fce86c995cc91137f4259612ab",
+      "sourceBytes": 2501427,
+      "sourceWidth": 1027,
+      "sourceHeight": 1532,
       "renderSource": {
-        "path": "完成版/PNG/coins/01_Ace_of_Coins.png",
-        "sha256": "28199da9cd27767911f391edbd7cf40e405684c4da417705a50ae1facd5825d1",
-        "bytes": 5453261,
+        "path": "aces-glow-approved-20261130/coins/card.png",
+        "sha256": "156a9329aa977ba9d2fd4464dcd51096cef38f1fb383012d597f885579fe63db",
+        "bytes": 4912149,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/pentacle-1.webp",
-        "bytes": 157372,
+        "bytes": 124306,
         "width": 640,
         "height": 960,
-        "sha256": "ee1e058036fd5e6827ee206d1950c5f3df21c373c036b1d36bef8a6ae68f577a"
+        "sha256": "001de8cbb599c1a900245c599b5b937b6cafe342c9acc8ea8e73b90b7c97cd2e"
       },
       "thumbs": {
         "path": "thumbs/pentacle-1.webp",
-        "bytes": 12550,
+        "bytes": 9964,
         "width": 160,
         "height": 240,
-        "sha256": "1b78b3db670ba6dcfddcc6b175ddfa54965cec4dc3fb31edd23000e821cf08f3"
+        "sha256": "be3e4c707e2a4c48d19e610fe333b61a6229754846ac4f844744b6505f4dc6fe"
       }
     },
     {
@@ -2117,24 +2115,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/coins/02_Two_of_Coins.png",
-        "sha256": "a1903a392fa0bddc91285e4d134db33f67d43a7de3209ed491e44ec9227912a2",
-        "bytes": 4990554,
+        "sha256": "0952af01d3a2778d865f13716b319c6ad84dade4d500f064e1508b55b2154db4",
+        "bytes": 4995735,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/pentacle-2.webp",
-        "bytes": 127758,
+        "bytes": 129464,
         "width": 640,
         "height": 960,
-        "sha256": "d861b7cbb4e1159f62c0e8c0944d8e4ac3054057045db0b0dad2af1330480600"
+        "sha256": "3d1af71341dd224513fb5d8879f0821d722a3003c8887c22383ca57911ddc383"
       },
       "thumbs": {
         "path": "thumbs/pentacle-2.webp",
-        "bytes": 10070,
+        "bytes": 10096,
         "width": 160,
         "height": 240,
-        "sha256": "e1d5a15550045ac72f66b4289ed2ca951cb5981ec3e24da042c3b69f4371c670"
+        "sha256": "9af72780f42351d45dbdcb69accb0c2a6bbdd1b4f164b6b43d6f1127089924ff"
       }
     },
     {
@@ -2149,24 +2147,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/coins/03_Three_of_Coins.png",
-        "sha256": "e49b2bfc3aa8ad1e5159fdc2741c377a847c59c38c335a481bdc124efc0fa37b",
-        "bytes": 4982942,
+        "sha256": "f6ad133ac8e02a76ab1023ac7f84fc399df004528afdf45c9fdbed4d14ba1dd0",
+        "bytes": 4989202,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/pentacle-3.webp",
-        "bytes": 131848,
+        "bytes": 132052,
         "width": 640,
         "height": 960,
-        "sha256": "21fc93952bb29bf466f59f94c72575dd0e1a2378c9d68fab7e323d4e07323849"
+        "sha256": "7874047e2e08d56939987b730d63831994ba51f684cef340d1404b7ff6521cc6"
       },
       "thumbs": {
         "path": "thumbs/pentacle-3.webp",
-        "bytes": 10248,
+        "bytes": 10266,
         "width": 160,
         "height": 240,
-        "sha256": "394ac797403c5834f5d1f9676bd74304ff8fdd5a674c7a9a9fde52d318427d03"
+        "sha256": "9844427f0a90b4625eeb73fa3dd27965335200d25a277d43acdc3347508e09f4"
       }
     },
     {
@@ -2181,24 +2179,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/coins/04_Four_of_Coins.png",
-        "sha256": "78648f204448dfb3585cf3fe36531d01613ad6e3b75024e1859de0885c9d523c",
-        "bytes": 5061472,
+        "sha256": "1f9cfe4ebe33c6e904848dc784efeedc440aea7754e625995b4ea7d972c092a2",
+        "bytes": 5058761,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/pentacle-4.webp",
-        "bytes": 134678,
+        "bytes": 134878,
         "width": 640,
         "height": 960,
-        "sha256": "a95ef871e755c5ebf574746119280ef18da4f583895f31f4c761de8598959bec"
+        "sha256": "548bae69bb40c0fc01f85626e9734627bd3e9ec920cdb505f73b8d8c5e429c13"
       },
       "thumbs": {
         "path": "thumbs/pentacle-4.webp",
-        "bytes": 11062,
+        "bytes": 11148,
         "width": 160,
         "height": 240,
-        "sha256": "d670c604e5cddd97d14c9d3f0234ebb7d4b7f84ccad0adbea6f15e2221ce2083"
+        "sha256": "a3b6efd95a8b63b8c92cdc0f798dfa582c3a6c034b05ec9cc31fcd7526e01f71"
       }
     },
     {
@@ -2213,24 +2211,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/coins/05_Five_of_Coins.png",
-        "sha256": "58d88bda56f590d437574f2baad4c72fd220c263c655cc768c1c00a4fb94cf59",
-        "bytes": 5122823,
+        "sha256": "f694826808eb3cede6d012ec6ba1b820a6761b8680c8842f92347e0cae2a60e7",
+        "bytes": 5121397,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/pentacle-5.webp",
-        "bytes": 147214,
+        "bytes": 148558,
         "width": 640,
         "height": 960,
-        "sha256": "1325fd42105e4135e222efd9ac7157e9ad57fe9a3b936aff50b7e23d45f9dd0b"
+        "sha256": "610ebcd7898fa22889e6722251ee230832ba2997d38d5f0e6389c3a586653c2e"
       },
       "thumbs": {
         "path": "thumbs/pentacle-5.webp",
-        "bytes": 10446,
+        "bytes": 10476,
         "width": 160,
         "height": 240,
-        "sha256": "2255a3384ed8c6293b651d186c769bb3f698df14c8c6694ebec4f58976d9647f"
+        "sha256": "2d042d43995c75ab4248229df667f9244f644391b539238d867521d6bfacfa8c"
       }
     },
     {
@@ -2245,24 +2243,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/coins/06_Six_of_Coins.png",
-        "sha256": "57c4f4ef76d9039f941e6de36f2d3e4984efc09549fb862c8ab5c32469bea657",
-        "bytes": 5155625,
+        "sha256": "bee72d55a1de10d1e476c7d78910c6421bac5db5ab1a790b082531d63c9e112e",
+        "bytes": 5160348,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/pentacle-6.webp",
-        "bytes": 131352,
+        "bytes": 132152,
         "width": 640,
         "height": 960,
-        "sha256": "9f1ec59ee3d8a342e49539c26fe026a2f11f775a45971c4a87c687aefb4f3d1f"
+        "sha256": "ca11c36d1f169d599e2f8e25073ab359bb1302c2e1a99235ffb1510cf22ae3dc"
       },
       "thumbs": {
         "path": "thumbs/pentacle-6.webp",
-        "bytes": 10686,
+        "bytes": 10728,
         "width": 160,
         "height": 240,
-        "sha256": "8ba34e53c0ebaf6e19a13154373771f1f84b172d31c5b51b28912bc83912f1eb"
+        "sha256": "a11329b6883e47ec1261313b1ad5c8c79f08feb45af4c682b9339aebc67e6936"
       }
     },
     {
@@ -2277,24 +2275,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/coins/07_Seven_of_Coins.png",
-        "sha256": "5584e399ca17f21d0ae619c3686b14554cdb57888b693889996b36201f89ee73",
-        "bytes": 5431146,
+        "sha256": "ab20615986c54be6a0a7b4db31b5a40dcae13dd91d6858fc1ab67eeaceba1c3f",
+        "bytes": 5429370,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/pentacle-7.webp",
-        "bytes": 166264,
+        "bytes": 167554,
         "width": 640,
         "height": 960,
-        "sha256": "6b39ef20dc4936d56ba5e40ae17f08ceedcfca4ed32a84c59fff5a4da3d8050f"
+        "sha256": "8c908cfe3a7811e8a8754cee93b1b89ca48bd714b5e68e73bacc24fe9e3c53a8"
       },
       "thumbs": {
         "path": "thumbs/pentacle-7.webp",
-        "bytes": 12484,
+        "bytes": 12548,
         "width": 160,
         "height": 240,
-        "sha256": "056cfc99429cfcf62e60c69fc68357e1fd3f76b6176c5470729115292534f05e"
+        "sha256": "3e2f837714bbb94ad8c32d5f340696addb3419032f47b7dd0e55cd7a755da87e"
       }
     },
     {
@@ -2309,24 +2307,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/coins/08_Eight_of_Coins.png",
-        "sha256": "cb65dac336dad33e0ded2a2971b98bdd643195865f90dc5a31101cbebe056ed4",
-        "bytes": 4826009,
+        "sha256": "057e2bc45f2664dffebecaa07e23bbf25e981f8bfc605af836f47db423f30eec",
+        "bytes": 4827682,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/pentacle-8.webp",
-        "bytes": 128374,
+        "bytes": 130402,
         "width": 640,
         "height": 960,
-        "sha256": "fb619ff188786ff35dfb629566009431dd28b54e10bbcf0f729965efc3c9f50d"
+        "sha256": "1af38e3773a02011889c6e7a575391ed2b3f15808e691f64b55da67d48a33e30"
       },
       "thumbs": {
         "path": "thumbs/pentacle-8.webp",
-        "bytes": 10188,
+        "bytes": 10218,
         "width": 160,
         "height": 240,
-        "sha256": "a75309aeae404d242066c98e972cd8ff6eed7c3f5e47100abd184b3ba1541345"
+        "sha256": "3c595e54ddfdfe860fa11ba5034702a89d3821428107073a28edf6ed3523d852"
       }
     },
     {
@@ -2341,24 +2339,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/coins/09_Nine_of_Coins.png",
-        "sha256": "4491fef984f003f7ccba2dd6a3f2468054d62a5af96dfaf4cecd796818d742a2",
-        "bytes": 5200169,
+        "sha256": "9b5fd9af8114113127c9c7d94b269840a6b03500da93d4e2ccc38b494ab8758f",
+        "bytes": 5199266,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/pentacle-9.webp",
-        "bytes": 156970,
+        "bytes": 157142,
         "width": 640,
         "height": 960,
-        "sha256": "a1fdd8e75ac74880655a13371b5f51b41a702631fdf0d8a4f829bcc11ab68e02"
+        "sha256": "1caa2ed993c0a8ec32d9e0c78ecadb6ebf46972cff349b781aa5cb067747c4d3"
       },
       "thumbs": {
         "path": "thumbs/pentacle-9.webp",
-        "bytes": 11170,
+        "bytes": 11180,
         "width": 160,
         "height": 240,
-        "sha256": "4aa211944494e0c2cb02cbfcc5d83bf51a0ae43b4de281bc9a080e772395e674"
+        "sha256": "14bccbf2a13a67dce36ffee1b532e91a0f075ac5e170bc1b413814921960898d"
       }
     },
     {
@@ -2373,24 +2371,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/coins/10_Ten_of_Coins.png",
-        "sha256": "f0186788d8e0baca3605320542e08e7dab5f853f9f6b25b152b490289e653977",
-        "bytes": 5480140,
+        "sha256": "41a5248c996556cc8e6e0816ecf48c38146be3a3b4f8b8ae45899535c9e27dc0",
+        "bytes": 5484404,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/pentacle-10.webp",
-        "bytes": 168468,
+        "bytes": 169646,
         "width": 640,
         "height": 960,
-        "sha256": "8c757f170f6f145d1d7ad60a2a7644dcae42f1bef46fa2f7e6a90555292a3769"
+        "sha256": "5921436ab332351023d39702a529d04b8091da0ada1dfcbb57a625d4a9adb6ba"
       },
       "thumbs": {
         "path": "thumbs/pentacle-10.webp",
-        "bytes": 12440,
+        "bytes": 12488,
         "width": 160,
         "height": 240,
-        "sha256": "7b8c5881b78a966c6c2c443fc5f2da60c681a478d6e83954fc665ca621a01515"
+        "sha256": "d5e0626cb952e5ddd0fa1940f5281edbe11c25ca7b4cc0aa6f765cfdc902f54b"
       }
     },
     {
@@ -2405,24 +2403,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/coins/11_Page_of_Coins.png",
-        "sha256": "6aa6724d0e589ed0a4887e3df25864d53ad6f6ff80e7f86aaffce6dc8ab02040",
-        "bytes": 5428781,
+        "sha256": "35c41afc35406f8db17e8e5dcc071a3bb1589e781a945a029a491299a449e2e8",
+        "bytes": 5430448,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/pentacle-page.webp",
-        "bytes": 151756,
+        "bytes": 153036,
         "width": 640,
         "height": 960,
-        "sha256": "fd358e0615c3384c328b984524b22225c7b3cdf24b6d9582333d624de3721aa0"
+        "sha256": "cb22eb294e0a8b58f724d04242cec8c8e9371bd75bb7aeac5e720e664fa5dd93"
       },
       "thumbs": {
         "path": "thumbs/pentacle-page.webp",
-        "bytes": 11806,
+        "bytes": 11848,
         "width": 160,
         "height": 240,
-        "sha256": "30e3e7bfc4fb4746f472f2a01fb6d4e53940d03b1a4a1efd66c44d8cb10bb535"
+        "sha256": "d98d8e969f4c14e191551898575ca026a5ec94860431b2938a5c01b563dbe1cf"
       }
     },
     {
@@ -2437,24 +2435,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/coins/12_Knight_of_Coins.png",
-        "sha256": "d207d5a40e109b70ae90b77df57c20c1482418e953297f4f5039ae443faef5bf",
-        "bytes": 5058899,
+        "sha256": "695fdb505f99fa334bfca9181de3a490b4aee3a84bae607c505f7ae0fbfd326e",
+        "bytes": 5062623,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/pentacle-knight.webp",
-        "bytes": 141782,
+        "bytes": 141746,
         "width": 640,
         "height": 960,
-        "sha256": "06e190dc662372711a64a73ec07429b549bc1187c258670688f8b0bf13f431b7"
+        "sha256": "2f7b6d2c6e8ff0fde109583a9c118595d36aa789eb80816d19637b68937c2a72"
       },
       "thumbs": {
         "path": "thumbs/pentacle-knight.webp",
-        "bytes": 10174,
+        "bytes": 10312,
         "width": 160,
         "height": 240,
-        "sha256": "601c2e27747cd54eb372a121a6118a911169e8698f2e13da489a7332f4c27f78"
+        "sha256": "492d25d92d8035c65c541de822454f0a3e314efa8d3e373d394fa4927525ec93"
       }
     },
     {
@@ -2469,24 +2467,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/coins/13_Queen_of_Coins.png",
-        "sha256": "0ddf529947b11c62c347dbbd21f4afb29f5b06f13031050d8d47117c6a655cd1",
-        "bytes": 5554806,
+        "sha256": "11ce209302e2b9035ba80200b1d3f454e94a00b13c8b1467e4b22d4a5cee7df8",
+        "bytes": 5556936,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/pentacle-queen.webp",
-        "bytes": 165714,
+        "bytes": 167540,
         "width": 640,
         "height": 960,
-        "sha256": "4455cc78db60fa039555b7a7351472b66f5012e9c6c956d66c45e8fd8f4e630e"
+        "sha256": "177cb929c610cd80ec8f50c6a3a13fc0debc053e94ea08a16f483e1fc8f6e8ad"
       },
       "thumbs": {
         "path": "thumbs/pentacle-queen.webp",
-        "bytes": 12634,
+        "bytes": 12716,
         "width": 160,
         "height": 240,
-        "sha256": "a3933fa8b4745a2e290bc98f8526f454ca59c297d70c3f47cc507f26036e45bc"
+        "sha256": "4349a141b8912542eb0ddf66051f64a97f18887b502b9d32a19c6cf72c10fbd3"
       }
     },
     {
@@ -2501,24 +2499,24 @@
       "sourceHeight": 1536,
       "renderSource": {
         "path": "完成版/PNG/coins/14_King_of_Coins.png",
-        "sha256": "00afb381b2fd4c698b711c9e4887e81e8eb756b04d3ee1b9dcbb5708981fd5f1",
-        "bytes": 5136614,
+        "sha256": "f39ba574f14cfbc476a93773b0e3c722a0643eb8b03856fe20b824c08a3aea1e",
+        "bytes": 5136569,
         "width": 1160,
         "height": 1780
       },
       "cards": {
         "path": "cards/pentacle-king.webp",
-        "bytes": 146088,
+        "bytes": 148140,
         "width": 640,
         "height": 960,
-        "sha256": "4b3d1be4aed073253c4e95b66a97bb172a481fd51329957b0fc4c4bbdb095039"
+        "sha256": "718511135cb7fbaec830b80fa414b41ccd578d1290a6903b3351ee42b68cf051"
       },
       "thumbs": {
         "path": "thumbs/pentacle-king.webp",
-        "bytes": 11214,
+        "bytes": 11212,
         "width": 160,
         "height": 240,
-        "sha256": "f61cd329971b5ef3a5828f692301dd453ee09702ce5dcd33ffd70520651fe463"
+        "sha256": "b0aff3f0b8c477fe04a60bdcb6d367cacff202b7d449e26d3ac99492c7c44e63"
       }
     }
   ],
@@ -2532,5 +2530,9 @@
     "height": 960,
     "bytes": 132580,
     "sha256": "c69ea37198a4b2867ce7acfa160231f025fee937a45ad981da90bf7a1e1b06f6"
-  }
+  },
+  "previousSourceManifestSha256": "3f5de5ed6f2c453f2cc8f303dd054be437b03a6ee873377069921d41346db67d",
+  "previousCompletedManifestSha256": "0f6de1895dd146c6c3f6e21f985837fc5023d82148fddeae599cb25bafbad1c9",
+  "completedManifestSha256": "a056db2309005f71df233204d79080d814ffe7e4755d1eb1d49730b3d77652ca",
+  "sourceManifestSha256": "3f5de5ed6f2c453f2cc8f303dd054be437b03a6ee873377069921d41346db67d"
 }

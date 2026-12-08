@@ -1,0 +1,40 @@
+.kt-cpu-card-coach {
+    position: fixed;
+    inset-block-start: var(--kt-cpu-lesson-top, 49dvh);
+    inset-inline: 0;
+    margin-inline: auto;
+    z-index: 24;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    inline-size: max-content;
+    max-inline-size: min(31rem, calc(100vw - 32px));
+    box-sizing: border-box;
+    padding: 10px 13px;
+    border: 1px solid rgb(229 189 110 / 68%);
+    border-radius: 9px;
+    background-color: #24180f;
+    box-shadow: 0 6px 24px rgb(0 0 0 / 55%);
+    color: #fff1d1;
+    pointer-events: none;
+}
+.kt-cpu-card-coach[hidden] { display: none; }
+.kt-cpu-card-coach-copy { min-inline-size: 0; }
+.kt-cpu-card-coach p { min-inline-size: 0; margin: 0; font: 700 14px/1.45 system-ui,sans-serif; overflow-wrap: anywhere; white-space: pre-line; }
+#ktCpuCardDismiss {
+    display: block;
+    margin: 3px 0 0 auto;
+    padding: 3px 0;
+    border: 0;
+    background: none;
+    color: #edcf94;
+    font: 600 12px/1.2 system-ui,sans-serif;
+    cursor: pointer;
+    pointer-events: auto;
+}
+#ktCpuCardDismiss:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+.kt-cpu-card-coach .kt-guide-firefly { position: relative; flex: 0 0 14px; width: 14px; height: 14px; }
+.kt-table[data-cpu-card-lesson] :is(#ktHand,#ktActions,#ktArrangeActions) { cursor: wait; }
+.kt-table:has(.kt-cpu-card-coach:not([hidden])) :is(#ktMessage,#ktMessageMore) {
+    visibility: hidden;
+}

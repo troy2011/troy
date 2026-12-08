@@ -1,0 +1,235 @@
+/* Diegetic forecast props. Compose above the foreground water exposure,
+   but inside the backdrop so no sprite can ever cover a card, name or input. */
+.kt-raid-scene :is(.kt-raid-warning-bell,.kt-raid-calm-water,.kt-raid-pressure,.kt-raid-star-treasure) {
+  display:none; position:absolute; pointer-events:none; z-index:1;
+}
+.kt-raid-scene :is(.kt-raid-gold-ripple,.kt-raid-event-lights){z-index:1}
+.kt-raid-scene:is([data-encounter-state="pending"],[data-encounter-state="partial"])[data-encounter="eye"] .kt-raid-eyelid {
+  z-index:2; left:63.5%; top:50.1%; width:8.5%; height:9%;
+  clip-path:polygon(1% 94%,14% 77%,28% 58%,45% 31%,63% 8%,78% 0%,90% 3%,94% 19%,91% 46%,78% 72%,60% 88%,38% 98%,12% 100%);
+  /* Re-use the painted skin directly above this eye, rather than a dark dot. */
+  background:#513341 url("../assets/tarot-kingdom-table/kraken-raid-v1/kraken-mantle.webp") 68% 42% / 1176% 1111%;
+  border:0; border-radius:0; box-shadow:none; transform:none; transform-origin:50% 14%;
+  animation:kt-raid-slow-blink .75s cubic-bezier(.34,.02,.21,1) both;
+}
+.kt-raid-eyelid::after {content:"";position:absolute;inset:0;box-shadow:inset -2px -3px 3px #2a1829aa;border-radius:0 0 78% 45%}
+.kt-raid-scene[data-encounter="eye"]:is([data-encounter-state="pending"],[data-encounter-state="partial"]) .kt-raid-mantle::before {
+  filter:brightness(1.32) saturate(1.2);animation-play-state:paused;
+}
+@keyframes kt-raid-slow-blink{from{transform:scaleY(.06);opacity:.3}to{transform:none;opacity:1}}
+/* A real bell, fixed to the outside rail. Only its first swing is broad.
+   Strong brass highlights are painted into the sprite rather than screen flashes. */
+.kt-raid-scene[data-encounter="bell"]:is([data-encounter-state="pending"],[data-encounter-state="partial"]) .kt-raid-warning-bell {
+  display:block; right:-.5%; top:46%; width:clamp(54px,17%,83px); aspect-ratio:1;
+  background:url("../assets/tarot-kingdom-table/kraken-raid-v1/ship-warning-bell.webp") center/contain no-repeat;
+  filter:drop-shadow(-2px 3px 1px #1b1319ad); transform-origin:50% 9%;
+  animation:kt-bronze-swing 1600ms ease-in-out 1 both;
+}
+@keyframes kt-bronze-swing{0%{rotate:-15deg;opacity:.2}15%{opacity:1;rotate:13deg}39%{rotate:-10deg}61%{rotate:6deg}81%{rotate:-2deg}100%{rotate:0deg}}
+.kt-raid-scene[data-encounter="gold"]:is([data-encounter-state="pending"],[data-encounter-state="partial"]) .kt-raid-gold-ripple{
+  inset:34% 4% auto auto;width:35%;height:9%;background:transparent;
+}
+.kt-raid-gold-ripple::before,.kt-raid-gold-ripple::after{
+  content:"";position:absolute;inset:25% 2% 0 -5%;border-radius:50%;border-bottom:1px solid #aaa28078;
+  background:radial-gradient(ellipse,#d6ad6b2e,transparent 70%);transform:rotate(-7deg);
+}
+.kt-raid-gold-ripple::after{inset:46% 14% -4% 16%;opacity:.58;}
+.kt-raid-gold-ripple i {
+  inset:20% auto auto 2%;width:30%;height:50%;border-radius:0;box-shadow:none;
+  background: url("../assets/tarot-kingdom-table/kraken-raid-v1/compass-doubloon.webp") center bottom/contain no-repeat;
+  filter:drop-shadow(0 3px 1px #0a1b21);transform:rotate(-14deg);z-index:1;
+  mask-image:linear-gradient(180deg,#000 78%,#0008 91%,transparent);
+  animation:kt-coin-swell 3.8s ease-in-out infinite alternate;
+}
+.kt-raid-gold-ripple i:nth-child(2){inset:0 auto auto 55%;width:21%;height:40%;transform:rotate(8deg);animation-delay:-2s}
+.kt-raid-gold-ripple i:nth-child(3){inset:47% auto auto 35%;width:36%;height:52%;transform:rotate(13deg);animation-delay:-1s}
+@keyframes kt-coin-swell{from{translate:-1px 0}to{translate:3px -4px}}
+.kt-raid-event-lights {
+  inset:47.5% auto auto .75%; gap:clamp(4px,1vw,8px);padding:0 2% 1px;
+  align-items:end; border:0; transform:rotate(3deg); transform-origin:left bottom;
+}
+.kt-raid-event-lights::before {
+  content:""; position:absolute;left:0;right:-3%;top:4%;height:2px;
+  background:#473829;box-shadow:0 1px #a0865866;
+}
+.kt-raid-event-lights i{position:relative; width:clamp(12px,4.3cqw,24px);height:clamp(25px,8.6cqw,43px);opacity:.85;filter:brightness(.9) saturate(.31) drop-shadow(1px 2px 1px #0b1018);}
+.kt-raid-event-lights i.is-lit{opacity:1;filter:brightness(1.03) drop-shadow(0 2px 1px #281607);}
+.kt-raid-event-lights i.is-lit::after {
+  content:"";position:absolute; inset:38% 9% 17%;
+  background:radial-gradient(ellipse,#fff5b4 2%,#ffc658cf 21%,#f9a02a45 44%,transparent 74%);
+  animation:kt-raid-lamp-ember 1.6s ease-in-out infinite alternate;
+}
+@keyframes kt-raid-lamp-ember{to{opacity:.68;scale:.88 1.08}}
+/* As the music cuts, wipe the rough crests away to expose a still, reflective
+   surface sampled from the same sea. Keep the original deck and its rail. */
+.kt-raid-scene[data-encounter="still"]:is([data-encounter-state="pending"],[data-encounter-state="partial"]) .kt-raid-calm-water {
+  display:block; inset:28% 0 auto; height:25%; overflow:hidden;
+  background:linear-gradient(180deg,#35516026,#43566815 55%,#192e3c36),
+    url("../assets/tarot-kingdom-table/kraken-raid-v1/ocean-backdrop.webp") center 47%/110% 430% no-repeat;
+  mask-image:linear-gradient(180deg,transparent,#000 22%,#000 80%,transparent);
+  animation:kt-hush-wash 1.45s ease-out both;
+}
+.kt-raid-calm-water::before{content:"";position:absolute;inset:-60% 19% 0;
+  background:url("../assets/tarot-kingdom-table/kraken-raid-v1/kraken-mantle.webp") center bottom/100% 82% no-repeat;
+  transform:scaleY(-1);opacity:.17;mask-image:linear-gradient(180deg,transparent 28%,#000 92%);}
+.kt-raid-calm-water::after{content:"";position:absolute;inset:39% 4% 18%;border-radius:50%;border-bottom:1px solid #b3beae7a;
+  box-shadow:0 3px 0 #7c949b24;animation:kt-hush-ring 2s ease-out both;}
+.kt-raid-scene[data-encounter="still"] .kt-raid-mantle,.kt-raid-scene[data-encounter="still"] .kt-raid-mantle::before,.kt-raid-scene[data-encounter="still"] .kt-raid-mantle::after{animation-play-state:paused}
+@keyframes kt-hush-wash{from{opacity:0;clip-path:inset(0 0 85%)}to{opacity:.96;clip-path:inset(0)}}
+@keyframes kt-hush-ring{from{transform:scale(.25);opacity:.75}to{transform:scale(1.12);opacity:0}}
+/* Barely-broken waves at the start; a full surface wake as danger nears. */
+.kt-raid-scene[data-enemy-omen] .kt-raid-pressure {display:block;inset:31% 0 auto;height:12%;opacity:.58;}
+.kt-raid-scene[data-enemy-omen="closing"] .kt-raid-pressure {opacity:1}
+.kt-raid-pressure i{position:absolute;inset:5% 10% 41%;border-radius:50%;border-bottom:2px solid #adbbad92;
+  box-shadow:0 2px 0 #12303cb3;animation:kt-omen-wake 3.7s ease-out infinite;}
+.kt-raid-pressure i:nth-child(2){animation-delay:-1.2s;inset-inline:6%}
+.kt-raid-pressure i:nth-child(3){animation-delay:-2.5s;inset-inline:1%}
+@keyframes kt-omen-wake{from{opacity:0;transform:translateY(-3px) scale(.44,.5)}28%{opacity:.77}to{opacity:0;transform:translateY(12px) scale(1,1.22)}}
+/* The crew sees the same sealed salvage rise from the starboard swell.
+   Under-stage skip-hit fallback remains stateful when motion is reduced. */
+.kt-raid-scene[data-jackpot="hint"] .kt-raid-star-treasure{
+  display:block;top:32%;right:18%;width:12%;height:3px;
+  background:linear-gradient(90deg,transparent,#c6ab6a90,transparent);transform:rotate(-8deg);
+}
+.kt-raid-scene[data-jackpot="hint"] .kt-raid-star-treasure::before,
+.kt-raid-scene[data-jackpot="hint"] .kt-raid-star-treasure b{display:none}
+.kt-raid-scene:is([data-jackpot="pending"],[data-jackpot="won"]) .kt-raid-star-treasure {
+  display:block;top:36%;right:3%;width:clamp(84px,26%,136px);aspect-ratio:1.4;
+  background:radial-gradient(ellipse at center bottom,#c0984936,transparent 71%);
+  animation:kt-relic-rise .75s cubic-bezier(.2,.7,.25,1) both;
+}
+.kt-raid-star-treasure::before{content:"";position:absolute;inset:3% 11% 12%;
+  background:url("../assets/tarot-kingdom-table/kraken-raid-v1/crew-chest.webp") center/contain no-repeat;
+  filter:brightness(.83) drop-shadow(0 3px 2px #172124);mask-image:linear-gradient(#000 80%,transparent);}
+.kt-raid-star-treasure b{position:absolute;inset:auto -4% 4%;height:20%;border-radius:50%;
+  border-bottom:1px solid #c6b7937a;box-shadow:0 2px 1px #0b1a2499;}
+.kt-raid-star-treasure i{display:none;position:absolute;background:url("../assets/tarot-kingdom-table/kraken-raid-v1/compass-doubloon.webp") center/contain no-repeat;z-index:1;}
+.kt-raid-scene[data-jackpot-stage="1"] .kt-raid-star-treasure i:first-child,
+.kt-raid-scene[data-jackpot="won"] .kt-raid-star-treasure i{display:block;left:-1%;top:18%;width:33%;height:40%;rotate:-14deg;}
+.kt-raid-scene[data-jackpot="won"] .kt-raid-star-treasure i:nth-child(2){left:64%;top:-5%;width:37%;height:42%;rotate:13deg}
+.kt-raid-scene[data-jackpot="won"] .kt-raid-star-treasure::before{filter:brightness(1.22) drop-shadow(0 0 5px #d7a55188);}
+@keyframes kt-relic-rise{from{opacity:.12;translate:0 15px}to{opacity:1;translate:0}}
+.kt-raid-share-breakdown{display:grid;gap:2px;margin-top:4px;font:650 12px/1.25 system-ui,sans-serif;color:#ddccb2}
+.kt-raid-share-breakdown b{color:#f7cf73}
+@media(max-width:360px) and (max-height:650px),(max-height:520px){
+ .kt-raid-scene[data-encounter="bell"] .kt-raid-warning-bell{width:49px}
+ .kt-raid-event-lights{inset-block-start:44.5%}
+}
+@media(prefers-reduced-motion:reduce){
+ .kt-raid-scene .kt-raid-mantle .kt-raid-eyelid,.kt-raid-scene .kt-raid-warning-bell,
+ .kt-raid-scene .kt-raid-gold-ripple i,.kt-raid-scene .kt-raid-event-lights i::after,
+ .kt-raid-scene .kt-raid-calm-water,.kt-raid-scene .kt-raid-calm-water::after,
+ .kt-raid-scene .kt-raid-pressure i,.kt-raid-scene .kt-raid-star-treasure{animation:none!important;}
+ .kt-raid-scene .kt-raid-calm-water::after{opacity:.3}
+ .kt-raid-pressure i:nth-child(2){translate:0 5px}
+ .kt-raid-pressure i:nth-child(3){translate:0 11px}
+}
+/* Anticipation is quieter than the cue itself, but readable without text. */
+.kt-raid-scene[data-forecast="hint"] :is(.kt-raid-warning-bell,.kt-raid-gold-ripple,.kt-raid-event-lights){opacity:.52}
+.kt-raid-scene[data-forecast="hint"] .kt-raid-calm-water{filter:brightness(.9)}
+.kt-sea-raid:has(.kt-raid-scene[data-forecast="hint"]) .kt-raid-deck-fish{opacity:.9}
+.kt-raid-current-hint{display:none;}
+.kt-raid-scene:is([data-encounter="current"],[data-encounter="undertow"][data-forecast="hint"])[data-encounter-state="pending"] .kt-raid-current-hint {
+ display:block;position:absolute;z-index:1;left:4%;top:36.5%;width:clamp(65px,23%,105px);aspect-ratio:1.8;pointer-events:none;
+}
+.kt-raid-current-hint .kt-raid-school-fish {animation:kt-hint-shoal 820ms cubic-bezier(.2,.64,.26,1) both}
+.kt-raid-scene[data-forecast="hint"] .kt-raid-current-hint .kt-raid-fish-spot:not(:first-child){display:none;}
+.kt-raid-scene[data-forecast="hint"] .kt-raid-current-hint .kt-raid-school-fish{opacity:.75;}
+.kt-raid-hint-speech{position:absolute;width:1px;height:1px;padding:0;margin:-1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+@keyframes kt-hint-shoal{from{translate:82vw 0;}to{translate:0 0;}}
+@media(prefers-reduced-motion:reduce){.kt-raid-current-hint .kt-raid-school-fish{animation:none}}
+
+/* Competitive raid weather lives entirely in the sea layer, behind tabletop UI. */
+.kt-raid-roller,.kt-raid-whirlpool {position:absolute;pointer-events:none;inset:0 0 39%;display:none}
+.kt-raid-roller {
+  background:url("../assets/tarot-kingdom-table/kraken-raid-v1/contact-backwash.svg") center 83% / 133% 32% no-repeat;
+  transform-origin:50% 82%;opacity:.72;
+}
+.kt-raid-scene:is([data-encounter="wave"][data-encounter-state="pending"]:not([data-forecast="hint"]),[data-encounter="rush"][data-encounter-state="missed"]) .kt-raid-roller {
+  display:block;animation:kt-raid-breaker 670ms cubic-bezier(.11,.59,.32,1) both;
+}
+.kt-raid-scene[data-encounter="wave"][data-forecast="hint"] .kt-raid-roller {
+  display:block;opacity:.15;animation:kt-raid-small-ripple 650ms ease-out both;
+}
+.kt-raid-scene[data-encounter="undertow"][data-encounter-state="pending"]:not([data-forecast="hint"]) .kt-raid-whirlpool {
+  display:block;inset:32% 9% 31%;opacity:.77;
+  background:repeating-radial-gradient(ellipse at 52% 47%,#0a182197 0 9%,#2e666e95 13%,#9ac3b858 15%,#17354130 20%,transparent 27%);
+  mask-image:radial-gradient(ellipse,#000 35%,transparent 66%);
+  animation:kt-raid-eddy 1900ms ease-out both;
+}
+.kt-raid-scene[data-encounter="rush"][data-encounter-state="pending"]:not([data-forecast="hint"]) .kt-raid-creature {
+  animation:kt-raid-warning-shiver 650ms ease-out 3 both;
+}
+.kt-raid-scene[data-encounter="rush"][data-encounter-state="great"] .kt-raid-creature {animation:kt-raid-recoil 520ms ease-out both}
+.kt-raid-pot {margin:0;color:#f2dab0;font-size:12px;font-weight:800;text-shadow:0 1px 3px #121519;line-height:1.25}
+@keyframes kt-raid-breaker {from{scale:1 .35;opacity:0} to{scale:1 1.4;opacity:.72}}
+@keyframes kt-raid-small-ripple {from{scale:1 .35;opacity:0} 45%{opacity:.28} to{scale:1 .58;opacity:.15}}
+@keyframes kt-raid-eddy {from{scale:.68;rotate:-12deg;opacity:0} to{scale:1;rotate:3deg;opacity:.77}}
+@keyframes kt-raid-recoil {0%,100%{translate:0 0} 26%{translate:0 1.6cqh}}
+@media(prefers-reduced-motion:reduce){
+ .kt-raid-roller,.kt-raid-whirlpool,.kt-raid-scene[data-encounter] .kt-raid-creature,.kt-raid-scene[data-encounter] .kt-raid-mantle{animation:none}
+}
+
+/* JP stays in the existing note lane; the treasure sits behind the table. */
+.kt-raid-jp:not([hidden]) {
+  box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:.5em;
+  inline-size:max-content;max-inline-size:calc(100% - 24px);margin-inline:auto;
+  padding:2px 10px;border-block:1px solid #c0954b80;
+  background:linear-gradient(90deg,#151a1be6,#2e261de8,#151a1be6);
+  color:#f6e6c6;font:750 clamp(11px,3.2vw,15px)/1.36 system-ui,sans-serif;
+  white-space:nowrap;letter-spacing:.025em;text-shadow:0 1px 2px #090808;
+}
+.kt-raid-jp span {min-inline-size:0;overflow:hidden;text-overflow:ellipsis}
+.kt-raid-jp b {color:#ffdaa0;font:800 1.18em/1.3 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.kt-raid-jp:is([data-phase="won"],[data-phase="burst"]) {border-color:#e9b870}
+.kt-raid-jp[data-phase="burst"] b {animation:kt-jp-arrive 680ms cubic-bezier(.16,.8,.35,1) both}
+@keyframes kt-jp-arrive{from{opacity:.45;transform:translateX(-8px) scale(1.22)}to{transform:none;opacity:1}}
+@media(max-width:480px) and (orientation:portrait){
+  .kt-raid-jp:not([hidden]){margin-inline:clamp(20px,10vw,52px) auto;max-inline-size:55%}
+}
+.kt-jp-result{display:flex;gap:.6em;align-items:baseline;justify-content:space-between;padding:.4em .65em;
+  margin:.25em 0 .45em;background:#34261ac4;border-inline-start:2px solid #c59957;color:#f6e6c6;overflow-wrap:anywhere}
+.kt-jp-result strong{color:#ffdaa0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kt-raid-scene:is([data-competitive-jp="active"],[data-competitive-jp="hold"],[data-competitive-jp="burst"],[data-competitive-jp="won"]) .kt-raid-star-treasure{
+  display:block;top:36%;right:4%;width:clamp(62px,19%,122px);aspect-ratio:1.13;
+}
+.kt-raid-scene:is([data-competitive-jp="active"],[data-competitive-jp="hold"]) .kt-raid-star-treasure::before{
+  inset:0;background-image:url("../assets/tarot-kingdom-table/kraken-raid-v1/crew-chest-closed.webp");mask-image:none;filter:drop-shadow(0 4px 3px #172124)
+}
+.kt-raid-scene:is([data-competitive-jp="burst"],[data-competitive-jp="won"]) .kt-raid-star-treasure::before{
+  inset:0;mask-image:none;filter:drop-shadow(0 3px 4px #361c08);z-index:1
+}
+.kt-raid-scene[data-competitive-jp="burst"] .kt-raid-star-treasure::before{
+  animation:kt-jp-chest-hit 580ms cubic-bezier(.15,.8,.32,1) both
+}
+.kt-raid-scene[data-competitive-jp="burst"] .kt-raid-star-treasure span{
+  position:absolute;inset:-22%;background:radial-gradient(ellipse,#ffd088aa,transparent 63%);
+  animation:kt-jp-glint 700ms ease-out both;
+}
+.kt-raid-scene[data-competitive-jp="burst"] .kt-raid-star-treasure i{
+  display:block;z-index:2;left:41%;top:38%;width:19%;height:22%;--jp-coin-x:-19px;
+  animation:kt-jp-cast 680ms cubic-bezier(.12,.7,.35,1) both
+}
+.kt-raid-scene[data-competitive-jp="burst"] .kt-raid-star-treasure i:nth-child(2){
+  --jp-coin-x:20px;animation-delay:55ms
+}
+@keyframes kt-jp-chest-hit{0%{transform:translateY(-4px) scale(1.065);filter:brightness(1.38) drop-shadow(0 0 5px #e9b86b)}100%{transform:none}}
+@keyframes kt-jp-glint{0%{opacity:.88;transform:scale(.66)}100%{opacity:0;transform:scale(1.13)}}
+@keyframes kt-jp-cast{0%{opacity:0;transform:translateY(3px) scale(.62)}24%{opacity:.95}57%{opacity:.88}100%{opacity:0;transform:translate(var(--jp-coin-x),-22px) rotate(34deg) scale(.83)}}
+@media(prefers-reduced-motion:reduce){
+  .kt-raid-jp b,.kt-raid-star-treasure :is(i,span),.kt-raid-star-treasure::before{animation:none!important}
+  .kt-raid-scene[data-competitive-jp="burst"] .kt-raid-star-treasure :is(i,span){display:none}
+}
+
+/* A barrel can carry into round four. Give it separate water, not the chest lid. */
+@media(min-width:361px){
+  .kt-raid-scene:is([data-competitive-jp="active"],[data-competitive-jp="hold"]) .kt-raid-barrel:not([hidden]){
+    top:31.5%;left:auto;right:10%;width:clamp(36px,11cqw,58px)
+  }
+}
+@media(max-width:360px) and (max-height:650px), (max-height:520px){
+  .kt-raid-jp:not([hidden]){margin-block-start:-4px;padding-block:1px}
+  .kt-sea-raid .kt-table:has(.kt-raid-jp:not([hidden])) #ktLocalPlayer .kt-suit-guide-anchor{
+    inset-block-end:calc(100% - 9px)
+  }
+}

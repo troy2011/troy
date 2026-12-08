@@ -3,6 +3,7 @@ test.use({locale:'ja-JP'});
 const fs=require('node:fs'),p=require('node:path');
 const isTroy=fs.existsSync(p.resolve(__dirname,'../public/tabletop-v65'));
 const fixture=String.raw`
+import { settleRound } from "./match.js";
 window.preparePoseScenario=(kind)=>{
  clearTimeout(timer); timer=0; Fx.cancelAll(); cancelRulePropAnimations($('ktRuleProps'));
  const all=Rules.buildDeck(), card=id=>all.find(c=>c.id===id), r=match.round;
@@ -10,6 +11,7 @@ window.preparePoseScenario=(kind)=>{
  pair:[['coin-7','cup-7'],['wand-6','sword-6']],
  triple:[['coin-7','cup-7','sword-7'],['wand-6','sword-6','coin-6']],
  world:[['major-21'],['major-7']],
+ strength:[['major-8'],['major-7']],
  worldWin:[['major-21'],['major-7']],
  cutWin:[['wand-8','cup-8'],['wand-6','sword-6']],
  cut:[['wand-8','cup-8'],['wand-6','sword-6']],
@@ -66,6 +68,7 @@ window.measureJusticeAndOwner=(back=false)=>{
  const r=match.round, all=Rules.buildDeck(), card=id=>all.find(c=>c.id===id);
  const me=$('ktMe'), right=seatPlate(1), second=seatPlate(2);
  r.players[ME].hand=['major-11','wand-3'].map(card);
+ for (let seat=1;seat<r.players.length;seat++) r.players[seat].hand=['wand-2','coin-3'].map(card);
  Object.assign(r,{phase:'play',turn:ME,direction:-1,last:2,events:[],winner:null,openingWin:null,back,lock:null,cut:false,
   passed:[],field:{kind:'normal',count:1,role:null,plays:[{by:2,cards:[card(back?'cup-12':'sword-9')]}]}});
  seenEvents=0; fieldKey=''; render();
@@ -96,7 +99,7 @@ window.inspectTemperanceWinner=()=>{
   passed:[],field:{kind:'normal',count:1,role:null,plays:[{by:2,cards:[card('major-20')]}]}});
  seenEvents=0; fieldKey=''; render();
  if(!Rules.play(r,ME,['major-14'],'normal').ok)throw Error('fixture cannot play Temperance');
- if(r.back||r.lock||r.judgement||r.temperanceHan[ME]!==1)throw Error('fixture did not award exactly 1 han');
+ if(r.back||r.lock||r.judgement||r.temperanceHan[ME]!==1)throw Error('fixture did not award exactly 1Đ');
  render();
  for(let seat=1;seat<match.seats;seat++)if(!Rules.pass(r,seat).ok)throw Error('fixture cannot pass');
  if(!Rules.play(r,ME,['wand-3'],'normal').ok)throw Error('fixture cannot go out');
@@ -133,9 +136,17 @@ async function open(page,width,height,reduced,roomApi=null,seats=3) {
  });
  await page.addInitScript(()=>{
   window.poseMoves=[];
+  window.strengthBeats=[];
+  window.tableShakes=0;
   const animate=Element.prototype.animate;
   Element.prototype.animate=function(frames,options){
    const a=animate.call(this,frames,options);
+   if(this.id==='ktFelt' && options?.duration===340) window.tableShakes++;
+   if(options?.id==='kt-strength-pile-charge'){
+    a.pause();
+    window.strengthBeats.push({id:this.dataset.card,animation:a,frames,options});
+    return a;
+   }
    if(this.matches('.kt-fx-card[data-card]')){
     a.pause();
     window.poseMoves.push({id:this.dataset.card,element:this,animation:a,frames,options,sweep:this.dataset.fieldSweep==='true',finish:()=>a.finish()});
@@ -218,6 +229,38 @@ for(const kind of ['world','cut','pass'])test('swept field geometry: '+kind,asyn
  await expect(page.locator('.kt-fx-card[data-card]')).toHaveCount(0);
  await expect(page.locator('.kt-field-top .kt-card')).toHaveCount(0);
 });
+test('Mighty Cut trembles the visible cards and waits before sweeping; World does not',async({page})=>{
+ await open(page,390,844,false);
+ const original=await prepare(page,'strength');
+ expect(await run(page,'strength',original.ids)).toContain('clear');
+ await expect.poll(async()=>(await records(page)).length).toBe(1);
+ await finish(page);
+ await expect.poll(()=>page.evaluate(()=>window.strengthBeats.map(m=>m.id).sort())).toEqual([...original.pile,...original.ids].sort());
+ expect(await page.evaluate(()=>window.strengthBeats.every(a=>a.options.duration===280 && a.frames.some(f=>f.translate!=='0px 0')))).toBe(true);
+ expect(await records(page,true)).toEqual([]);
+ expect(await page.evaluate(()=>window.tableShakes)).toBe(0);
+ await page.evaluate(()=>window.strengthBeats.forEach(a=>a.animation.finish()));
+ await expect.poll(async()=>(await records(page,true)).length).toBe(2);
+ await finish(page,true);
+ await expect(page.locator('.kt-fx-card[data-card]')).toHaveCount(0);
+ await page.evaluate(()=>{window.poseMoves=[];window.strengthBeats=[];});
+ const world=await prepare(page,'world');
+ expect(await run(page,'world',world.ids)).toContain('clear');
+ await expect.poll(async()=>(await records(page)).length).toBe(1);
+ await finish(page);
+ await expect.poll(async()=>(await records(page,true)).length).toBe(2);
+ expect(await page.evaluate(()=>[window.strengthBeats.length,window.tableShakes])).toEqual([0,0]);
+ await finish(page,true);
+});
+
+test('Mighty Cut respects reduced motion and still clears',async({page})=>{
+ await open(page,320,568,true);
+ const {ids}=await prepare(page,'strength');
+ expect(await run(page,'strength',ids)).toContain('clear');
+ expect(await page.evaluate(()=>window.strengthBeats.length)).toBe(0);
+ await expect(page.locator('.kt-field-top .kt-card')).toHaveCount(0);
+});
+
 test('reduced motion never creates projected ghosts',async({page})=>{
  await open(page,320,568,true);
  const {ids}=await prepare(page,'world');await run(page,'world',ids);
@@ -282,30 +325,30 @@ for(const [seats,width,height] of [[3,390,844],[4,320,568]])test('Justice flips 
  expect(state.colors[0]).not.toBe(state.colors[1]);
 });
 
-test('removing 11-back with Justice shows and stores 正義執行 +1翻',async({page})=>{
+test('removing 11-back with Justice shows and stores パイレーツ・コード +1Đ',async({page})=>{
  await open(page,390,844,true);
  const state=await page.evaluate(()=>window.measureJusticeAndOwner(true));
  expect(state.play).toEqual(['owner','current',false,1,['play','back','justiceHan'],1]);
- expect(state.notice).toContain('正義執行 +1翻');
+ expect(state.notice).toContain('パイレーツ・コード +1Đ');
  expect(state.clear).toEqual(['current',0,false,0]);
 });
 
 test('winning result lists the earned role by its name and han',async({page})=>{
  await open(page,320,568,true);
  await page.evaluate(()=>window.inspectNamedWinner());
- const ledger=page.getByRole('list',{name:'翻の内訳'});
+ const ledger=page.getByRole('list',{name:'Đの内訳'});
  await expect(ledger).toBeVisible();
- await expect(ledger.getByRole('listitem').filter({hasText:'正義執行 1翻'})).toHaveCount(1);
- await expect(ledger.getByRole('listitem').filter({hasText:'上がり 1翻'})).toHaveCount(1);
+ await expect(ledger.getByRole('listitem').filter({hasText:'パイレーツ・コード 1Đ'})).toHaveCount(1);
+ await expect(ledger.getByRole('listitem').filter({hasText:'上がり 1Đ'})).toHaveCount(1);
 });
 
 test('device language automatically selects English role names',async({page})=>{
  await page.addInitScript(()=>Object.defineProperty(Navigator.prototype,'languages',{get:()=>['fr-FR','ja-JP']}));
  await open(page,390,844,true);
  await page.evaluate(()=>window.inspectNamedWinner());
- const ledger=page.getByRole('list',{name:'Han breakdown'});
+ const ledger=page.getByRole('list',{name:'Đ breakdown'});
  await expect(ledger).toHaveAttribute('lang','en');
- await expect(ledger.getByRole('listitem').filter({hasText:'Justice Served 1 han'})).toHaveCount(1);
+ await expect(ledger.getByRole('listitem').filter({hasText:'Pirate Code 1Đ'})).toHaveCount(1);
 });
 
 test('setting a language overrides the device and survives reload',async({page})=>{
@@ -317,21 +360,21 @@ test('setting a language overrides the device and survives reload',async({page})
  await page.locator('[data-tavern-mode=practice]').click();
  await page.locator('#ktStart').click();
  await page.evaluate(()=>window.inspectNamedWinner());
- const ledger=page.getByRole('list',{name:'Han breakdown'});
- await expect(ledger.getByRole('listitem').filter({hasText:'Justice Served 1 han'})).toHaveCount(1);
+ const ledger=page.getByRole('list',{name:'Đ breakdown'});
+ await expect(ledger.getByRole('listitem').filter({hasText:'Pirate Code 1Đ'})).toHaveCount(1);
 });
 
 test('Temperance clearing three effects is listed once at one han',async({page})=>{
  await open(page,320,568,true);
  await page.evaluate(()=>window.inspectTemperanceWinner());
- const ledger=page.getByRole('list',{name:'翻の内訳'});
- await expect(ledger.getByRole('listitem').filter({hasText:'清めの盃 1翻'})).toHaveCount(1);
+ const ledger=page.getByRole('list',{name:'Đの内訳'});
+ await expect(ledger.getByRole('listitem').filter({hasText:'クリスニング 1Đ'})).toHaveCount(1);
 });
 
-for(const [kind,label,other] of [['triple','スリーカード 1翻',null],['role','役上がり 1翻','フルハウス 3翻'],['call','役上がり 1翻','フルハウス 2翻']])test('round result itemizes '+kind+' finish',async({page})=>{
+for(const [kind,label,other] of [['triple','スリーカード 1Đ',null],['role','役上がり 1Đ','フルハウス 3Đ'],['call','役上がり 1Đ','フルハウス 2Đ']])test('round result itemizes '+kind+' finish',async({page})=>{
  await open(page,320,568,true);
  await page.evaluate(k=>window.inspectPlayAwardWinner(k),kind);
- const ledger=page.getByRole('list',{name:'翻の内訳'});
+ const ledger=page.getByRole('list',{name:'Đの内訳'});
  await expect(ledger.getByRole('listitem').filter({hasText:label})).toHaveCount(1);
  if(other)await expect(ledger.getByRole('listitem').filter({hasText:other})).toHaveCount(1);
 });

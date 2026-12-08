@@ -1,0 +1,18 @@
+Sound Dictionary / 効果音辞典
+https://sounddictionary.info/ambient-1/
+https://sounddictionary.info/terms-of-use/
+wave-omen.mp3 — 海岸の波打ち際 (waves-breaking-on-shore-1), 27.64s onward.
+wave-break.mp3 — 岩場に打ち付ける荒波 (stormy-seas-breaking-against-rockwall-1), 0.39s onward.
+hull-creak.mp3 — 沈没船内部 (inside-a-sunken-ship-1), 13.82s onward.
+deep-bubbles.mp3 — 海の中 (under-the-sea-1), 13.02s onward.
+
+Sound Effect Lab / 効果音ラボ
+https://soundeffect-lab.info/sound/various/
+https://soundeffect-lab.info/agreement/
+vortex-current.mp3 — 激しい水流（水中） (water-flow1), 0.04s onward.
+deck-splash.mp3 — 水をバシャッとかける1 (sprinkle-water1), from the start.
+
+deck-wave-hit.mp3 — Layered excerpt from the same stormy seas (0.86s onward) and Splashing Water 1 (from the start, lowered in pitch).
+
+Trimmed, EQ'd, given short fades, peak-matched and encoded for use in
+Tarot Kingdom's raid gameplay. Do not redistribute separately as sound assets.

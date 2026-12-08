@@ -1,0 +1,124 @@
+#ktKrakenTitle { display:inline-block; padding:2px 8px; border:1px solid #9a78b0; border-radius:2px; color:#f1daff;
+  background:#291c35; box-shadow:0 0 12px #31164e87; font-weight:700; letter-spacing:.09em; }
+#ktKrakenTitle[hidden] { display:none; }
+.kt-seat[data-kraken-arm] .kt-seat-panel { background:linear-gradient(#342241,#170f22); border-color:#ad88bf; }
+.kt-kraken-result { text-align:center; color:#f4ddff; margin:5px 6px 14px; font-weight:700; letter-spacing:.04em; }
+.kt-kraken-result img { width:min(100%,260px); display:block; margin:0 auto; max-height:22vh; object-fit:contain; }
+#ktDialog.is-kraken-result #ktDialogTitle { color:#f2d6ff; text-shadow:0 0 20px #a855cb; }
+#ktKrakenStart:not([hidden]) { border-color:#ad88bf; color:#f3d9ff; background:linear-gradient(#493454,#23152e); }
+#ktDialog.is-kraken-result #ktDialogTitle { font-size:clamp(22px,7.2vw,38px); letter-spacing:.045em; white-space:nowrap; }
+
+/* Both side arms turn around their grip. Their cut roots stay outside the clipped board. */
+.kt-seat[data-kraken-arm="left"] {
+  --kt-side-x: .665789;
+  --kt-side-y: .460526;
+  --kt-side-turn: 48deg;
+  --kt-side-entry: -1;
+  --kt-side-depth: -1;
+  --kt-side-anchor: min(69%, clamp(66px, 23vw, 102px));
+}
+.kt-seat[data-kraken-arm="right"] {
+  --kt-side-x: .257895;
+  --kt-side-y: .465789;
+  --kt-side-turn: -48deg;
+  --kt-side-entry: 1;
+  --kt-side-anchor: calc(100% - min(69%, clamp(66px, 23vw, 102px)));
+}
+.kt-seat[data-kraken-arm="main"] {
+  --kt-side-x: .676316;
+  --kt-side-y: .384211;
+  --kt-side-turn: 180deg;
+  /* The hanging curve bulges to the right of its grip; clear the right hook on narrow tables. */
+  --kt-side-anchor: calc(50% - clamp(18px, 91px - 10vw, 43px));
+  --kt-arm-size: clamp(188px, 54vw, 250px);
+  --kt-arm-height: 112px;
+}
+.kt-seat[data-kraken-arm] > .kt-seat-portrait {
+  --kt-side-size: var(--kt-arm-size, clamp(172px, 49vw, 245px));
+  left: calc(var(--kt-side-anchor) - var(--kt-side-size) * var(--kt-side-x));
+  bottom: calc(var(--kt-arm-height, 85px) + var(--kt-seat-rise, 0px) - var(--kt-side-size) * (1 - var(--kt-side-y)));
+  width: var(--kt-side-size);
+  height: var(--kt-side-size);
+  transform-origin: calc(100% * var(--kt-side-x)) calc(100% * var(--kt-side-y));
+  transform: rotate(var(--kt-side-turn));
+}
+
+/* Mirror the entire left pose in screen space, including the layered grip and fan. */
+.kt-seat[data-kraken-arm="left"] > .kt-seat-portrait {
+  transform: scaleY(-1) rotate(var(--kt-side-turn));
+}
+.kt-seat[data-kraken-arm="left"] > .kt-opponent-hand {
+  transform: translate(-50%, -100%) scaleY(-1) rotate(var(--kt-grip-angle, 0deg));
+}
+
+/* The chamber starts empty. The side arms slide in; the main arm hangs from above. */
+.kt-table.is-kraken-revealing .kt-seat[data-kraken-arm] { --kt-kraken-entry-delay: .60s; }
+.kt-table.is-kraken-revealing .kt-seat[data-kraken-arm="right"] { --kt-kraken-entry-delay: .88s; }
+.kt-table.is-kraken-revealing .kt-seat[data-kraken-arm="main"] { --kt-kraken-entry-delay: 1.16s; --kt-kraken-motion: kt-kraken-arm-descend; }
+.kt-table.is-kraken-revealing .kt-seat[data-kraken-arm] > .kt-seat-portrait {
+  animation: var(--kt-kraken-motion, kt-kraken-arm-slide) 1.48s linear var(--kt-kraken-entry-delay) both;
+}
+.kt-table.is-kraken-revealing .kt-seat[data-kraken-arm] > .kt-seat-panel,
+.kt-table.is-kraken-revealing #ktKrakenTitle {
+  animation: kt-kraken-table-reveal .21s ease-out 2.69s both;
+}
+/* The deck stays visible, but nothing is dealt during the entrance. */
+.kt-table.is-kraken-revealing :is(.kt-opponent-hand, .kt-seat-grip, .kt-seat-hand, #ktHand, #ktFieldCards) {
+  visibility: hidden;
+}
+@keyframes kt-kraken-arm-descend {
+  0% { translate: 0 calc(-100% - 34px); opacity: 0; }
+  14% { opacity: 1; }
+  39% { translate: -5px -66%; }
+  72% { translate: 3px -17%; }
+  92% { translate: -1px -1%; }
+  100% { translate: 0 0; opacity: 1; }
+}
+@keyframes kt-kraken-arm-slide {
+  0% { translate: calc(var(--kt-side-entry) * var(--kt-side-size) * .88) calc(var(--kt-side-depth, 1) * 28px); opacity: 0; }
+  14% { opacity: 1; }
+  37% { translate: calc(var(--kt-side-entry) * var(--kt-side-size) * .60) calc(var(--kt-side-depth, 1) * 17px); }
+  69% { translate: calc(var(--kt-side-entry) * var(--kt-side-size) * .16) calc(var(--kt-side-depth, 1) * -3px); }
+  87% { translate: calc(var(--kt-side-entry) * var(--kt-side-size) * .035) calc(var(--kt-side-depth, 1) * 1px); }
+  100% { translate: 0 0; opacity: 1; }
+}
+@keyframes kt-kraken-table-reveal {
+  from { opacity: 0; visibility: hidden; }
+  1% { visibility: visible; }
+  to { opacity: 1; visibility: visible; }
+}
+/* Turn prompts belong to play, not the reveal or the opening deal. */
+.kt-table:is(.is-kraken-revealing, .is-kraken-dealing) :is(#ktFieldOwner, #ktFieldCards .kt-field-empty) {
+  visibility: hidden;
+}
+/* The room begins dark and relights once as the last arm settles. */
+.kt-app.kt-kraken-storm:has(> .is-kraken-revealing)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("../assets/tarot-kingdom-table/kraken-storm-v1/lantern-dip.svg") center / cover no-repeat;
+  animation: kt-kraken-entry-lamps 3.16s linear both;
+}
+.kt-app.kt-kraken-storm:has(> .is-kraken-revealing) ~ #ktKrakenDarkness {
+  animation: kt-kraken-entry-darkness 3.16s linear both;
+}
+@keyframes kt-kraken-entry-lamps {
+  0%, 73% { opacity: 1; animation-timing-function: ease-in-out; }
+  100% { opacity: 0; }
+}
+@keyframes kt-kraken-entry-darkness {
+  0%, 73% { opacity: .65; animation-timing-function: ease-in-out; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kt-table.is-kraken-revealing .kt-seat[data-kraken-arm] > :is(.kt-seat-portrait,.kt-seat-panel,.kt-opponent-hand),
+  .kt-table.is-kraken-revealing #ktKrakenTitle,
+  .kt-app.kt-kraken-storm:has(> .is-kraken-revealing)::before,
+  .kt-app.kt-kraken-storm:has(> .is-kraken-revealing) ~ #ktKrakenDarkness { animation: none; }
+}
+
+.kt-crimson-kraken #ktKrakenTitle { color:#ffd8d1; border-color:#c97068; background:#3d131b; }
+.kt-crimson-kraken .kt-seat[data-kraken-arm] > .kt-seat-portrait,
+.kt-crimson-kraken .kt-kraken-result-art { filter:grayscale(.9) sepia(.72) saturate(2.4) hue-rotate(313deg); }

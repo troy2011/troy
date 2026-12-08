@@ -1,0 +1,52 @@
+/* Sea-table effects are separate from the land-table markers. No card or
+   player anchor moves. Static markers are also the reduced-motion view. */
+.kt-rule-prop[data-theme="raid"][data-kind="back"] {
+  inset-inline-start:clamp(5px, 2.7vw, 16px);
+  inset-block-start:calc(50% - 28px);
+  width:clamp(65px, 22vw, 94px);
+  aspect-ratio:1.72;
+  transform:none;
+}
+.kt-rule-prop[data-theme="raid"][data-kind="back"]::after { content:none; }
+.kt-raid-fish-school { position:absolute; inset:0; pointer-events:none; }
+.kt-raid-fish-spot {
+  position:absolute; display:block; width:24%; aspect-ratio:3;
+  transform:translate(-50%,-50%);
+}
+.kt-raid-school-fish {
+  display:block; width:100%; height:100%;
+  background:#071319;opacity:.86;
+  mask:url("../assets/tarot-kingdom-table/kraken-raid-v1/lock-mackerel.webp") center / contain no-repeat;
+}
+
+.kt-rule-prop[data-theme="raid"][data-kind="lock"] { --kt-lock-fish-tone:saturate(1); }
+.kt-rule-prop[data-theme="raid"][data-kind="lock"][data-vessel="wand"],
+.kt-rule-prop[data-theme="raid"][data-kind="lock"] [data-vessel="wand"] {
+  --kt-lock-fish-tone:sepia(1) saturate(4.6) hue-rotate(319deg);
+}
+.kt-rule-prop[data-theme="raid"][data-kind="lock"][data-vessel="cup"],
+.kt-rule-prop[data-theme="raid"][data-kind="lock"] [data-vessel="cup"] {
+  --kt-lock-fish-tone:sepia(1) saturate(3.8) hue-rotate(158deg);
+}
+.kt-rule-prop[data-theme="raid"][data-kind="lock"][data-vessel="sword"],
+.kt-rule-prop[data-theme="raid"][data-kind="lock"] [data-vessel="sword"] {
+  --kt-lock-fish-tone:sepia(1) saturate(3) hue-rotate(77deg);
+}
+.kt-rule-prop[data-theme="raid"][data-kind="lock"][data-vessel="coin"],
+.kt-rule-prop[data-theme="raid"][data-kind="lock"] [data-vessel="coin"] {
+  --kt-lock-fish-tone:sepia(1) saturate(3.2) hue-rotate(2deg);
+}
+.kt-rule-prop[data-theme="raid"][data-kind="lock"] img {
+  transform-origin:50% 58%;
+  filter:var(--kt-lock-fish-tone, saturate(1)) brightness(1.1) drop-shadow(0 2px 1px #041321);
+}
+
+/* Shrink around the paper rupture so the contact stays on the played card. */
+.kt-rule-prop[data-theme="raid"][data-kind="cut"] img {
+  transform-origin:40% 82%;
+  transform:scale(.77);
+}
+
+/* The shoal can swim past the field without ever painting over a card. */
+.kt-raid-rear-props {position:absolute;inset:0;z-index:0;pointer-events:none}
+.kt-sea-raid #ktFieldCards {z-index:1}

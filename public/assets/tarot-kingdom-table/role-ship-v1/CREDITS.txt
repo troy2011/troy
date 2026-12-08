@@ -1,0 +1,16 @@
+Bow wave: Pfannkuchn, Sailing boat, bow wave (close perspective), CC0 1.0.
+https://freesound.org/people/Pfannkuchn/sounds/360631/
+Wake: 4billboards, Sailboat-wake_hissing-light_breeze.wav, CC0 1.0.
+https://freesound.org/people/4billboards/sounds/512126/
+Mixed and filtered for Tarot Kingdom.
+Close cannon: an EQ and peak-shaped alternate of the existing Tarot Kingdom
+role-foley-v1/cannon.mp3, Cannon Fire by raphavpires (CC0 1.0).
+https://freesound.org/people/raphavpires/sounds/867028/
+Fleet cannon and impact cues: 効果音辞典, 戦闘 Vol.1.
+https://sounddictionary.info/battle-1/
+https://sounddictionary.info/terms-of-use/
+大砲発射 (light), 戦車砲3 (crisp), 戦車砲2 (heavy), 戦車砲4 (flagship),
+大爆発2 (impact), 連続爆発 (chain). Trimmed, level-matched, and encoded
+for in-game effects. Do not redistribute as sound assets.
+Special title effects: 連続爆発 (Broadside); 遠くで連続爆発2 and 連続爆発 (Double Broadside).
+Edited stereo mixes for the two in-game captions.

@@ -1,0 +1,45 @@
+{
+  "title": {
+    "file": "title.mp3",
+    "size": 4039665,
+    "sha256": "a4d668f8f58a93f2d62e8f2173b6e51f159b5395a4dfa93a4b791c973e74fc28",
+    "mode": "natural-repeat",
+    "repeatGapMs": 400
+  },
+  "match": {
+    "file": "match.mp3",
+    "size": 1217749,
+    "sha256": "0256b1f706dd6a5e1159ae027261f5b32fc3f775aae35c6bda7815eb662c1251",
+    "mode": "loop-points",
+    "start": 37.384,
+    "end": 86.912,
+    "loopStart": 37.384,
+    "loopEnd": 86.912
+  },
+  "victory": {
+    "file": "victory.mp3",
+    "size": 347501,
+    "sha256": "7142be3ab3d6ce40c9fde5a06953ef80f4e75431a3530f8db8ebbd78f6268c8d",
+    "mode": "once"
+  },
+  "defeat": {
+    "file": "defeat.mp3",
+    "size": 139519,
+    "sha256": "476fe253a9828554ea2224102b705d3c073f111d468c81907d967d7a0d2895a8",
+    "mode": "once"
+  },
+  "kraken": {
+    "file": "kraken.mp3",
+    "size": 2074220,
+    "sha256": "93c608a306d1398a6a9acc8e6e0eb070435ae756a88345761e99b16d7ea8b55b",
+    "mode": "loop-points",
+    "loopStart": 0,
+    "loopEnd": 172.8
+  },
+  "jackpot": {
+    "file": "jp-tide.ogg",
+    "mode": "loop-points",
+    "loopStart": 0,
+    "loopEnd": 23.52
+  }
+}

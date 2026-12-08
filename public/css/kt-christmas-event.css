@@ -1,0 +1,54 @@
+/* Keep the event cues in the existing title/result slots. */
+#ktKrakenTitle.kt-holiday-title { color:#fff3ca; border-color:#e6bf73; background:rgb(80 29 24 / 82%); }
+.kt-holiday-reward { display:flex; align-items:center; justify-content:center; gap:.55em; margin:.55em 0; color:#ffe4a0; font-weight:800; text-align:center; }
+.kt-holiday-gift { display:inline-block; font-size:1.35em; }
+@media (prefers-reduced-motion:no-preference) {
+  .kt-holiday-reward.is-new .kt-holiday-gift { animation:kt-holiday-gift 480ms ease-out both; }
+  @keyframes kt-holiday-gift {
+    0% { opacity:0; transform:translateY(.5em) scale(.65); }
+    55% { opacity:1; transform:translateY(-.14em) scale(1.08); }
+    100% { opacity:1; transform:translateY(0) scale(1); }
+  }
+}
+
+/* One gentle dip, then warm light brings the crew into view. No flashing. */
+#ktSantaDarkness {
+  position:fixed; inset:0; z-index:19; pointer-events:none;
+  opacity:0; background:radial-gradient(ellipse at 50% 40%, #342015, #100c11 78%);
+}
+.kt-table.is-santa-revealing :is(.kt-opponent-hand, .kt-seat-grip, .kt-seat-hand, #ktHand, #ktFieldCards, #ktFieldOwner) {
+  visibility:hidden;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .kt-app:has(> .is-santa-revealing) ~ #ktSantaDarkness {
+    animation:kt-santa-room-darkness 2.01s linear both;
+  }
+  .kt-table.is-santa-revealing [data-holiday-pose] {
+    --kt-santa-reveal-delay:1.22s;
+  }
+  .kt-table.is-santa-revealing [data-holiday-pose="santa"] {
+    --kt-santa-reveal-delay:1.12s;
+  }
+  .kt-table.is-santa-revealing [data-holiday-pose="blue-nose"] {
+    --kt-santa-reveal-delay:1.31s;
+  }
+  .kt-table.is-santa-revealing [data-holiday-pose] > .kt-seat-portrait:not(.kt-seat-grip) {
+    animation:kt-santa-crew-arrival .46s cubic-bezier(.18,.68,.28,1) var(--kt-santa-reveal-delay) both;
+  }
+  .kt-table.is-santa-revealing :is([data-holiday-pose] > .kt-seat-panel, #ktKrakenTitle) {
+    animation:kt-santa-caption .24s ease-out 1.56s both;
+  }
+  @keyframes kt-santa-room-darkness {
+    0% { opacity:0; animation-timing-function:ease-out; }
+    12%, 54% { opacity:.72; animation-timing-function:ease-in-out; }
+    93%,100% { opacity:0; }
+  }
+  @keyframes kt-santa-crew-arrival {
+    from { opacity:0; translate:0 13px; }
+    to { opacity:1; translate:0 0; }
+  }
+  @keyframes kt-santa-caption {
+    from { opacity:0; }
+    to { opacity:1; }
+  }
+}

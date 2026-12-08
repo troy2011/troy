@@ -1,0 +1,39 @@
+/* The top of each nameplate is the base of the tower; gameplay layout stays fixed. */
+.kt-han-pool {
+  display: inline-flex; align-items: end; gap: 3px; position: absolute;
+  inset-inline-start: 2px; inset-block-end: calc(100% + 1px);
+  color: #fff0ca; font: 750 11px/13px system-ui, sans-serif;
+  white-space: nowrap; pointer-events: none;
+}
+.kt-han-pool[hidden] { display: none; }
+.kt-me > .kt-han-pool { inset-inline-start: auto; inset-inline-end: 1px; flex-direction: row-reverse; }
+.kt-han-pool-icons {
+  --coin-rise: 4px;
+  display: flex; flex-direction: column; width: 30px;
+  filter: drop-shadow(0 1px 2px #090402e0);
+}
+.kt-han-pool-icons.is-tall { --coin-rise: 3px; }
+.kt-han-pool-icons i, .kt-han-pool-flight {
+  display: block; width: 30px; height: 14px;
+  background: url('../assets/tarot-kingdom-table/han-pool-v1/ten-point-gold.webp') center / contain no-repeat;
+}
+.kt-han-pool-icons i { position: relative; width: 30px; height: 14px; }
+.kt-han-pool-icons i + i { margin-block-start: calc(var(--coin-rise) - 14px); }
+.kt-han-pool-icons i.is-new { animation: kt-han-pool-drop 240ms ease-out both; }
+@keyframes kt-han-pool-drop {
+  0% { transform: translateY(-12px); opacity: .35; }
+  68% { transform: translateY(1px); opacity: 1; }
+  100% { transform: translateY(0); }
+}
+.kt-han-pool-count { padding: 1px 4px; border-radius: 5px; background: #2b180eeb; }
+.kt-han-pool-flight {
+  position: fixed; z-index: 250; pointer-events: none; width: 30px; height: 14px;
+  will-change: transform, opacity;
+}
+.kt-han-pool-landed {
+  position: fixed; z-index: 251; padding: 2px 9px 3px; border-radius: 8px;
+  color: #fff6d5; background: #112e31; border: 1px solid #b0dedb;
+  font: 850 17px/1.2 system-ui, sans-serif; text-shadow: 0 1px #081b1c;
+  box-shadow: 0 0 10px #b0dedbaa; pointer-events: none;
+}
+.kt-pool-result { margin: 4px 0; color: #ffdfa3; font-weight: 700; }

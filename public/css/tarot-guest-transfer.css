@@ -1,0 +1,30 @@
+/* Transfer-specific layout; buttons keep the shared settings button skin. */
+.kt-transfer-entry { margin-block: 14px 6px; }
+.kt-transfer-entry > button { width: 100%; min-height: 46px; }
+.kt-transfer {
+    box-sizing: border-box;
+    width: min(430px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    overflow: auto;
+}
+.kt-transfer h2 { font-size: clamp(1.15rem, 4.5vw, 1.55rem); line-height: 1.35; }
+.kt-transfer-section { display: grid; gap: 10px; margin-block: 12px; }
+.kt-transfer-section[hidden] { display: none; }
+.kt-transfer-section :is(p,small), #ktTransferStatus { margin: 0; line-height: 1.55; }
+.kt-transfer-section p { font-size: 1rem; }
+.kt-transfer-section small { font-size: .875rem; color: #edcf9b; }
+.kt-transfer-section label { font-weight: 700; }
+.kt-transfer-section :is(input,button), #ktTransferBack { min-height: 44px; box-sizing: border-box; }
+.kt-transfer-section button, #ktTransferBack { font-size: .95rem; padding-inline: 14px; }
+.kt-transfer-section input {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #ad8053;
+    border-radius: 6px;
+    background: #1d120b;
+    color: #fff2c8;
+    padding: 9px 8px;
+    text-align: center;
+    font: 700 1rem/1.3 ui-monospace, monospace;
+}
+#ktTransferStatus:not(:empty) { padding: 9px 0 0; color: #ffe2a4; }

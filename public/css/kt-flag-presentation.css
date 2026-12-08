@@ -1,0 +1,88 @@
+.kt-captain-banner:not(.kt-online-winner),.kt-flag-unlock-banner {
+  isolation:isolate; position:relative; margin:.3rem 0 .85rem; padding:.8rem clamp(.65rem,3vw,1.25rem);
+  background:radial-gradient(ellipse at 50% 6%,#503c24 0%,#241b15 47%,#120f0c 100%);
+  border:1px solid #947348; border-radius:5px; color:#f5e7cf; text-align:center;
+  box-shadow:inset 0 0 0 3px #16120ebb, inset 0 0 0 4px #9a794043, 0 .25rem .85rem #0005;
+  animation:kt-flag-arrive .45s ease-out both;
+}
+.kt-captain-banner-crest {display:flex;justify-content:center;align-items:center;gap:.7rem;min-width:0}
+.kt-captain-banner-crest .kt-captain-banner-portrait,.kt-captain-banner-placeholder {
+  display:grid;place-items:center;aspect-ratio:1;width:clamp(3.15rem,15vw,4.7rem);flex:none;object-fit:cover;
+  object-position:50% 30%;border:1px solid #ba9460;border-radius:50%;background:#201912;color:#d4b279;font-size:1.8rem;
+}
+.kt-captain-banner-identity {display:grid;text-align:left;min-width:0;gap:.16rem}
+.kt-captain-banner-caption {display:block;margin:0;color:#d9b780;font:700 .76rem 'KT Almendra',Georgia,serif;letter-spacing:.12em}
+.kt-captain-banner-name {display:block;color:#fff1d9;font-size:clamp(1.05rem,4vw,1.45rem);overflow-wrap:anywhere;line-height:1.23}
+.kt-flag-banner-art {display:block;margin:.2rem auto 0;width:100%;max-width:26rem;height:auto;aspect-ratio:2;object-fit:contain;filter:drop-shadow(0 .35rem .35rem #0009)}
+.kt-captain-banner-flag-name {display:block;color:#eed6ac;font-size:.8rem;line-height:1.3;margin:0}
+.kt-flag-unlock-banner {background:radial-gradient(ellipse at 50% 18%,#654723,#2a1e15 62%,#160f0b)}
+.kt-flag-unlock-banner h3 {font-size:1rem;margin:.25rem 0 0;color:#fff2d7}
+.kt-flag-unlock-item {margin:0}
+.kt-flag-equip-actions {display:grid;gap:.3rem;justify-items:center;margin:.55rem 0}
+.kt-flag-equip-actions small {font-size:.75rem;line-height:1.4}
+@keyframes kt-flag-arrive {from {opacity:0;transform:translateY(.3rem) scale(.98)} to {opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce) {.kt-captain-banner,.kt-flag-unlock-banner {animation:none}}
+
+.kt-online-winner {
+  isolation:isolate;position:relative;overflow:hidden;margin:.12rem 0 .75rem;
+  container-type:inline-size;color:#f5e7cf;
+  background:radial-gradient(ellipse at 45% 49%,#9455253b,transparent 67%),linear-gradient(#101d2ebf,#0b162398 60%,#060f1bd9);
+  border-block:1px solid #bc955741;
+}
+.kt-online-winner .kt-captain-banner-identity {text-align:center;justify-items:center;gap:.15rem;padding:.6rem .4rem .2rem}
+.kt-online-winner .kt-captain-banner-caption {font-size:clamp(.8rem,4cqw,1.2rem);letter-spacing:.21em}
+.kt-online-winner .kt-captain-banner-name {
+  color:#ffe3a6;font:800 clamp(1.7rem,11cqw,3.1rem)/1.08 var(--kt-serif);
+  letter-spacing:.025em;text-shadow:0 2px 0 #21120a,0 0 12px #8e502077;
+}
+.kt-online-winner .kt-captain-banner-name::after {
+  display:block;content:"";margin:.38rem auto 0;width:min(8rem,72%);height:1px;
+  background:linear-gradient(90deg,transparent,#d9b574,transparent);
+}
+.kt-winner-stage {position:relative;height:clamp(210px,80cqw,384px);overflow:hidden}
+.kt-winner-stage::after {
+  content:"";position:absolute;z-index:2;inset:auto 0 0;height:35%;pointer-events:none;
+  background:radial-gradient(ellipse at 61% 54%,#59849c28,transparent 69%),linear-gradient(transparent,#07111f80);
+}
+.kt-online-winner .kt-flag-banner-art {
+  position:absolute;width:55%;right:2%;top:1%;margin:0;max-width:none;z-index:0;
+  transform:rotate(2deg);animation:kt-winner-reveal .32s .18s both ease-out;
+}
+.kt-winner-portrait-art {
+  position:absolute;z-index:1;width:65%;left:-3.5%;top:11%;line-height:0;
+  mask-image:linear-gradient(black 86%,transparent 100%);
+  animation:kt-winner-reveal .31s both ease-out;
+}
+.kt-winner-portrait-art[data-avatar="0"] {left:-10%;top:12%}
+.kt-winner-portrait-art .kt-captain-banner-portrait {display:block;width:100%;height:auto}
+.kt-winner-crown {
+  position:absolute;display:block;left:var(--kt-crown-x);top:var(--kt-crown-y);width:var(--kt-crown-width);
+  height:auto;transform:translate(-50%,-50%) rotate(var(--kt-crown-angle));
+  filter:brightness(1.25) drop-shadow(0 1px 2px #160b05);
+}
+.kt-winner-ship {
+  position:absolute;z-index:3;right:2%;bottom:.4rem;width:var(--kt-winner-ship-width);margin:0;
+  display:grid;justify-items:end;animation:kt-winner-arrival .44s .36s both cubic-bezier(.2,.78,.27,1);
+}
+.kt-winner-ship-art {display:block;width:100%;height:auto;max-height:65cqw;object-fit:contain;object-position:right bottom}
+.kt-winner-ship-name {font:700 clamp(.75rem,3.4cqw,1.2rem)/1.1 'KT Almendra',Georgia,serif;color:#e4c78d;text-align:right;text-shadow:0 1px 3px #000}
+@keyframes kt-winner-reveal {from{opacity:0}to{opacity:1}}
+@keyframes kt-winner-arrival {from{opacity:0;transform:translateX(12%)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce) {
+ .kt-winner-portrait-art,.kt-online-winner .kt-flag-banner-art,.kt-winner-ship {animation:none}
+}
+
+/* Shared winner panel reaches the phone edges; its result buttons stay pinned. */
+#ktDialog:is(.is-match-loss,.is-match-place-win,.is-victory):has(.kt-online-winner) {
+  --kt-winner-gutter:clamp(10px,3vw,20px);
+  padding-inline:0;
+}
+#ktDialog:is(.is-match-loss,.is-match-place-win,.is-victory):has(.kt-online-winner) .kt-dialog-box {
+  box-sizing:border-box;height:min(100%,740px);padding-inline:0;border-inline:0;
+}
+#ktDialog:is(.is-match-loss,.is-match-place-win,.is-victory):has(.kt-online-winner) :is(#ktDialogBody > :not(.kt-online-winner),#ktDialogActions) {
+  margin-inline:var(--kt-winner-gutter);
+}
+@media(max-height:660px) {
+  .kt-winner-stage {height:clamp(198px,73cqw,320px)}
+}

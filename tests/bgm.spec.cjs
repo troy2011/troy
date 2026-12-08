@@ -1,0 +1,33 @@
+const {test,expect}=require('@playwright/test');
+test('tabletop BGM: gesture, natural title, persistent off, independent Foley, and exact match loop',async({page})=>{
+ await page.setViewportSize({width:390,height:820});
+ const errors=[]; page.on('pageerror',error=>errors.push(error.message));
+ await page.addInitScript(()=>{
+   const ids=new WeakMap(), tracks=new WeakMap(); window.bgmStarts=[];
+   const arrayBuffer=Response.prototype.arrayBuffer, decode=AudioContext.prototype.decodeAudioData, start=AudioBufferSourceNode.prototype.start;
+   Response.prototype.arrayBuffer=async function(){const bytes=await arrayBuffer.call(this);const m=this.url.match(/bgm-v1\/([a-z]+)\.mp3/);if(m)ids.set(bytes,m[1]);return bytes};
+   AudioContext.prototype.decodeAudioData=async function(bytes){const id=ids.get(bytes), b=await decode.call(this,bytes);if(id)tracks.set(b,id);return b};
+   AudioBufferSourceNode.prototype.start=function(...a){const id=tracks.get(this.buffer);if(id)window.bgmStarts.push({id,loop:this.loop,start:this.loopStart,end:this.loopEnd,offset:a[1]});return start.apply(this,a)};
+ });
+ await page.route('**/api/**', r=>r.fulfill({json:{user:null,activeRoom:null}}));
+ await page.goto('/tarot-kingdom-table.html');
+ expect(await page.evaluate(()=>window.bgmStarts)).toEqual([]);
+ await page.locator('#ktTavernSettings').click();
+ await expect.poll(()=>page.evaluate(()=>window.bgmStarts)).toEqual([{id:'title',loop:false,start:0,end:0,offset:0}]);
+ const music=page.locator('#nvMusicSetting'), effects=page.locator('#nvSoundSetting');
+ await expect(music).toBeVisible(); await expect(effects).toBeChecked();
+ await music.uncheck();
+ await expect(effects).toBeChecked();
+ await page.keyboard.press('Escape');
+ await page.reload();
+ await page.locator('#ktTavernSettings').click(); await expect(music).not.toBeChecked();
+ expect(await page.evaluate(()=>window.bgmStarts)).toEqual([]);
+ await music.check();
+ await expect.poll(()=>page.evaluate(()=>window.bgmStarts.map(x=>x.id))).toEqual(['title']);
+ await page.keyboard.press('Escape');
+ await page.locator('[data-tavern-mode=practice]').click();
+ await page.locator('#ktStart').click();
+ await expect(page.locator('#ktTable')).toBeVisible();
+ await expect.poll(()=>page.evaluate(()=>window.bgmStarts)).toEqual([{id:'title',loop:false,start:0,end:0,offset:0},{id:'match',loop:true,start:37.384,end:86.912,offset:0}]);
+ expect(errors).toEqual([]);
+});

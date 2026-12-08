@@ -1,0 +1,190 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#10282e"><title>クラーケン襲来｜レイド戦の遊び方</title>
+<style>
+:root {
+  color-scheme:dark;
+  --deep:#081819; --sea:#112a2b; --sea-light:#1b3836;
+  --ink:#fff1d2; --muted:#ddd0b7; --gold:#f2d395; --light-gold:#ffe3a6; --bronze:#8e6840;
+  --wood:url('/assets/tarot-kingdom-table/nassau-preview/clean-wood.webp');
+  --frame:url('/assets/tarot-kingdom-table/victory-media/pirate-tarot-frame.svg');
+  --ocean:url('/assets/tarot-kingdom-table/kraken-raid-v1/ocean-backdrop.webp');
+  --kraken:url('/assets/tarot-kingdom-table/kraken-raid-v1/kraken-mantle.webp');
+  --compass:url('/assets/tarot-kingdom-table/kraken-raid-v1/compass-doubloon.webp');
+  --lantern:url('/assets/tarot-kingdom-table/kraken-raid-v1/captain-lantern.webp');
+  --ship:url('/assets/tarot-kingdom-table/role-ship-v1/nameless-ship.webp');
+  font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0;background:#080e0f;color:var(--ink);font-size:16px;line-height:1.75;
+  background-image:linear-gradient(180deg,rgba(6,12,13,.82), #080e0f 750px),var(--ocean);
+  background-position:center top;background-size:100% auto, max(520px,100vw) auto;background-repeat:no-repeat;
+}
+a{color:var(--light-gold);text-underline-offset:.24em}
+a:hover{color:#fff4d5}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,h3{line-height:1.36;text-wrap:balance;font-family:Georgia,"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700}
+main,.top,.foot{width:min(960px,calc(100% - 18px));margin-inline:auto}
+.top,.foot{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:7px clamp(9px,3vw,26px)}
+.top a,.foot a,.toc a{min-height:44px;display:inline-flex;align-items:center}
+.top .back,.foot .back,.lang{
+  justify-content:center;padding:4px 12px;border:1px solid var(--bronze);color:#ffdf9f;border-radius:4px;
+  background:linear-gradient(#2a1a13bf,#1d120ce8),var(--wood) center/cover;
+  box-shadow:inset 0 0 0 2px #171309,inset 0 0 0 3px #93704a,0 3px 6px #0007;
+  text-decoration:none;font-size:.91rem;font-weight:720;
+}
+.back::before{content:'‹';flex:none;margin-right:.25em;font-size:1.45em;line-height:1}
+.top .back:hover,.foot .back:hover,.lang:hover{filter:brightness(1.2)}
+.lang{white-space:nowrap;flex:none}
+main{
+  border:clamp(8px,2vw,18px) solid transparent;border-image:var(--frame) 42 stretch;
+  padding:clamp(10px,2.5vw,26px);
+  background:
+    linear-gradient(178deg,rgba(12,36,36,.86),#102827 675px,#0d2020 1800px),
+    var(--ocean) center top/100% auto no-repeat,
+    var(--sea);
+  background-clip:padding-box;
+  box-shadow:0 18px 64px #000a;
+}
+.hero{
+  isolation:isolate;position:relative;overflow:hidden;min-height:230px;padding:clamp(15px,4vw,38px);
+  display:grid;align-content:center;
+  border:1px solid #826044;border-radius:4px;color:#2b1811;
+  background-image:
+    radial-gradient(ellipse at 30% 46%,#fff1c8 0%,#f2d59e 40%,#c4985c 100%);
+  box-shadow:inset 0 0 27px #6d461c80,0 0 0 2px #2a190e,0 0 0 3px #bd935c,0 6px 17px #0a1616;
+}
+.hero::before{
+  position:absolute;content:'';inset:0 0 0 auto;z-index:-2;width:53%;
+  background:var(--kraken) 47% 50%/contain no-repeat,var(--ocean) center 56%/cover;
+  mask-image:linear-gradient(90deg,transparent,#000 29%,#000 95%);
+}
+.hero::after{
+  position:absolute;content:'';inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(circle at 7px 7px,#f4cf86 0px,#5a3a1b 3px,transparent 4px) top left/14px 14px no-repeat,
+    radial-gradient(circle at 7px 7px,#f4cf86 0px,#5a3a1b 3px,transparent 4px) top right/14px 14px no-repeat,
+    radial-gradient(circle at 7px 7px,#f4cf86 0px,#5a3a1b 3px,transparent 4px) bottom left/14px 14px no-repeat,
+    radial-gradient(circle at 7px 7px,#f4cf86 0px,#5a3a1b 3px,transparent 4px) bottom right/14px 14px no-repeat,
+    linear-gradient(90deg,transparent 42%,#2d383713 78%,#20170a24),
+    repeating-linear-gradient(113deg,#6948200b 0 1px,transparent 1px 5px);
+}
+.mast,.kicker{font:700 .77rem Georgia,"Yu Mincho",serif;letter-spacing:.11em;text-transform:uppercase}
+.mast{color:#4b2a17;max-width:15rem}
+.hero h1{
+  max-width:66%;font-size:clamp(1.68rem,6vw,4.1rem);letter-spacing:.035em;
+  margin:.15em 0 .24em;color:#581b13;text-shadow:0 1px #ffe2a1;
+}
+.hero p{max-width:min(53%,31rem);font-weight:675;line-height:1.65;color:#291b16}
+.toc{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:0 17px;padding:5px 9px;
+  margin-top:12px;border-block:1px solid var(--bronze);border-radius:3px;
+  background:linear-gradient(#20150dc9,#191311f0),var(--wood) center/cover;
+  box-shadow:inset 0 1px #71543877,0 4px 9px #0004;
+}
+.toc a{min-width:44px;justify-content:center;white-space:normal;font-size:.88rem;font-weight:690}
+section{padding:28px 0 24px;border-bottom:1px solid #8d734f80;scroll-margin-top:12px}
+section:last-child{border-bottom:0;padding-bottom:10px}
+.chapter{
+  display:flex;align-items:center;gap:.65em;margin-bottom:14px;
+  border-block:1px solid #9d7548;color:var(--light-gold);
+  background:linear-gradient(90deg,#21170cd5,#18120ec9,#102827),var(--wood) center/cover;
+  box-shadow:inset 0 1px #d0ac624c,0 4px 8px #0005;
+  padding:8px clamp(9px,2.6vw,16px);
+}
+.chapter>span{
+  display:grid;place-items:center;flex:none;width:36px;height:36px;
+  background:radial-gradient(circle,#171c19 58%,#ac874c 60%,#493020 64%,transparent 67%);
+  font:italic 1rem Georgia;color:var(--light-gold);
+}
+.chapter h2{font-size:clamp(1.15rem,3vw,1.75rem)}
+.chapter::after{content:'';margin-left:auto;width:clamp(13px,3.8vw,38px);height:13px;flex:none;background:linear-gradient(45deg,#73502f,#e9c478,#73502f) center/7px 7px no-repeat;clip-path:polygon(0 50%,38% 42%,50% 12%,62% 42%,100% 50%,62% 58%,50% 88%,38% 58%)}
+h3{font-size:1.2rem;color:var(--light-gold)}
+section>p+p,.text p+p{margin-top:.65em}
+.grid{display:grid;gap:12px;margin-top:15px}
+.events{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.pair{grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr))}
+.event,.find,.note{
+  position:relative;border:1px solid #97744b;border-radius:4px;padding:13px;
+  background:radial-gradient(ellipse at 20% 5%,#28514b55,transparent 62%),linear-gradient(144deg,#183433,#102322);
+  box-shadow:inset 0 0 0 2px #102321,inset 0 0 0 3px #d8ae6744,0 4px 11px #0005;
+}
+.event>header{
+  margin:-9px -9px 12px;padding:12px 10px;min-height:81px;
+  background-image:linear-gradient(90deg,#101f1f,#0c1918d9 50%,#11252467),var(--event-art);
+  background-position:center,var(--event-pos,right center);background-size:cover;box-shadow:inset 0 -1px #b68e5166;
+}
+.event:first-child{--event-art:url('/assets/tarot-kingdom-table/kraken-raid-v1/event-wave.webp')}
+.event:nth-child(2){--event-art:var(--kraken);--event-pos:center 31%}
+.event:nth-child(3){--event-art:url('/assets/tarot-kingdom-table/kraken-raid-v1/event-whirlpool.webp');--event-pos:center 57%}
+.event h3{margin-top:4px}
+.kicker{color:var(--gold);letter-spacing:.045em}
+.event dl>div+div,.terms>div+div{margin-top:10px}
+dt{font-size:.91rem;font-weight:760;color:var(--gold)}
+dd{color:var(--ink);line-height:1.68}
+.art{position:absolute;top:5px;right:9px;width:67px;height:61px;object-fit:contain;filter:drop-shadow(0 3px 5px #000b)}
+.find h3,.note h3{display:flex;align-items:center;min-height:48px;margin-bottom:9px;padding-right:66px}
+.find p,.note p{color:var(--muted)}
+.find p+p,.note p+p{margin-top:8px}
+.note::after{content:'';position:absolute;inset:7px 10px auto auto;width:54px;height:56px;pointer-events:none;background:var(--badge) center/contain no-repeat;filter:drop-shadow(0 3px 6px #0009)}
+.note:first-child{--badge:var(--compass)}
+.note:nth-child(2){--badge:var(--lantern)}
+.foot{isolation:isolate;position:relative;padding-block:14px 38px;min-height:100px;flex-wrap:wrap;color:var(--muted)}
+.foot::before{content:'';position:absolute;pointer-events:none;z-index:-1;inset:0 2% 0 auto;width:150px;background:var(--ship) 90% 48%/contain no-repeat;opacity:.32}
+.foot small{font:700 .7rem Georgia,serif;letter-spacing:.12em}
+.skip{position:absolute;left:-100vw}
+.skip:focus{position:fixed;left:8px;top:8px;z-index:3;background:#0e2826;padding:8px}
+@media(max-width:540px){
+  .hero{padding-top:18px;min-height:0;align-content:start}
+  .hero .mast{max-width:65%}
+  .hero h1{max-width:64%}
+  .hero h1:lang(ja){font-size:clamp(1.32rem,6.2vw,2rem);max-width:none;white-space:nowrap}
+  .hero p{max-width:none;width:100%;padding:8px 9px;margin-top:5px;border-radius:2px;background:linear-gradient(95deg,#ffe6b8,#f8d8a1f0);box-shadow:inset 0 0 0 1px #8b633733;color:#2b1a10}
+  .hero::before{height:72%;width:67%;background-position:right 58%,center 48%;mask-image:linear-gradient(90deg,transparent,#0004 25%,#000 55%)}
+  .toc{gap:0 12px;justify-content:flex-start}
+}
+@media(min-width:700px){section{padding-block:33px}.event,.find,.note{padding:16px}.event>header{margin:-12px -12px 14px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.hero::before{background:url('/assets/tarot-kingdom-table/voyage-ui-v1/guide-kraken.webp') right center/auto 100% no-repeat;width:66%;height:100%;mask-image:linear-gradient(90deg,transparent,#000 37%);opacity:.95}
+.cue-wave{background-image:url('/assets/tarot-kingdom-table/voyage-ui-v1/guide-wave.webp')}
+.cue-charge{background-image:url('/assets/tarot-kingdom-table/voyage-ui-v1/guide-charge.webp')}
+.cue-vortex{background-image:url('/assets/tarot-kingdom-table/voyage-ui-v1/guide-vortex.webp')}
+.hero{background:radial-gradient(ellipse at 20% 10%,#21464a,#0a2226 68%);border:0;box-shadow:none;min-height:205px}
+.hero::after{background:none}
+.hero::before{background-position:right center;background-size:cover}
+.hero .mast{color:#f5db9e}
+.hero h1{color:#fff0ce;text-shadow:0 2px 5px #080d0a}
+.hero p{color:#f6e8c9;background:none;box-shadow:none;padding:0;margin-top:9px;text-shadow:0 1px 4px #000}
+@media(max-width:560px){.hero p{max-width:75%;font-size:.89rem}.hero{padding:18px 12px}}
+/* The counters stay navigable text; the vignettes are separate decorative art. */
+.quick-counters{margin:15px 0 16px;padding:0 4px}
+.quick-counters h2{font-size:clamp(18px,4.8vw,24px);color:var(--gold);margin:0 0 8px}
+.quick-counters ul{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.quick-counters li+li{border-top:1px solid #ad906157}
+.quick-counters a{min-height:58px;display:grid;grid-template-columns:clamp(66px,24vw,115px) minmax(0,.75fr) minmax(0,1.25fr);align-items:center;gap:7px;text-decoration:none;color:#fff0d1;line-height:1.35}
+.quick-counters a b{color:#f3cd8c;text-align:right;font-size:clamp(12px,3.7vw,17px)}
+.cue-art{display:block;aspect-ratio:1.7;background-position:center;background-size:cover;background-repeat:no-repeat;border-radius:5px}
+.event[id]{scroll-margin-top:12px}
+@media(min-width:720px){.quick-counters ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.quick-counters li+li{border-top:0}.quick-counters a{grid-template-columns:58px minmax(0,1fr);row-gap:2px}.quick-counters a b{grid-column:2;text-align:left}.cue-art{grid-row:span 2}}
+</style></head><body><a href="#guide" class="skip" data-en="Skip to guide">本文へ</a><nav class="top"><a class="back" data-return href="/tarot-kingdom-table.html?raid=1&amp;lang=ja" data-en="Back to the raid entrance">クラーケン襲来に戻る</a><a id="language" class="lang" lang="en" hreflang="en" href="?lang=en" data-en="日本語">English</a></nav><main id="guide"><header class="hero"><span class="mast" lang="en">Tarot Kingdom · Raid Guide</span><h1  data-en="Kraken Raid">クラーケン襲来</h1><p  data-en="Everyone fights for the kingdom. But only the first player to empty their hand wins the points in that round.">王国を守るのは全員。けれど、その局のポイントを持ち帰れるのは、最初に上がった一人だけ。</p></header><aside class="quick-counters" aria-labelledby="quick-title"><h2 id="quick-title" data-en="When danger strikes">海に異変が起きたら</h2><ul>
+<li><a href="#wave"><i class="cue-art cue-wave" aria-hidden="true"></i><span data-en="Rough seas">荒波</span><b data-en="5 to skip">5でスキップ</b></a></li>
+<li><a href="#charge"><i class="cue-art cue-charge" aria-hidden="true"></i><span data-en="Charge">突撃</span><b data-en="8-cut or five cards">8カットか5枚役</b></a></li>
+<li><a href="#vortex"><i class="cue-art cue-vortex" aria-hidden="true"></i><span data-en="Whirlpool">渦</span><b data-en="11 reverses ranks">11で逆転</b></a></li>
+</ul></aside><nav class="toc" aria-label="目次" id="toc"><a href="#sail" data-en="Set sail">出航</a><a href="#signals" data-en="Danger signs">予兆と対策</a><a href="#finds" data-en="Deck finds">魚と漂流樽</a><a href="#oil" data-en="Distance &amp; oil">距離と油</a><a href="#reward" data-en="Points &amp; JP">報酬とJP</a></nav>
+<section id="sail"><header class="chapter"><span aria-hidden="true">01</span><h2  data-en="From departure to victory">出航から討伐まで</h2></header>
+<p data-en="When the Kraken attacks, the king posts a royal proclamation in the harbor. Open it to sail solo or invite friends. Up to four people can take part in one voyage.">クラーケンが襲来すると、港に王様の緊急布告が出ます。布告を開いて「ひとりで出航」か「仲間を招待」を選びます。人間は最大4人です。</p>
+<dl class="terms" style="margin-top:12px"><div><dt  data-en="On your turn">自分の番</dt><dd  data-en="Play cards as in a regular match. When you clear the table, your cannon fires for the sum of the cards not yet scored. A five-card hand fires immediately for its own numbers, including a card taken from the table. Any earlier cards stay in the field for whoever clears it. Your ship and rating affect firepower. A −5 hit takes exactly 5 HP off the boss. The raid result shows your total cannon damage for the voyage.">いつもの対戦と同じように札を出します。場を流した人が、まだ砲撃に使っていない札の数字の合計で撃ちます。5枚役は出した瞬間にその5枚分を撃ちます。奪った札は5枚役に数え、それ以前の札は場を流した人に入ります。船とレートによって砲撃の威力は異なります。「−5」ならボスのHPが5減ります。帰港時は自分が与えた合計ダメージを確認できます。</dd></div><div><dt data-en="Damage per shot">1発のダメージ</dt><dd data-en="Each card counts only once. Passing does not add damage, and each shot caps at 999.">同じ札の数字は一度だけ数えます。パスの回数では増えません。1発のダメージは最大999です。</dd></div><div><dt  data-en="The kingdom’s fate">王国の勝敗</dt><dd  data-en="Cannon fire reduces the boss’s shared HP. Bring it to zero within seven days of the raid opening to save the kingdom. If time runs out, the harbor is damaged and rebuilds over time. Normal matches and earned rewards are unaffected. One ship retreating does not end the whole raid.">砲撃ダメージは全員で共有する本体のHPを削ります。襲来から7日以内にHPを0にすれば討伐成功。期限までに倒せなければ港は大きな被害を受け、時間をかけて再建します。対戦や獲得済みの報酬はそのままです。1隻が撤退しても、それだけで王国の敗北にはなりません。</dd></div></dl></section>
+<section id="signals"><header class="chapter"><span aria-hidden="true">02</span><h2  data-en="See a warning? Here’s what to play.">予兆を見たら、何を出す？</h2></header>
+<p  data-en="Pairs, triples, five-card hands and effects such as skips and suit locks build up the chance of a disturbance. Once you notice a warning, you can act before the callout.">ペア、3枚組、5枚役、スキップやロックなどを重ねると、海に異変が起きやすくなります。予兆が出たら、実況を待たずに対処しても成功です。</p>
+<p  data-en="The callout starts the first time the table clears after a warning. You have until the next clearance to respond. CPU actions cannot counter these events.">実況が始まるのは、予兆のあと初めて場が流れたとき。そこから、もう一度場が流れるまでが対処のチャンスです。CPUは対処しません。</p>
+<div class="grid events"><article class="event" id="wave"><header><span class="kicker" data-en="Play: 5">対策：5</span><h3  data-en="Rough seas">荒波</h3></header><dl><div><dt  data-en="Sign → callout">予兆 → 実況</dt><dd  data-en="A splash mixes with the sound of a card. Then: “Big wave!”">札を出す音に波音が混じる。「大波だ！」</dd></div><div><dt  data-en="Counter">乗り越えるには</dt><dd  data-en="Play a 5 that actually skips a turn.">5を出して、次の人の番を飛ばす。</dd></div><div><dt  data-en="If you miss">間に合わないと</dt><dd  data-en="Water washes over the deck. Each active player loses 6 oil.">波が甲板を覆い、参加中の全員の油が6ずつ減る。</dd></div></dl></article>
+<article class="event" id="charge"><header><span class="kicker" data-en="Play: 8 or a five-card hand">対策：8・5枚役</span><h3  data-en="Charge">突撃</h3></header><dl><div><dt  data-en="Sign → callout">予兆 → 実況</dt><dd  data-en="The Kraken closes one eye; its body shudders before the charge.">クラーケンが片目を閉じる。体が震えたら突撃の合図。</dd></div><div><dt  data-en="Counter">ひるませるには</dt><dd  data-en="Clear with an 8, or play a five-card hand. A five-card hand made by taking the table card also works.">8で場を流すか、5枚役を出す。場の札を奪って作った5枚役でも止まる。</dd></div><div><dt  data-en="If you miss">間に合わないと</dt><dd  data-en="The Kraken charges, sends a wave and gains eight seconds of ground.">突撃に続いて大波が来て、クラーケンが8秒分近づく。</dd></div></dl></article>
+<article class="event" id="vortex"><header><span class="kicker" data-en="Play: 11">対策：11</span><h3  data-en="Whirlpool">渦</h3></header><dl><div><dt  data-en="Sign → callout">予兆 → 実況</dt><dd  data-en="Fish shadows dart beneath the water. A whirlpool forms where the Kraken dives.">水面下に魚影が走る。クラーケンが潜った場所に渦ができる。</dd></div><div><dt  data-en="Counter">潮を返すには</dt><dd  data-en="Play an 11 that reverses rank order. An 11 that is merely part of a five-card hand does not count.">11を出して数字の強弱を逆にする。5枚役に11を混ぜるだけでは止まらない。</dd></div><div><dt  data-en="If you miss">間に合わないと</dt><dd  data-en="The ordinary prize pot for this round washes away. Earlier rounds are not affected.">この局で積んだ通常ポイントが流れる。前の局で獲得した分は流れない。</dd></div></dl></article></div></section>
+<section id="finds"><header class="chapter"><span aria-hidden="true">03</span><h2  data-en="Fish on deck and drifting barrels">甲板の魚と漂流樽</h2></header><div class="grid pair"><article class="find"><img class="art" loading="lazy" width="70" height="70" alt="" src="./assets/tarot-kingdom-table/kraken-raid-v1/lock-mackerel.webp"><h3  data-en="Fish: tell the crew its color">魚：色を伝えよう</h3><p  data-en="After a wave has actually washed over the deck, a fish may be waiting beside one player’s hand if they have five cards or fewer. Only that player sees it. Tell the others its color.">実際に大波が去ったとき、手札が5枚以下の誰か一人の手札の横に、魚が残っていることがあります。魚が見えるのはその人だけ。仲間には声で色を伝えましょう。</p><p  data-en="If any human locks a suit that round, all active players recover oil: up to 12 for the fish’s color, or 6 for a different color. An unclaimed fish leaves when the round ends.">その局のうちに誰かが色をロックすると、参加中の全員の油が回復。魚と同じ色なら最大12、別の色なら最大6です。局が終わると魚は海に戻ります。</p></article>
+<article class="find"><img class="art" loading="lazy" width="70" height="70" alt="" src="./assets/tarot-kingdom-table/kraken-raid-v1/drift-barrel.webp"><h3  data-en="Barrel: take it with a pair">漂流樽：ペアで拾おう</h3><p  data-en="When a barrel drifts in, the first human to play a pair claims it. Only that player recovers up to 12 oil; up to 15 points also go into the prize pot for that round.">樽が漂ってきたら、最初にペアを出したプレイヤーが回収。油が最大12戻るのは拾った本人だけ。その局の賞金にも最大15ポイントが加わります。</p><p  data-en="An unclaimed barrel carries into the next round. It leaves only when claimed or washed away by an actual wave or whirlpool. A warning alone doesn’t remove it.">誰も拾わなければ、局が変わっても残ります。消えるのは、誰かが回収したときか、本当に大波・渦が起きて流されたとき。予兆だけでは消えません。</p></article></div></section>
+<section id="oil"><header class="chapter"><span aria-hidden="true">04</span><h2  data-en="Shared distance, personal oil">距離は全員共通、油は自分のもの</h2></header><div class="grid pair"><article class="note"><h3  data-en="Left gauge: distance to the Kraken">左のゲージ：クラーケンとの距離</h3><p  data-en="The base approach time is 2 minutes for one human, 3 for two, 4 for three and 5 for four. If your combined oil cannot cover that time, the voyage starts shorter. If the Kraken reaches the ship, everyone aboard loses the voyage.">迫ってくる速さの目安は、人間1人なら2分、2人で3分、3人で4分、4人で5分。出航時に全員の油の合計が少なければ、そのぶん短くなります。クラーケンが船に到達すると、その船の全員が敗北します。</p><p  data-en="An 8-cut halts the approach for 3 seconds. Five-card hands halt it for 5–12 seconds by strength and add to an existing hold. Against a charge, an 8 holds for 6 seconds; a five-card hand gets 4 extra seconds.">8カットなら3秒、5枚役なら役の強さに応じて5〜12秒、接近が止まります。5枚役を重ねると残りの足止めに加算。突撃を止めた場合、8なら6秒、5枚役ならさらに4秒長く止まります。</p></article>
+<article class="note"><h3  data-en="Lantern: your own oil">ランタン：自分が使える油</h3><p  data-en="Your oil refills to 360 at midnight Japan time. It burns at one unit per second while you can act, not on allies’ or CPU turns. If you can act while the Kraken is stunned, your oil still burns.">油は日本時間の午前0時に360まで補充。自分が操作できる間に1秒で1ずつ減り、仲間やCPUの番には減りません。クラーケンがひるんでいても、自分が考えている間は油を使います。</p><p  data-en="Unused oil carries over when you return. With at least 20, you can sail again. At zero you lose and drop out with no reward for that voyage; crew members with oil can continue.">帰港したら残りを持ち越し、20以上あれば再び出航できます。途中で油が尽きると自分だけ敗北・離脱し、その出航の報酬はもらえません。油が残った仲間は続行できます。</p></article></div></section>
+<section id="reward"><header class="chapter"><span aria-hidden="true">05</span><h2  data-en="Points and the fourth-round jackpot">ポイントと第4局のジャックポット</h2></header><dl class="terms"><div><dt  data-en="Rounds 1–3: build the pot">第1〜3局：賞金を積む</dt><dd  data-en="Each Major Arcana card played by a human adds 5 points. Countering a wave, charge or whirlpool adds 20. These are stakes for the current round, not an instant payout. The first player out wins the pot; if a CPU wins, no human gets it.">人間が白札を出すと1枚につき＋5。荒波・突撃・渦への対処に成功すると＋20。これは出した人への即時報酬ではなく、その局の賞金です。最初に上がったプレイヤーが獲得し、CPUが上がれば誰も獲得しません。</dd></div><div><dt  data-en="Round 4: a full round of jackpot play">第4局：当たれば丸ごとJP</dt><dd  data-en="A five-card hand played by a human in rounds 1–3 gives you a jackpot chance when round 4 opens. More such hands and more active human players improve the chance. Reaching round 4 alone does not guarantee it.">第1〜3局に人間が5枚役を出すと、第4局の開始時にJPのチャンス。5枚役を重ねるほど、また参加中のプレイヤーが多いほど入りやすくなります。第4局に届くだけでは確定しません。</dd></div><div><dt  data-en="During JP: every card adds to the prize">JP中：出した枚数が賞金になる</dt><dd  data-en="On a hit, the Kraken retreats and stops approaching until round end. Every card played by a human adds 5 jackpot points. The round winner takes the jackpot. Ordinary earnings are capped at 150 per person per voyage; jackpot points are extra.">当たるとクラーケンは沖へ退き、その局が終わるまで接近しません。人間が出した札1枚につきJP賞金＋5。上がったプレイヤーが総取りです。通常の獲得上限は1回の出航で1人150ポイント。JP賞金はその上限とは別です。</dd></div><div><dt  data-en="Separate from the damage ranking">ダメージ順位とは別</dt><dd  data-en="The ranking tracks total damage dealt to the boss. Cannon damage and ranking are counted separately from the avatar points won in individual rounds.">ランキングで競うのは本体に与えた合計ダメージ。砲撃の強さや順位と、各局で獲得するアバターポイントは別に数えます。</dd></div></dl></section></main><footer class="foot"><a class="back" data-return href="/tarot-kingdom-table.html?raid=1&amp;lang=ja" data-en="Back to the raid entrance">クラーケン襲来に戻る</a><small lang="en">TAROT KINGDOM · KRAKEN RAID</small></footer>
+<script>(()=>{const u=new URL(location.href),en=u.searchParams.get('lang')==='en';if(en){document.documentElement.lang='en';document.title='Kraken Raid | Field Guide';document.querySelectorAll('[data-en]').forEach(el=>{el.textContent=el.dataset.en});document.querySelectorAll('[data-return]').forEach(a=>a.href='/tarot-kingdom-table.html?raid=1&lang=en');document.getElementById('toc').setAttribute('aria-label','Contents')}const a=document.getElementById('language');a.lang=a.hreflang=en?'ja':'en';u.searchParams.set('lang',a.lang);a.href=u.pathname+u.search+u.hash})()</script></body></html>

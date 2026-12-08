@@ -1,0 +1,57 @@
+/* The first voyage shares the actual table. Lay coaching over its normal status
+   slot, without shrinking the hand or hiding the seat and its effect cue. */
+.kt-first-voyage .kt-tutorial-header { align-self: center; flex: 0 1 auto; }
+.kt-first-voyage .kt-tutorial-header p { flex: 0 0 auto; padding-inline-end: 2px; }
+/* The marker has its own narrow gutter, outside the readable text. */
+.kt-table:not(.kt-first-voyage) .kt-voyage-reading-light { display: none; }
+.kt-first-voyage .kt-tutorial-coach {
+  position: relative;
+  max-height: none; padding-inline-start: 18px;
+}
+.kt-first-voyage .kt-voyage-reading-light { display: block; }
+.kt-first-voyage .kt-message-wrap:has(.kt-tutorial-coach:not([hidden])) { padding-inline: 6px; }
+.kt-first-voyage .kt-tutorial-coach p { max-height: none; font-size: 14px; line-height: 1.3; }
+.kt-first-voyage .kt-tutorial-coach button { min-height: 40px; padding-inline: 10px; }
+.kt-first-voyage #ktPlay.kt-voyage-submit-hint {
+  outline: 2px solid #ffe49a;
+  outline-offset: -3px;
+}
+.kt-first-voyage .kt-voyage-effect { outline: 2px solid #ffe49a; outline-offset: 1px; }
+
+/* Align the mark's right edge with the blank space left of the painted Japanese label. */
+.kt-tavern-cover .kt-practice-beginner-mark:not([hidden]) {
+  position: absolute;
+  inset-inline-end: 64%;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font: clamp(17px, 4.4vw, 25px)/1 system-ui, sans-serif;
+}
+html[lang="en"] .kt-tavern-cover [data-tavern-mode="practice"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+html[lang="en"] .kt-tavern-cover .kt-practice-beginner-mark:not([hidden]) {
+  position: static;
+  order: -1;
+  transform: none;
+}
+
+/* A non-color cue in the exposed left strip of the card fan. */
+.kt-first-voyage .kt-hand .kt-voyage-single-hint::before {
+  content: "✓"; position: absolute; top: 27px; left: 3px; z-index: 2;
+  display: grid; place-items: center; width: 16px; height: 16px; pointer-events: none;
+  border: 1px solid #fff1bf; border-radius: 50%;
+  color: #172b25; background: #fff1bf; box-shadow: 0 0 0 1px #2e2317;
+  font: 900 12px/1 system-ui, sans-serif;
+}
+
+.kt-first-voyage .kt-hand .kt-voyage-call-hint::before {
+  content: "+"; position: absolute; top: 27px; left: 3px; z-index: 2;
+  display: grid; place-items: center; width: 16px; height: 16px; pointer-events: none;
+  border: 1px solid #c9ffe9; border-radius: 50%;
+  color: #10261e; background: #c9ffe9; box-shadow: 0 0 0 1px #25352d;
+  font: 900 14px/1 system-ui, sans-serif;
+}

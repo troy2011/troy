@@ -1,0 +1,4 @@
+Tarot Kingdom — The Gilded Tide
+Moonwake, Unchained, Open Water and Royal Cache: original images generated for this project, based on the project's own raid artwork.
+Entry, Drop and Payout: original synthesized cues. The accompanying BGM is bgm-v1/jp-tide.ogg.
+All audio is generated from synthesis and procedural noise (no samples from jackpot machines, commercial music or third-party games). See scripts/render-raid-jp-score.py.

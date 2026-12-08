@@ -1,0 +1,181 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1794758422219,
+      "tag": "0000_zippy_whirlwind",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1794917255541,
+      "tag": "0001_avatar_shop",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795058931778,
+      "tag": "0002_played_roles",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1795298347514,
+      "tag": "0003_avatar_chip_rewards",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1795415553958,
+      "tag": "0004_redundant_secret_warriors",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1795843200000,
+      "tag": "0005_ship_shop",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1795848979519,
+      "tag": "0006_card_back_shop",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1795905070314,
+      "tag": "0007_loose_yellow_claw",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1796089000000,
+      "tag": "0008_nameless_starter",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1796128000000,
+      "tag": "0009_flag_loadouts",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1796245200000,
+      "tag": "0010_kraken_encounters",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1796445158037,
+      "tag": "0011_crimson_kraken_encounters",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1796455542732,
+      "tag": "0012_christmas_daily_bonuses",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1796455917755,
+      "tag": "0013_christmas_daily_encounters",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1796456702658,
+      "tag": "0014_christmas_leaderboard_peaks",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "6",
+      "when": 1796609482756,
+      "tag": "0015_kraken_raid_preview",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "6",
+      "when": 1796614054742,
+      "tag": "0016_kraken_raid_cannons_coop",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1796628278322,
+      "tag": "0017_kraken_raid_milestones",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1796632228132,
+      "tag": "0018_kraken_raid_lantern",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1796640880362,
+      "tag": "0019_kraken_raid_oil_360",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "6",
+      "when": 1796641385720,
+      "tag": "0020_kraken_raid_daily_oil",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "6",
+      "when": 1796641439365,
+      "tag": "0021_kraken_campaign_outcome",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "6",
+      "when": 1796690818882,
+      "tag": "0022_kraken_raid_callers",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "6",
+      "when": 1796691091035,
+      "tag": "0023_kraken_raid_multiplier_200",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "6",
+      "when": 1796693700000,
+      "tag": "0024_kraken_raid_levels",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createMatch, startRound, settleRound } from '../public/tabletop-v65/js/kingdomTable/match.js';
+import { createMatch, startRound, settleRound } from '../public/js/kingdomTable/match.js';
 const total = m => m.chips.reduce((a,b)=>a+b,0) + (m.pot || 0);
 function end(m,winner) { m.round.phase='over'; m.round.winner=winner; return settleRound(m); }
 test('new matches never collect stock or move chips on draws',()=>{const m=createMatch({players:3}); startRound(m); assert.deepEqual(m.chips,[1000,1000,1000]); assert.equal(Object.hasOwn(m.rules,'ante'),false); const r=end(m,null); assert.deepEqual(r.delta,[0,0,0]); assert.equal(Object.hasOwn(r,'pot'),false); startRound(m); assert.deepEqual(m.chips,[1000,1000,1000]); assert.equal(Object.hasOwn(m,'pot'),false);});

@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { cardAbility, cardInspectDetails } from '../public/tabletop-v65/js/kingdomTable/cardAbility.js';
-import { setTableLanguage } from '../public/tabletop-v65/js/kingdomTable/tableLocale.js?v=6';
-import { buildDeck } from '../public/tabletop-v65/js/kingdomTable/rules.js';
+import { cardAbility, cardInspectDetails } from '../public/js/kingdomTable/cardAbility.js';
+import { setTableLanguage } from '../public/js/kingdomTable/tableLocale.js?v=tournament-final-v1-doubloon-v1-christening-grog-v1-pirate-code-v1-pirate-flags-v2-mighty-clear-v1-role-names-v1-bundle-v160';
+import { buildDeck } from '../public/js/kingdomTable/rules.js';
 
 test('all 78 card inspector entries have field-complete English and Japanese copy',()=>{
     const d=buildDeck();

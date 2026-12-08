@@ -1,39 +1,112 @@
 <!doctype html>
-<html lang="ja" data-tabletop-host="troy" data-tutorial-picker="/tabletop-v65/tarot-kingdom-tutorial.html">
+<html lang="ja" data-tabletop-host="sites" data-kt-guest-mode="on" data-tutorial-picker="/tarot-kingdom-tutorial.html">
 <head>
-<base href="/tabletop-v65/">
 <meta charset="utf-8">
+<meta name="tk-table-release" content="dev" data-protocol="1">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#24130d">
 <title>タロットキングダム 卓上戦</title>
+<link rel="manifest" href="/tabletop.webmanifest">
+<meta name="apple-mobile-web-app-title" content="タロット王国">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/tarot-kingdom-table/install-skull-v2-180.png">
+<link rel="stylesheet" href="css/kt-home-install.css?v=ipad-install-steps-v1">
+<script type="module" src="js/kingdomTable/homeInstall.js?v=ipad-install-steps-v1"></script>
 <link rel="preload" as="image" href="assets/tarot-kingdom-table/nassau-preview/reference-a-panel.png">
-<link rel="stylesheet" href="css/tarot-kingdom-table-victory-v1.css?v=canonical-board-v1-no-stock-v1-table-lantern-repair-v1-home-hitbox-v1">
-<link rel="stylesheet" href="css/tarot-common-board.css?v=field-dealt-v1-no-stock-v1-prop-stack-v1-field-raised-v3-owner-gap-v1-table-cues-v4-prop-size-v1-suit-guide-v1-field-pose-v1-field-owner-v1-han-ledger-v1-final-card-v2-invalid-hand-v1">
-<link rel="stylesheet" href="css/tarot-choice-focus.css?v=canonical-board-v1">
-<link rel="stylesheet" href="css/tarot-tavern-preview.css?v=canonical-board-v1-full-locale-v1">
-<link rel="stylesheet" href="css/tarot-round-ledger-v1.css">
-<link rel="stylesheet" href="css/tarot-match-ending-v1.css?v=second-place-v1">
-<link rel="stylesheet" href="css/troy-local.css">
-<link rel="stylesheet" href="css/tarot-seat-feedback-v1.css?v=turn-layout-v1-final-card-v1">
-<link rel="stylesheet" href="css/kt-live-tutorial.css?v=canonical-props-v1">
-<link rel="stylesheet" href="css/tarot-own-turn-gauge.css?v=teal-long-v1">
+<link rel="stylesheet" href="css/tarot-kingdom-table-victory-v1.css?v=matte-controls-v2-rail-b-approved-v2-arcana-shapes-v2-unframed-cues-v1-pass-display-v1-frameless-ability-v1-settings-helm-v1-kraken-storm-v2-persistent-pass-v1-title-fit-v1-bundle-v160-queued-pass-v1-room-deck-v2-gilded-plaque-v1-two-actions-v1-kingdom-scenes-v1">
+<link rel="preload" href="assets/tarot-kingdom-table/ability-fonts-v1/Almendra-Bold-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tarot-common-board.css?v=182-player-info-v2">
+<link rel="stylesheet" href="css/kt-flag-presentation.css?v=3">
+<link rel="stylesheet" href="css/kt-live-tutorial.css?v=shared-lessons-v1">
+<link rel="stylesheet" href="css/kt-cpu-card-coach.css?v=5">
+<link rel="stylesheet" href="css/kt-first-voyage.css?v=beginner-mark-2-bundle-v160">
+<link rel="stylesheet" href="css/avatar-shop.css?v=sites-avatar-v27">
+<link rel="stylesheet" href="css/kt-captain-profile.css?v=2-profile-entry">
+<link rel="stylesheet" href="css/tarot-choice-focus.css?v=pirate-ability-finish-han-v1">
+<link rel="stylesheet" href="css/tarot-kingdom-role-records.css?v=role-records-v1-bundle-v160">
+<link rel="stylesheet" href="css/tarot-tavern-preview.css?v=harbor-recovery-v1">
+<link rel='stylesheet' href='css/tarot-rating-leaderboard.css?v=profile-gear-v2'>
+<link rel="stylesheet" href="css/tarot-round-ledger-v1.css?v=matte-ui-v1-install-offer">
+<link rel="stylesheet" href="css/tarot-match-ending-v1.css?v=second-place-v1-matte-ui-v1">
+<link rel="stylesheet" href="css/tarot-seat-feedback-v1.css?v=1-final-card-v2-self-skip-v1">
+<link rel="stylesheet" href="css/tarot-own-turn-gauge.css?v=raid-left-2">
+<link rel="stylesheet" href="css/tarot-han-pool.css?v=4">
+<link rel="stylesheet" href="css/tarot-guest-transfer.css?v=1">
+<link rel="preload" as="image" href="assets/tarot-kingdom-table/role-ship-v1/role-ocean-backdrop-v1.webp" fetchpriority="low">
+<link rel="stylesheet" href="css/tarot-final-dock.css?v=2">
+<link rel="stylesheet" href="css/tarot-cpu-roster.css?v=1-bundle-v160">
+<link rel="stylesheet" href="css/tarot-kraken-preview.css?v=top-arm-dark-reveal-v1-grips-v3-post-deal-three-flickers-v1-crimson-v1-crimson-reward-v1-secret-crimson-v1-bundle-v160">
+<link rel="stylesheet" href="css/kt-guide-firefly.css?v=5-last-card-loop">
+<link rel="stylesheet" href="css/kt-kraken-raid.css?v=53-raid-harbor-alert">
+<link rel="stylesheet" href="css/kt-raid-fish-cues.css?v=4">
+<link rel="stylesheet" href="css/kt-raid-omens.css?v=split-competitive-raid-v4-jp-payoff">
+<link rel="stylesheet" href="css/kt-jackpot-cinema.css?v=1">
+<link rel="stylesheet" href="css/kt-raid-water-events.css?v=11-swept-barrel">
+<link rel="stylesheet" href="css/kt-christmas-event.css?v=3-santa-grips">
+<link rel="stylesheet" href="css/kt-role-ladder.css?v=9-room-for-labels">
+<link rel="stylesheet" href="css/kt-screen-transition.css?v=2-bundle-v160">
+<link rel="stylesheet" href="css/kt-world-hush.css?v=1">
+<link rel="stylesheet" href="css/kt-tavern-voyage-art.css?v=1">
 </head>
-<body class="kt-tavern-theme kt-tavern-main kt-troy-local">
+<body class="kt-tavern-theme kt-tavern-main">
 <main id="ktApp" class="kt-app">
   <section id="ktSetup" class="kt-setup kt-tavern-setup">
     <div class="kt-tavern-cover">
       <header class="kt-tavern-brand">
         <h1><img class="kt-tavern-title-art" src="assets/tarot-kingdom-table/nassau-preview/reference-a-panel.png" alt="タロットキングダム 卓上戦" width="500" height="950" decoding="async" fetchpriority="high"><span class="kt-title-en" lang="en">Tarot Kingdom <small>Table Battle</small></span></h1>
+        <p id="ktHarborRecovery" class="kt-harbor-recovery" hidden></p>
       </header>
+      <button type="button" id="ktHomeInstall" class="kt-home-install" aria-label="ホーム画面に追加" aria-controls="ktHomeInstallHelp" hidden>
+        <img class="kt-home-install-frame" src="assets/tarot-kingdom-table/shop-v1/market-sign.webp" alt="" aria-hidden="true" width="56" height="56">
+        <svg class="kt-home-install-emblem" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="ktHomeInstallBrass" x1="0" y1="0" x2=".76" y2="1">
+              <stop stop-color="#ffdf92"/>
+              <stop offset=".24" stop-color="#d29347"/>
+              <stop offset=".48" stop-color="#b17435"/>
+              <stop offset=".66" stop-color="#e8b267"/>
+              <stop offset="1" stop-color="#8e5229"/>
+            </linearGradient>
+            <path id="ktHomeInstallTray" d="M18 26h-5a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h30a2 2 0 0 0 2-2V28a2 2 0 0 0-2-2h-5"/>
+            <path id="ktHomeInstallArrow" d="M28 34V8m-9 9 9-9 9 9"/>
+            <path id="ktHomeBrowserArrow" d="M42 31v13H13V15h13m5-2h14v14m0-14L25 33"/>
+          </defs>
+          <g class="kt-home-install-share-symbol" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <g stroke="#211005" stroke-width="8"><use href="#ktHomeInstallTray"/><use href="#ktHomeInstallArrow"/></g>
+            <g stroke="url(#ktHomeInstallBrass)" stroke-width="5.75"><use href="#ktHomeInstallTray"/><use href="#ktHomeInstallArrow"/></g>
+            <path d="M17 24.5h-4m.5 21.5h29m-14-35v21M20 16l8-8 8 8" stroke="#ffdd98" stroke-width="1.2" opacity=".79"/>
+            <path d="M14 48h27m5-19v14M30 18v14" stroke="#683b1c" stroke-width="1.25" opacity=".81"/>
+          </g>
+          <g class="kt-home-install-browser-symbol" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <use href="#ktHomeBrowserArrow" stroke="#211005" stroke-width="8"/>
+            <use href="#ktHomeBrowserArrow" stroke="url(#ktHomeInstallBrass)" stroke-width="5.75"/>
+          </g>
+        </svg>
+        <span class="kt-home-install-caption" aria-hidden="true">ホーム追加</span>
+        <span class="kt-guide-firefly kt-home-install-firefly" aria-hidden="true" hidden></span>
+      </button>
+      <div id="ktHomeInstallInviteHost"></div>
       <nav class="kt-tavern-nav" aria-label="卓上戦のメニュー">
-        <button type="button" class="kt-tavern-plaque kt-tavern-plaque-main" data-tavern-mode="practice" aria-controls="ktTavernCpu" aria-expanded="false"><span class="kt-tavern-live-label">CPU練習</span></button>
+        <div class="kt-home-resume">
+          <button type="button" id="ktHomeResume" hidden>対戦を再開</button>
+          <p id="ktHomeResumeStatus" role="status"></p>
+        </div>
+        <button type="button" class="kt-tavern-plaque kt-tavern-plaque-main" data-tavern-mode="online" aria-controls="ktTavernOnline" aria-expanded="false"><span class="kt-tavern-live-label">オンライン対戦</span></button>
+        <button type="button" class="kt-tavern-plaque" data-tavern-mode="rated" aria-controls="ktTavernCpu" aria-expanded="false"><span class="kt-tavern-live-label">CPU対戦</span></button>
+        <button type="button" class="kt-tavern-plaque" data-tavern-mode="practice" aria-controls="ktTavernCpu" aria-expanded="false"><span class="kt-tavern-live-label">練習</span><span class="kt-practice-beginner-mark" aria-hidden="true" hidden>🔰</span></button>
+        <button type="button" id="ktShopOpen" title="ショップ" class="kt-title-shop kt-button" aria-haspopup="dialog" aria-controls="ktShopHub">ショップ</button>
         <div class="kt-tavern-nav-pair">
           <a href="tarot-kingdom-table-rules.html" class="kt-tavern-plaque"><span class="kt-tavern-live-label">ルール</span></a>
           <button id="ktTavernSettings" type="button" class="kt-tavern-plaque" aria-haspopup="dialog" aria-controls="ktSettingsDialog"><span class="kt-tavern-live-label">設定</span></button>
         </div>
       </nav>
-      <p class="kt-troy-return"><a href="/index.html#games">ゲーム一覧に戻る</a></p>
     </div>
+    <aside class="kt-raid-entry" id="ktRaidEntry" hidden>
+      <button type="button" id="ktRaidOpen" aria-haspopup="dialog" aria-controls="ktRaidDialog">
+        <small data-kt-guest-en="ROYAL PROCLAMATION">王国からの緊急布告</small>
+        <strong data-kt-guest-en="Kraken Raid">クラーケン襲来</strong>
+        <span id="ktRaidEntryCaller" class="kt-raid-entry-caller" hidden></span>
+      </button>
+    </aside>
     <div class="kt-tavern-console">
       <div class="nv-companion-title nv-practice"><h2 class="kt-tavern-live-label">練習</h2></div>
       <header class="nv-page-head" aria-hidden="true"><img class="nv-page-helm" src="assets/tarot-kingdom-table/nassau-preview/tavern-helm.webp" alt="" decoding="async"><p id="ktPageTitle" class="nv-page-title"></p></header>
@@ -46,7 +119,14 @@
       <h2 id="ktCpuMode" tabindex="-1">CPU対戦</h2>
       <div class="kt-mode-actions">
         <button type="button" id="ktStart" data-tavern-practice class="kt-button kt-button-main">練習を始める</button>
+        <button type="button" id="ktKrakenStart" class="kt-button" hidden>伝説戦：クラーケン（試作）</button>
+        <button type="button" id="ktRatedCpu" data-tavern-rated class="kt-button kt-cpu-start">レート戦で遊ぶ</button>
       </div>
+      <button type="button" class="kt-captain-link" data-captain-editor aria-haspopup="dialog" aria-controls="ktCaptainProfile" hidden>名前と無料アバターを設定</button>
+      <p id="ktRatedCpuStatus" class="kt-mode-caption" data-tavern-rated role="status" aria-live="polite"></p>
+      <p class="kt-mode-caption" data-tavern-rated data-kt-guest-en="Rated matches count toward your record.">レート戦は成績が記録されます。</p>
+      <p class="kt-mode-caption" data-tavern-practice data-kt-guest-en="Practice uses only Minor Arcana.">練習は小アルカナだけで遊べます。</p>
+      <p class="kt-mode-caption" data-tavern-rated data-kt-guest-en="Major Arcana are added from rating 1100.">大アルカナはレート1100から登場します。</p>
       <p class="kt-mode-caption" data-tavern-practice><a id="ktTutorial" href="tarot-kingdom-tutorial.html">チュートリアル</a></p>
       <details class="kt-mode-options" data-tavern-practice>
         <summary>練習オプション</summary>
@@ -57,14 +137,123 @@
         <p class="kt-rating-help">試作中のため、この画面を閉じると1000に戻ります。</p>
       </section>
     </section>
-
+      <section id="ktTavernOnline" class="kt-mode-panel kt-online-panel" hidden aria-labelledby="ktOnlineMode">
+      <div class="kt-mode-heading">
+        <h2 id="ktOnlineMode" tabindex="-1">オンライン対戦</h2>
+      </div>
+      <label class="kt-online-name">対戦名 <input id="ktNickname" maxlength="16" placeholder="旅人" autocomplete="nickname"></label>
+      <button type="button" class="kt-captain-link" data-captain-editor aria-haspopup="dialog" aria-controls="ktCaptainProfile" hidden>名前と無料アバターを設定</button>
+      <fieldset class="kt-room-rule">
+        <legend data-kt-guest-en="Rules for your room">作る部屋のルール</legend>
+        <label><input type="radio" name="ktDeckRule" value="full" checked><span data-kt-guest-en="Standard">通常</span></label>
+        <label><input type="radio" name="ktDeckRule" value="auto"><span data-kt-guest-en="Apprentice">見習い</span></label>
+      </fieldset>
+      <button type="button" id="ktCreateRoom" class="kt-button kt-button-main">部屋を作る</button>
+      <div class="kt-invited" data-kt-guest-en="Join with an invitation">招待で入る</div>
+      <div class="kt-join"><input id="ktJoinCode" type="text" inputmode="numeric" maxlength="6" placeholder="6桁の部屋コード" aria-label="部屋コード"><button type="button" id="ktJoinRoom" class="kt-button">参加する</button></div>
+      <p id="ktOnlineStatus" role="status" aria-live="polite"></p>
+      <button id="ktResume" class="kt-button" hidden>参加中の部屋に戻る</button>
+      <div id="ktLobby" hidden><div class="nv-companion-title nv-waiting"><h2 id="ktWaitingTitle" class="kt-tavern-live-label">待機部屋</h2></div><button id="nvRoomBack" type="button" class="nv-plate-back" aria-label="待機部屋から退出"></button>
+        <div class="kt-lobby-heading">
+          <h3>ルームコード <strong id="ktRoomCode"></strong></h3>
+          <p id="ktRoomCapacity" role="status"></p>
+          <p id="ktRoomRulesSummary"></p>
+        </div>
+        <h3 class="kt-crew-label" data-kt-guest-en="Crew roster">乗組員名簿</h3>
+        <ul id="ktRoomMembers"></ul>
+        <button id="ktCopyRoom" class="kt-button">招待URLをコピー</button>
+        <label id="ktFillCpuChoice" class="kt-check"><input id="ktFillCpu" type="checkbox"><span>空席をCPUで埋める</span></label>
+        <button id="ktRoomStart" class="kt-button kt-button-main">対戦を開始</button>
+        <button id="ktRoomLeave" class="kt-button">部屋を退出</button>
+      </div>
+      <p class="kt-mode-caption" data-kt-guest-en="Share an invite link or room code to play with friends.">招待リンクか部屋コードを友人と共有して対戦。</p>
+    </section>
     </div>
   </section>
 
+  <dialog id="ktHomeInstallHelp" class="kt-home-install-help" aria-labelledby="ktHomeInstallTitle" aria-describedby="ktHomeInstallSteps">
+    <h2 id="ktHomeInstallTitle" tabindex="-1" autofocus>ホーム画面に追加</h2>
+    <p id="ktHomeInstallSteps"></p>
+    <ol id="ktHomeInstallRouteSteps" hidden></ol>
+    <p id="ktHomeInstallAfter" hidden></p>
+    <p id="ktHomeInstallFallback" hidden></p>
+    <label id="ktHomeInstallLinkWrap" hidden><span>ゲームのURL</span><input id="ktHomeInstallLink" type="url" readonly></label>
+    <p id="ktHomeInstallStatus" role="status" hidden></p>
+    <div class="kt-home-install-actions">
+      <button type="button" id="ktHomeInstallCopy" hidden>URLをコピー</button>
+      <form method="dialog"><button type="submit">閉じる</button></form>
+    </div>
+  </dialog>
+
+  <dialog id="ktRaidDepart" class="kt-raid-depart" aria-labelledby="ktRaidDepartTitle">
+    <h2 id="ktRaidDepartTitle">ランタンの火が消えた</h2>
+    <p id="ktRaidDepartCopy"></p>
+    <form method="dialog"><button type="submit" id="ktRaidDepartExit" class="kt-button">港へ戻る</button></form>
+  </dialog>
+  <dialog id="ktRaidDialog" class="kt-raid-dialog" aria-labelledby="ktRaidTitle">
+    <div class="kt-raid-crest" aria-hidden="true"></div>
+    <header class="kt-raid-hero">
+      <div class="kt-raid-warrant">
+        <div class="kt-raid-warrant-text">
+          <p class="kt-raid-issued" data-kt-guest-en="ROYAL PROCLAMATION">王国からの緊急布告</p>
+          <p class="kt-raid-wanted" lang="en">WANTED</p>
+          <h2 id="ktRaidTitle" data-kt-guest-en="Kraken">クラーケン</h2>
+          <span id="ktRaidLevel" class="kt-raid-warrant-level"></span>
+        </div>
+      </div>
+      <div class="kt-raid-royal">
+        <img src="assets/tarot-kingdom-table/voyage-ui-v1/king-portrait.webp" alt="" loading="lazy" decoding="async">
+        <div><p class="kt-raid-speaker" data-kt-guest-en="A WORD FROM THE KING">王様からの異例の呼びかけ</p>
+        <p class="kt-raid-appeal" data-kt-guest-en="Pirates, I never thought I’d say this. The kingdom needs your help.">「海賊ども。こんなことを頼む日が来るとはな。どうか、そなたらの力を貸してくれ。」</p></div>
+      </div>
+    </header>
+    <div class="kt-raid-body">
+      <p id="ktRaidCaller" class="kt-raid-caller" hidden></p>
+      <p id="ktRaidStatus" role="status"></p>
+      <meter id="ktRaidMeter" min="0" max="3000" value="3000" aria-label="クラーケンの残りHP"></meter>
+      <p id="ktRaidOwn"></p>
+      <div class="kt-raid-loss">
+        <strong data-kt-guest-en="When you lose">敗北条件</strong>
+        <p data-kt-guest-en="If the Kraken reaches the ship, everyone loses. If your lantern runs out, only you are out.">クラーケンが船に到達すると全員敗北。ランタンの油が尽きたら自分だけ敗北。</p>
+      </div>
+      <div class="kt-raid-actions">
+        <button type="button" id="ktRaidSail" class="kt-button kt-button-main" disabled>ひとりで出航</button>
+        <button type="button" id="ktRaidCoop" class="kt-button" disabled>仲間を招待</button>
+      </div>
+      <a id="ktRaidGuideLink" class="kt-raid-guide-link" href="/tarot-kingdom-raid-guide.html" data-kt-guest-en="Detailed raid guide">レイド戦の詳しい遊び方</a>
+      <section class="kt-raid-board"><h3 data-kt-guest-en="Damage leaderboard">ダメージランキング</h3><ol id="ktRaidRanks"></ol></section>
+      <form method="dialog"><button class="kt-button kt-raid-return" data-kt-guest-en="Return to tavern">酒場へ戻る</button></form>
+    </div>
+  </dialog>
+  <div id="ktRaidScene" class="kt-raid-scene" aria-hidden="true" hidden>
+    <div class="kt-raid-offshore">
+      <span class="kt-raid-roller" aria-hidden="true"></span><span class="kt-raid-whirlpool" aria-hidden="true"><img alt="" decoding="async" data-raid-water-src="assets/tarot-kingdom-table/kraken-raid-v1/event-whirlpool.webp"></span>
+      <div id="ktRaidCreature" class="kt-raid-creature">
+        <div class="kt-raid-mantle"><img alt="" decoding="async"><span class="kt-raid-eyelid"></span><span class="kt-raid-resting-eyes"></span></div>
+      </div>
+      <div id="ktRaidEventLights" class="kt-raid-event-lights" hidden></div>
+      <div class="kt-raid-gold-ripple"><i></i><i></i><i></i></div>
+      <span class="kt-raid-current-hint"></span><div class="kt-raid-warning-bell"></div><div class="kt-raid-calm-water"></div>
+      <div class="kt-raid-pressure"><i></i><i></i><i></i></div>
+      <div class="kt-jpc-wake"></div>
+      <div class="kt-raid-star-treasure"><i></i><i></i><b></b><span></span></div>
+      <div id="ktRaidBarrel" class="kt-raid-barrel" hidden><span><img alt="" decoding="async" data-raid-water-src="assets/tarot-kingdom-table/kraken-raid-v1/drift-barrel.webp"></span></div>
+      <div class="kt-raid-wave-cover" aria-hidden="true"><div><img alt="" decoding="async" data-raid-water-src="assets/tarot-kingdom-table/kraken-raid-v1/event-wave.webp"></div></div>
+    </div>
+    <div class="kt-raid-deck" aria-hidden="true"><span></span></div>
+  </div>
+  <div class="kt-raid-wave-front" aria-hidden="true"><div><img alt="" decoding="async" data-raid-water-src="assets/tarot-kingdom-table/kraken-raid-v1/event-wave.webp"></div></div>
   <section id="ktTable" class="kt-table" hidden>
+    <section id="ktCpuCardCoach" class="kt-cpu-card-coach" hidden>
+        <span class="kt-guide-firefly" aria-hidden="true"></span>
+        <div class="kt-cpu-card-coach-copy">
+          <p id="ktCpuCardText" role="status" aria-live="polite" aria-atomic="true"></p>
+          <button type="button" id="ktCpuCardDismiss" aria-describedby="ktCpuCardText">タップで再開</button>
+        </div>
+    </section>
     <header class="kt-bar">
       <div class="kt-bar-status">
-        <span id="ktRound" class="kt-bar-item kt-bar-round"></span>
+        <span id="ktKrakenTitle" hidden>伝説戦：クラーケン</span><span id="ktRound" class="kt-bar-item kt-bar-round"></span>
         <span id="ktDeck" class="kt-bar-item kt-bar-deck" role="img"></span>
       </div>
       <div id="ktTutorialHeader" class="kt-tutorial-header" hidden>
@@ -72,8 +261,31 @@
         <button id="ktTutorialRestart" type="button" class="kt-bar-link">やり直す</button>
         <button id="ktTutorialExit" type="button" class="kt-bar-link">章一覧</button>
       </div>
-      <button type="button" id="ktSettings" class="kt-bar-link kt-settings-button" aria-haspopup="dialog" aria-label="対戦設定">設定</button>
+      <button type="button" id="ktSettings" class="kt-settings-helm" aria-haspopup="dialog" aria-controls="ktSettingsDialog" aria-label="対戦設定" title="対戦設定">
+        <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="ktHelmWood" x2=".6" y2="1" gradientUnits="objectBoundingBox">
+              <stop stop-color="#deb476"/>
+              <stop offset=".55" stop-color="#9b6338"/>
+              <stop offset="1" stop-color="#60402b"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke-linecap="round">
+            <path d="M20 3v34M3 20h34M8 8l24 24M8 32 32 8" stroke="#291910" stroke-width="5"/>
+            <path d="M20 3v34M3 20h34M8 8l24 24M8 32 32 8" stroke="#dabb82" stroke-width="2.5"/>
+            <circle cx="20" cy="20" r="12.4" stroke="#291910" stroke-width="6"/>
+            <circle cx="20" cy="20" r="12.4" stroke="url(#ktHelmWood)" stroke-width="4"/>
+            <circle cx="20" cy="20" r="13.5" stroke="#efca8c" stroke-width="1.1"/>
+          </g>
+          <circle cx="20" cy="20" r="4.5" fill="#ae824f" stroke="#301c0f" stroke-width="1.6"/>
+          <circle cx="20" cy="20" r="1.8" fill="#f7dca4"/>
+        </svg>
+      </button>
     </header>
+    <aside id="ktRaidHud" class="kt-raid-hud" hidden><strong id="ktRaidHudCopy"></strong>
+      <meter id="ktRaidHudMeter" min="0" max="3000" value="3000" aria-label="クラーケンの残りHP"></meter>
+      <img id="ktRaidHudShip" alt="" hidden>
+    </aside>
     <p id="ktOnlinePlayStatus" class="kt-online-play-status" role="status" hidden></p>
     <div id="ktFelt" class="kt-felt">
       <div id="ktSeatTop" class="kt-seat kt-seat-top" hidden></div>
@@ -84,10 +296,20 @@
           <p id="ktFieldOwner" class="kt-field-owner"></p>
         </div>
         <div class="kt-rule-stage">
+          <span id="ktRaidClock" class="kt-raid-clock" role="meter" aria-label="クラーケンまでの距離" aria-live="off" aria-valuemin="0" aria-valuemax="480" hidden>
+            <span class="kt-raid-range-rail" aria-hidden="true"><i></i></span><span id="ktRaidDistance" aria-hidden="true"></span>
+          </span>
+          <div id="ktRaidRearProps" class="kt-raid-rear-props" aria-hidden="true"></div>
           <div id="ktFieldCards" class="kt-field-cards"></div>
           <div id="ktRuleProps" class="kt-rule-props" aria-hidden="true"></div>
+          <div class="kt-field-notes">
+            <p id="ktFieldConditions" class="kt-field-conditions" hidden></p>
+            <div id="ktRaidJP" class="kt-raid-jp" hidden><span id="ktRaidJPLabel"></span><b id="ktRaidJPAmount"></b></div><span id="ktRaidJPStatus" class="kt-raid-hint-speech" role="status"></span>
+            <p id="ktRaidPot" class="kt-raid-pot" hidden></p><p id="ktRaidSurge" class="kt-raid-surge" role="status" hidden><span id="ktRaidCueAction"></span><span id="ktRaidCueJackpot" hidden></span></p><span id="ktRaidHintSpeech" class="kt-raid-hint-speech" role="status"></span>
+          </div>
         </div>
       </div>
+      <aside id="ktRoleLadder" class="kt-role-ladder" aria-label="5枚役、強い順" hidden><ol role="list"></ol></aside>
       <div id="ktChoiceFocus" class="kt-choice-focus" hidden></div>
     </div>
     <div class="kt-navigation">
@@ -95,38 +317,81 @@
       <p id="ktFieldState" class="kt-field-state" aria-label="場の状態" hidden></p>
     </div>
     <div id="ktLocalPlayer">
-      <div class="kt-suit-guide" role="img" aria-label="&#21516;&#12376;&#25968;&#23383;&#12398;&#21453;&#30330;&#65306;&#28779;&#12392;&#27700;&#12289;&#39080;&#12392;&#22320;"><span class="kt-suit-pair"><span class="kt-suit-badge" data-suit="wand"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 10h7l1-2h3l3 1 5-1 1 3-4 2h-6l-2 2-1 3-2 4H4l-1-2 2-4 2-3H3z"/><path d="M12 13v2h2l1-2" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span><span class="kt-suit-arrow">&#8596;</span><span class="kt-suit-badge" data-suit="cup"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 4h16L19 9a7 7 0 0 1-6 6v4h4v2H7v-2h4v-4a7 7 0 0 1-6-6z"/></svg></span></span><span class="kt-suit-pair"><span class="kt-suit-badge" data-suit="sword"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 3h2v4L12 17l-2-2L20 5zM7 13l6 6-1.5 1.5-2-2L5 23l-2-2 4.5-4.5-2-2z"/></svg></span><span class="kt-suit-arrow">&#8596;</span><span class="kt-suit-badge" data-suit="coin"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 5l4.1 12.6L5.4 9.8h13.2L7.9 17.6z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></span></span></div>
+      <div class="kt-suit-guide-anchor"><div class="kt-suit-guide" role="img" aria-label="&#21516;&#12376;&#25968;&#23383;&#12398;&#21453;&#30330;&#65306;&#28779;&#12392;&#27700;&#12289;&#39080;&#12392;&#22320;"><span class="kt-suit-pair"><span class="kt-suit-badge" data-suit="wand"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 10h7l1-2h3l3 1 5-1 1 3-4 2h-6l-2 2-1 3-2 4H4l-1-2 2-4 2-3H3z"/><path d="M12 13v2h2l1-2" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span><span class="kt-suit-arrow">&#8596;</span><span class="kt-suit-badge" data-suit="cup"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 4h16L19 9a7 7 0 0 1-6 6v4h4v2H7v-2h4v-4a7 7 0 0 1-6-6z"/></svg></span></span><span class="kt-suit-pair"><span class="kt-suit-badge" data-suit="sword"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 3h2v4L12 17l-2-2L20 5zM7 13l6 6-1.5 1.5-2-2L5 23l-2-2 4.5-4.5-2-2z"/></svg></span><span class="kt-suit-arrow">&#8596;</span><span class="kt-suit-badge" data-suit="coin"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 5l4.1 12.6L5.4 9.8h13.2L7.9 17.6z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></span></span></div>
+      </div>
       <div id="ktMe" class="kt-me"></div>
+      <span id="ktRaidOil" class="kt-raid-oil" role="img" hidden>
+        <span class="kt-raid-lantern" aria-hidden="true">
+          <img alt="" decoding="async" data-src="/assets/tarot-kingdom-table/kraken-raid-v1/captain-lantern.webp">
+          <span class="kt-raid-lantern-glass"></span>
+          <span class="kt-raid-oil-reservoir"><i class="kt-raid-oil-fill"></i></span>
+          <span class="kt-raid-oil-flame"></span>
+        </span>
+        <span id="ktRaidOilNumber" class="kt-raid-oil-number" aria-hidden="true"></span>
+      </span>
       <span id="ktOwnTurnGauge" class="kt-own-turn-gauge" aria-hidden="true" hidden><span class="kt-own-turn-fill"></span></span>
       <div id="ktAvatarSeat" hidden aria-hidden="true"><div class="kt-avatar-art"></div></div>
     </div>
     <div class="kt-hand-header">
       <span id="ktHandStatus" class="kt-hand-count-sr">手札 <strong id="ktHandCount"></strong></span>
       <span id="ktSelection" role="status" aria-live="polite"></span>
-      <button type="button" id="ktGrave" class="kt-grave-button" aria-haspopup="dialog" aria-controls="ktGraveDialog">墓地・除外</button>
+      <button type="button" id="ktGrave" class="kt-grave-button" aria-label="墓地" title="墓地" aria-haspopup="dialog" aria-controls="ktGraveDialog">
+        <span id="ktJudgementCandle" class="kt-judgement-candle" aria-hidden="true"><i class="kt-candle-halo"></i><i class="kt-candle-wax"></i><i class="kt-candle-wick"></i><i class="kt-candle-flame"></i></span>
+        <svg viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+          <path d="M6 35Q10 31 15 32L33 32L39 35M10 38H35" fill="none" stroke="#8e623a" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M12.5 33V18A9.5 9.5 0 0 1 31.5 18V33Z" fill="#3c2b22" stroke="#c7a477" stroke-width="1.3"/>
+          <path d="M15.2 30.5V18.2A6.8 6.8 0 0 1 28.8 18.2V30.5Z" fill="none" stroke="#816243" stroke-width=".9"/>
+          <path d="M22 16.8V26.6M18.5 20.1H25.5M12 34H32" fill="none" stroke="#e0be88" stroke-width="1.45" stroke-linecap="round"/>
+          <path d="M10 30L8 27M33 30l2-4M34 32l3-2" fill="none" stroke="#976b45" stroke-width=".9" stroke-linecap="round"/>
+        </svg>
+      </button>
     </div>
     <div id="ktHand" class="kt-hand" aria-label="あなたの手札" aria-describedby="ktHandStatus ktSelection"></div>
+    <span id="ktSelfSkipNotice" class="kt-hand-count-sr" role="status" aria-live="polite" aria-atomic="true"></span>
+    <div id="ktActions" class="kt-actions">
+      <button type="button" id="ktDraw" aria-describedby="ktMessage" class="kt-table-action" hidden disabled>1枚引く</button>
+      <button type="button" id="ktPass" aria-describedby="ktMessage" class="kt-table-action">パス</button>
+      <button type="button" id="ktPlay" aria-describedby="ktMessage" class="kt-table-action kt-table-action-primary">出す</button>
+    </div>
+    <div id="ktArrangeActions" class="kt-actions" hidden>
+      <button type="button" id="ktMoveLeft" class="kt-arrange-action">← 左へ</button>
+      <button type="button" id="ktSortHand" class="kt-arrange-action">数字順</button>
+      <button type="button" id="ktMoveRight" class="kt-arrange-action">右へ →</button>
+      <button type="button" id="ktArrangeDone" class="kt-arrange-action">完了</button>
+    </div>
     <div class="kt-message-wrap">
       <p id="ktMessage" class="kt-message" role="status" aria-live="polite"></p>
       <button type="button" id="ktMessageMore" class="kt-message-more" aria-label="説明の全文を表示" aria-haspopup="dialog" aria-controls="ktMessageDialog" hidden>…</button>
       <section id="ktTutorialCoach" class="kt-tutorial-coach" aria-label="チュートリアルの案内" hidden>
+        <span class="kt-guide-firefly kt-voyage-reading-light" aria-hidden="true"></span>
         <p id="ktTutorialText" tabindex="0" role="status" aria-live="polite"></p>
         <button id="ktTutorialDetail" type="button" class="kt-button kt-tutorial-detail" aria-label="説明の詳細を見る" aria-haspopup="dialog" aria-controls="ktTutorialDetailDialog" hidden>?</button>
+        <button type="button" id="ktVoyageCallHelp" class="kt-button" aria-pressed="false" hidden>4枚のヒント</button>
         <button id="ktTutorialNext" type="button" class="kt-button kt-button-main" hidden>次へ</button>
       </section>
     </div>
-    <div id="ktActions" class="kt-actions">
-      <button type="button" id="ktDraw" class="kt-button kt-button-draw">1枚引く</button>
-      <button type="button" id="ktPass" aria-describedby="ktMessage" class="kt-button kt-button-pass">パス</button>
-      <button type="button" id="ktPlay" aria-describedby="ktMessage" class="kt-button kt-button-main kt-button-play">出す</button>
-    </div>
-    <div id="ktArrangeActions" class="kt-actions" hidden>
-      <button type="button" id="ktMoveLeft" class="kt-button">← 左へ</button>
-      <button type="button" id="ktSortHand" class="kt-button">数字順</button>
-      <button type="button" id="ktMoveRight" class="kt-button">右へ →</button>
-      <button type="button" id="ktArrangeDone" class="kt-button">完了</button>
-    </div>
   </section>
+
+  <div id="ktJackpotCinema" class="kt-jpc" hidden aria-hidden="true">
+    <div class="kt-jpc-scene"><img data-jp="sea" alt=""><img data-jp="unchained" alt=""><img data-jp="water" alt=""><div class="kt-jpc-dark"></div></div>
+    <div class="kt-jpc-openers">
+      <p data-jp="round" class="kt-jpc-kicker"></p>
+      <strong class="kt-jpc-logotype" lang="en">JACKPOT</strong>
+      <p data-jp="rule" class="kt-jpc-rule"></p>
+    </div>
+    <div class="kt-jpc-finale">
+      <div class="kt-jpc-crest"><img data-jp="flag" alt="" hidden></div>
+      <div class="kt-jpc-hoard">
+        <img data-jp="closed" alt=""><img data-jp="open" alt="">
+        <div class="kt-jpc-glow"></div>
+        <div class="kt-jpc-coins"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="kt-jpc-receipt">
+        <p data-jp="claim" class="kt-jpc-kicker"></p><strong data-jp="name"></strong>
+        <p class="kt-jpc-winnings"><b data-jp="amount"></b><span data-jp="unit"></span></p>
+      </div>
+    </div>
+  </div>
 
   <div id="ktDialog" class="kt-dialog" role="dialog" aria-modal="true" aria-labelledby="ktDialogTitle" hidden>
     <div class="kt-dialog-box">
@@ -139,8 +404,8 @@
   <div id="ktGraveDialog" class="kt-dialog kt-grave-dialog" role="dialog" aria-modal="true" aria-labelledby="ktGraveTitle" hidden>
     <div class="kt-dialog-box">
       <div class="kt-grave-heading">
-        <h2 id="ktGraveTitle">墓地・除外</h2>
-        <button type="button" id="ktGraveClose" class="kt-button" aria-label="墓地・除外を閉じる">閉じる</button>
+        <h2 id="ktGraveTitle">墓地</h2>
+        <button type="button" id="ktGraveClose" class="kt-button" aria-label="墓地を閉じる">閉じる</button>
       </div>
       <p>小札は出した人の墓地へ、大札は除外へ移ります。札を押すと大きく見られます。</p>
       <div id="ktGraveBody"></div>
@@ -149,6 +414,8 @@
 
   <button type="button" id="ktZoom" class="kt-zoom" aria-label="札を閉じる" hidden></button>
 </main>
+<div id="ktKrakenDarkness" aria-hidden="true"></div>
+<div id="ktSantaDarkness" aria-hidden="true"></div>
 <dialog id="ktTutorialDetailDialog" class="kt-settings kt-tutorial-detail-dialog" aria-labelledby="ktTutorialDetailTitle">
   <form method="dialog">
     <header><h2 id="ktTutorialDetailTitle">詳しい説明</h2><button type="submit" class="kt-button">閉じる</button></header>
@@ -168,38 +435,257 @@
 <dialog id="ktSettingsDialog" class="kt-settings" aria-labelledby="ktSettingsTitle">
   <form method="dialog">
     <header class="nv-companion-title nv-settings"><h2 id="ktSettingsTitle" class="kt-tavern-live-label">設定</h2><button class="nv-plate-back" value="close" aria-label="設定を閉じる"></button></header>
-    <label class="kt-settings-option"><span><strong>効果音</strong></span><input id="nvSoundSetting" type="checkbox" role="switch"></label>
-    <label class="kt-settings-option"><span><strong>BGM</strong></span><input id="ktMusicSetting" type="checkbox" role="switch" checked></label><label class="kt-settings-option"><span><strong>歓声</strong></span><input id="ktCheerSetting" type="checkbox" role="switch" checked></label><label class="kt-settings-option">
-      <span><strong>出せる札のヒント</strong><small>5枚役やコールに使える札にも金枠を付けます。設定はこの端末に保存されます。</small></span>
+    <nav class="kt-settings-match" aria-label="対戦操作">
+      <button type="button" id="ktExitCpu" class="kt-bar-link kt-session-exit" hidden>CPU戦を終了</button>
+      <a class="kt-bar-link" href="tarot-kingdom-table-rules.html" target="_blank" rel="noopener">ルール</a>
+      <button type="button" id="ktArrange" class="kt-bar-link" hidden aria-pressed="false" aria-controls="ktArrangeActions">並べ替え</button>
+    </nav>
+    <label class="kt-settings-option"><span><strong>効果音</strong></span><input id="nvSoundSetting" type="checkbox" role="switch"></label><label class="kt-settings-option"><span><strong>BGM</strong></span><input id="nvMusicSetting" type="checkbox" role="switch"></label><label class="kt-settings-option"><span><strong>歓声</strong></span><input id="ktCheerSetting" type="checkbox" role="switch" checked></label><label class="kt-settings-option">
+      <span><strong>出せる札のヒント</strong><small>手札だけで作る5枚役にも、中央の札を奪って作る5枚役にも、使える札に金枠が付きます。設定はこの端末に保存されます。</small></span>
       <input id="ktTurnHints" type="checkbox" role="switch">
     </label>
     <label class="kt-settings-option"><span><strong>言語</strong></span><select id="ktTableLanguage"><option value="auto">自動</option><option value="ja">日本語</option><option value="en">English</option></select></label>
-
-    <nav class="kt-settings-match" aria-label="対戦メニュー">
-      <a class="kt-bar-link" href="tarot-kingdom-table-rules.html" target="_blank" rel="noopener">ルール</a>
-      <button type="button" id="ktArrange" class="kt-bar-link" aria-pressed="false" aria-controls="ktArrangeActions" hidden>並べ替え</button>
-      <button type="button" id="ktExitCpu" class="kt-bar-link kt-session-exit" hidden>練習を終了</button>
-    </nav>
-
+    <section class="kt-settings-account" aria-labelledby="ktSettingsAccountTitle">
+      <h3 id="ktSettingsAccountTitle">対戦の記録とアバター</h3>
+      <div class="kt-settings-rating"><strong>レート</strong><p id="ktAccount" role="status"></p></div>
+      <div class="kt-settings-account-actions">
+        <button type="button" id="ktRatingLeaderboardOpen" class="kt-bar-link kt-rating-board-entry" aria-haspopup="dialog" aria-controls="ktRatingLeaderboard">レートランキング</button>
+      <button type="button" id="ktRoleRecordsOpen" class="kt-bar-link kt-role-record-entry" aria-haspopup="dialog" aria-controls="ktRoleRecords">役の記録</button>
+      </div>
+      <div id="ktBrowserAccount" class="kt-transfer-entry" hidden>
+        <button type="button" id="ktTransferOpen" class="kt-bar-link" aria-haspopup="dialog" aria-controls="ktTransfer" data-kt-guest-en="Transfer to another browser">別のブラウザに引き継ぐ</button>
+      </div>
+      <details id="ktLegacyAccount" hidden>
+        <summary data-kt-guest-en="Use existing data">以前のデータを使う</summary>
+        <p data-kt-guest-en="Already played on a previous account? Open that account to use its records and items.">以前のアカウントの戦績や持ち物を使う場合はこちら。</p>
+        <a id="ktSignIn" class="kt-bar-link" href="/signin-with-chatgpt?return_to=%2Ftarot-kingdom-table.html" target="_top" data-kt-guest-en="Open previous account">以前のアカウントを開く</a>
+      </details>
+      <div id="ktTroyAuth" hidden>
+        <a id="ktLineSignIn" href="/auth/troy/start" target="_top" hidden>TROYのLINEでログイン</a>
+        <button type="submit" form="ktLineSwitch" id="ktLineSwitchButton" class="kt-button">LINE接続を終了</button>
+      </div>
+    </section>
     <p><a href="tarot-kingdom-audio-credits.html" target="_blank" rel="noopener">効果音クレジット</a></p>
   </form>
 </dialog>
-
-
-
+<dialog id="ktTransfer" class="kt-settings kt-transfer" aria-labelledby="ktTransferTitle">
+  <header>
+    <h2 id="ktTransferTitle" data-kt-guest-en="Transfer guest data">ゲストデータの引き継ぎ</h2>
+    <form method="dialog"><button class="kt-bar-link" data-kt-guest-en="Close">閉じる</button></form>
+  </header>
+  <section id="ktTransferChoices" class="kt-transfer-section">
+    <p data-kt-guest-en="Use the same record, points and items on another browser. Login is not required.">戦績・ポイント・持ち物を、別のブラウザでも使えます。ログインは不要です。</p>
+    <button type="button" id="ktTransferIssueOpen" class="kt-bar-link" data-kt-guest-en="Get a code on this browser">このブラウザでコードを発行</button>
+    <button type="button" id="ktTransferReceiveOpen" class="kt-bar-link" data-kt-guest-en="Enter a code from your other browser">別のブラウザのコードを入力</button>
+    <small data-kt-guest-en="Practice records and sound settings stay on each browser.">練習の記録や音の設定は、それぞれのブラウザに残ります。</small>
+  </section>
+  <section id="ktTransferIssuePane" class="kt-transfer-section" hidden>
+    <p data-kt-guest-en="On the new browser, open the game, then Settings → Transfer to another browser → Enter a code.">新しいブラウザでゲームを開き、設定の「別のブラウザに引き継ぐ」からコードを入力してください。</p>
+    <label for="ktTransferCode" data-kt-guest-en="One-time code">引き継ぎコード</label>
+    <input id="ktTransferCode" type="text" readonly autocomplete="off" spellcheck="false" dir="ltr">
+    <p id="ktTransferExpiry"></p>
+    <small data-kt-guest-en="Anyone with the code can open your data. Keep it to yourself.">コードを知っている人はあなたのデータを開けます。人には教えないでください。</small>
+    <button type="button" id="ktTransferCopy" class="kt-bar-link" data-kt-guest-en="Copy code">コードをコピー</button>
+    <button type="button" id="ktTransferCancelCode" class="kt-bar-link" data-kt-guest-en="Invalidate this code">コードを無効にする</button>
+  </section>
+  <form id="ktTransferReceivePane" class="kt-transfer-section" hidden>
+    <p data-kt-guest-en="Enter the code from your old browser. Your saved guest data will be shared by both browsers.">元のブラウザで発行したコードを入力してください。引き継ぎ後は、両方のブラウザで同じデータを使えます。</p>
+    <label for="ktTransferInput" data-kt-guest-en="Transfer code">引き継ぎコード</label>
+    <input id="ktTransferInput" type="text" maxlength="50" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" dir="ltr" required>
+    <small data-kt-guest-en="You can paste the code. It also works without hyphens.">貼り付けでも入力できます。ハイフンはなくても大丈夫です。</small>
+    <button type="submit" id="ktTransferReceive" class="kt-bar-link" data-kt-guest-en="Use this data">このデータを使う</button>
+  </form>
+  <button type="button" id="ktTransferBack" class="kt-bar-link" data-kt-guest-en="Back" hidden>戻る</button>
+  <p id="ktTransferStatus" role="status"></p>
+</dialog>
+<form id="ktLineSwitch" method="post" action="/auth/troy/switch" hidden></form>
+<dialog id="ktRatingLeaderboard" class="kt-settings" aria-labelledby="ktRatingLeaderboardTitle">
+  <header>
+    <h2 id="ktRatingLeaderboardTitle">レートランキング</h2>
+    <form method="dialog"><button class="kt-bar-link">閉じる</button></form>
+  </header>
+  <p class="kt-rating-board-guide">記録に残る過去最高レート順 · 上位100人</p>
+  <p id="ktRatingLeaderboardStatus" role="status"></p>
+  <a id="ktRatingLeaderboardLogin" href="/signin-with-chatgpt?return_to=%2Ftarot-kingdom-table.html%23settings" target="_top" hidden>ログイン</a>
+  <button id="ktRatingLeaderboardRetry" type="button" class="kt-bar-link" hidden>再試行</button>
+  <table class="kt-rating-board-table" id="ktRatingLeaderboardList" aria-label="過去最高レート 上位100人" hidden>
+    <thead><tr><th scope="col">順位</th><th scope="col">プレイヤー</th><th scope="col">過去最高</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</dialog>
+<dialog id="ktRatingProfile" class="kt-settings kt-rating-profile" aria-labelledby="ktRatingProfileTitle">
+  <header>
+    <h2 id="ktRatingProfileTitle"></h2>
+    <form method="dialog"><button type="submit" class="kt-bar-link kt-rating-profile-back" id="ktRatingProfileBack"></button></form>
+  </header>
+  <div class="kt-rating-profile-identity">
+    <div class="kt-rating-profile-avatar" id="ktRatingProfileAvatar"></div>
+    <strong class="kt-rating-profile-name" id="ktRatingProfileName"></strong>
+  </div>
+  <div class="kt-rating-profile-gear" id="ktRatingProfileGear"></div>
+  <dl class="kt-rating-profile-stats" id="ktRatingProfileStats"></dl>
+</dialog>
+<dialog id="ktRoleRecords" class="kt-settings kt-role-records" aria-labelledby="ktRoleRecordsTitle">
+  <header>
+    <h2 id="ktRoleRecordsTitle">役の記録</h2>
+    <form method="dialog"><button class="kt-bar-link" value="close">閉じる</button></form>
+  </header>
+  <div class="kt-role-record-tabs" role="group" aria-label="集計する対戦">
+    <button type="button" id="ktRoleRecordsMatch" class="kt-bar-link" aria-pressed="true">対戦</button>
+    <button type="button" id="ktRoleRecordsPractice" class="kt-bar-link" aria-pressed="false">練習</button>
+  </div>
+  <p class="kt-role-record-help">5枚役と特殊役を数えます。</p>
+  <p id="ktRoleRecordsStatus" class="kt-role-record-help" role="status"></p>
+  <a id="ktRoleRecordsLogin" href="/signin-with-chatgpt?return_to=%2Ftarot-kingdom-table.html" target="_top" hidden>ログイン</a>
+  <p id="ktRoleRecordsSummary" class="kt-role-record-summary"></p>
+  <table id="ktRoleRecordsTable" aria-label="役ごとの回数" hidden><tbody id="ktRoleRecordsList"></tbody></table>
+</dialog>
+<dialog id="ktCaptainProfile" class="kt-avatar-shop-dialog kt-captain-profile" aria-labelledby="ktCaptainTitle">
+  <form id="ktCaptainForm">
+    <header class="kt-avatar-shop-head">
+      <h2 id="ktCaptainTitle" tabindex="-1" autofocus>プロフィール設定</h2>
+      <button type="button" id="ktCaptainClose" class="kt-avatar-shop-close">閉じる</button>
+    </header>
+    <div class="kt-avatar-shop-panel">
+      <label class="kt-captain-name"><strong id="ktCaptainNameLabel">対戦で使う名前</strong>
+        <input id="ktCaptainName" maxlength="16" autocomplete="nickname" placeholder="旅人">
+      </label>
+      <fieldset id="ktCaptainCrew" class="kt-captain-crew" hidden>
+        <legend id="ktCaptainCrewLabel">最初のアバター（無料）</legend>
+        <p id="ktCaptainCrewNote">7人から1人選べます。無料で選べるのは一度だけ。</p>
+        <div id="ktCaptainOptions" class="kt-captain-options"></div>
+      </fieldset>
+      <p id="ktCaptainStatus" class="kt-captain-status" role="status" aria-live="polite"></p>
+      <div class="kt-captain-actions">
+        <button type="submit" id="ktCaptainSave" class="kt-avatar-shop-primary" disabled>保存</button>
+        <button type="button" id="ktCaptainLater" class="kt-avatar-shop-action">あとで</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+<dialog id="ktAvatarShop" class="kt-avatar-shop-dialog" aria-labelledby="ktAvatarShopTitle">
+  <header class="kt-avatar-shop-head">
+    <h2 id="ktAvatarShopTitle">アバターショップ</h2>
+    <button type="button" id="ktAvatarShopClose" class="kt-avatar-shop-close">閉じる</button>
+  </header>
+  <div id="ktAvatarShopPanel" class="kt-avatar-shop-panel"></div>
+  <p id="ktAvatarShopStatus" class="kt-avatar-shop-feedback" role="status"></p>
+</dialog>
 <dialog id="ktSeatNameDialog" class="kt-settings" aria-labelledby="ktSeatNameTitle">
   <form method="dialog">
     <header><h2 id="ktSeatNameTitle">プレイヤー名</h2><button type="submit" class="kt-button">閉じる</button></header>
     <p id="ktSeatNameText"></p>
   </form>
 </dialog>
-
 <dialog id="ktMessageDialog" class="kt-settings" aria-labelledby="ktMessageDialogTitle">
-  <form method="dialog">
-    <header><h2 id="ktMessageDialogTitle">説明</h2><button type="submit" class="kt-button">閉じる</button></header>
-    <p id="ktMessageFull"></p>
-  </form>
+  <header>
+    <h2 id="ktMessageDialogTitle">卓上戦の案内</h2>
+    <form method="dialog"><button class="kt-bar-link">閉じる</button></form>
+  </header>
+  <p id="ktMessageFull"></p>
 </dialog>
-<script type="module" src="js/kingdomTable/ui.js?v=canonical-props-v1-field-dealt-v1-no-stock-v1-grave-label-v1-suit-cycle-v1-table-cues-v4-suit-opposition-v1-field-pose-v1-stable-opponent-hand-v1-justice-han-v2-han-ledger-v1-finish-han-v1-final-card-v2-second-place-v2-invalid-hand-v2-full-locale-v1-auto-pass-v1-cheer-toggle-v1-choice-no-exit-v1-entry-lineup-v1-dealer-first-v1"></script>
+<dialog id="ktShopHub" class="kt-settings kt-shop-hub" aria-labelledby="ktShopHubTitle">
+  <div class="kt-shop-hub-content">
+    <svg class="kt-shop-a-art" viewBox="95 18 612 994" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs><image id="ktShopBoardPixels" href="assets/tarot-kingdom-table/shop-v1/concept-a-source.png" width="1448" height="1086"/></defs>
+      <use href="#ktShopBoardPixels"/>
+    </svg>
+    <h2 id="ktShopHubTitle"><span class="kt-shop-a-label">ショップ</span></h2>
+    <div class="kt-shop-hub-categories">
+      <button type="button" class="kt-shop-art-action kt-shop-a-crew" data-shop-destination="ktCrewRoom" aria-haspopup="dialog" aria-controls="ktCrewRoom">
+        <span class="kt-shop-a-label">アバター</span><svg class="kt-shop-a-plaque" viewBox="0 0 511 116" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <svg width="230" height="116" viewBox="150 633 230 116" preserveAspectRatio="none"><use href="#ktShopBoardPixels"/></svg>
+          <svg x="230" width="78" height="116" viewBox="270 633 105 116" preserveAspectRatio="none"><use href="#ktShopBoardPixels"/></svg>
+          <svg x="308" width="203" height="116" viewBox="458 633 203 116" preserveAspectRatio="none"><use href="#ktShopBoardPixels"/></svg>
+        </svg>
+      </button>
+      <button type="button" class="kt-shop-art-action kt-shop-a-ship" data-shop-destination="ktShipyardRoom" aria-haspopup="dialog" aria-controls="ktShipyardRoom">
+        <span class="kt-shop-a-label">船</span><svg class="kt-shop-a-plaque" viewBox="0 0 511 116" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <svg width="230" height="116" viewBox="150 633 230 116" preserveAspectRatio="none"><use href="#ktShopBoardPixels"/></svg>
+          <svg x="230" width="78" height="116" viewBox="270 633 105 116" preserveAspectRatio="none"><use href="#ktShopBoardPixels"/></svg>
+          <svg x="308" width="203" height="116" viewBox="458 633 203 116" preserveAspectRatio="none"><use href="#ktShopBoardPixels"/></svg>
+        </svg>
+      </button>
+      <button type="button" class="kt-shop-art-action kt-shop-a-back" data-shop-destination="ktCardBackRoom" aria-haspopup="dialog" aria-controls="ktCardBackRoom">
+        <span class="kt-shop-a-label">カード裏面</span><svg class="kt-shop-a-plaque" viewBox="0 0 511 116" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <svg width="230" height="116" viewBox="150 633 230 116" preserveAspectRatio="none"><use href="#ktShopBoardPixels"/></svg>
+          <svg x="230" width="78" height="116" viewBox="270 633 105 116" preserveAspectRatio="none"><use href="#ktShopBoardPixels"/></svg>
+          <svg x="308" width="203" height="116" viewBox="458 633 203 116" preserveAspectRatio="none"><use href="#ktShopBoardPixels"/></svg>
+        </svg>
+      </button>
+      <button type="button" class="kt-shop-art-action kt-shop-a-flag" data-shop-destination="ktFlagRoom" aria-haspopup="dialog" aria-controls="ktFlagRoom">
+        <span class="kt-shop-a-label">海賊旗</span><svg class="kt-shop-a-plaque" viewBox="0 0 511 116" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <svg width="230" height="116" viewBox="150 633 230 116" preserveAspectRatio="none"><use href="#ktShopBoardPixels"/></svg>
+          <svg x="230" width="78" height="116" viewBox="270 633 105 116" preserveAspectRatio="none"><use href="#ktShopBoardPixels"/></svg>
+          <svg x="308" width="203" height="116" viewBox="458 633 203 116" preserveAspectRatio="none"><use href="#ktShopBoardPixels"/></svg>
+        </svg>
+      </button>
+    </div>
+    <form method="dialog"><button id="ktShopHubClose" class="kt-shop-art-action"><span class="kt-shop-a-label">戻る</span><svg class="kt-shop-a-plaque" viewBox="0 0 511 116" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <svg width="230" height="116" viewBox="150 633 230 116" preserveAspectRatio="none"><use href="#ktShopBoardPixels"/></svg>
+          <svg x="230" width="78" height="116" viewBox="270 633 105 116" preserveAspectRatio="none"><use href="#ktShopBoardPixels"/></svg>
+          <svg x="308" width="203" height="116" viewBox="458 633 203 116" preserveAspectRatio="none"><use href="#ktShopBoardPixels"/></svg>
+        </svg></button></form>
+  </div>
+</dialog>
+<dialog id="ktCrewRoom" class="kt-shop-destination" aria-labelledby="ktCrewRoomTitle">
+  <h2 id="ktCrewRoomTitle" class="kt-shop-scene-title">仲間の酒場</h2>
+  <picture>
+    <source srcset="assets/tarot-kingdom-table/shop-v2/crew-scene-redhair-en.webp" media="not all" data-shop-en-source>
+    <img class="kt-shop-scene" src="assets/tarot-kingdom-table/shop-v2/crew-scene-redhair.webp" alt="" width="1330" height="1182" decoding="async">
+  </picture>
+  <p class="kt-stock-balance" data-shop-balance aria-live="polite"></p>
+  <div class="kt-shop-stock" data-shop-stock tabindex="0" aria-label="商品一覧"></div>
+  <footer class="kt-shop-destination-actions"><form method="dialog"><button data-shop-back autofocus class="kt-button">戻る</button></form></footer>
+  <button type="button" id="ktAvatarShopOpen" hidden tabindex="-1" aria-hidden="true"></button>
+  <a id="ktAvatarShopLogin" hidden tabindex="-1" aria-hidden="true"></a>
+</dialog>
+<dialog id="ktShipyardRoom" class="kt-shop-destination" aria-labelledby="ktShipyardRoomTitle">
+  <h2 id="ktShipyardRoomTitle" class="kt-shop-scene-title">造船所</h2>
+  <picture>
+    <source srcset="assets/tarot-kingdom-table/shop-v2/shipyard-scene-anime-en.webp" media="not all" data-shop-en-source>
+    <img class="kt-shop-scene" src="assets/tarot-kingdom-table/shop-v2/shipyard-scene-anime.webp" alt="" width="935" height="834" decoding="async">
+  </picture>
+  <p class="kt-stock-balance" data-shop-balance aria-live="polite"></p>
+  <div class="kt-shop-stock" data-shop-stock tabindex="0" aria-label="商品一覧"></div>
+  <footer class="kt-shop-destination-actions"><form method="dialog"><button data-shop-back autofocus class="kt-button">戻る</button></form></footer>
+  <button type="button" id="ktShipShopOpen" hidden tabindex="-1" aria-hidden="true"></button>
+</dialog>
+<dialog id="ktCardBackRoom" class="kt-shop-destination" aria-labelledby="ktCardBackRoomTitle">
+  <h2 id="ktCardBackRoomTitle" class="kt-shop-scene-title">カード裏面</h2>
+  <picture>
+    <source srcset="assets/tarot-kingdom-table/card-backs/workshop-en.webp" media="not all" data-shop-en-source>
+    <img class="kt-shop-scene" src="assets/tarot-kingdom-table/card-backs/workshop.webp" alt="" width="937" height="602" decoding="async">
+  </picture>
+  <p class="kt-stock-balance" data-shop-balance aria-live="polite"></p>
+  <div class="kt-shop-stock" data-shop-stock tabindex="0" aria-label="商品一覧"></div>
+  <footer class="kt-shop-destination-actions"><form method="dialog"><button data-shop-back autofocus class="kt-button">戻る</button></form></footer>
+</dialog>
+<dialog id="ktFlagRoom" class="kt-shop-destination" aria-labelledby="ktFlagRoomTitle">
+  <header class="kt-flag-room-head">
+    <p lang="en">THE FLAG LOCKER</p>
+    <h2 id="ktFlagRoomTitle">海賊旗</h2>
+    <div class="kt-flag-summary" data-flag-summary aria-live="polite"></div>
+    <small data-flag-note></small>
+  </header>
+  <div class="kt-shop-stock" tabindex="0" aria-labelledby="ktFlagRoomTitle"><div class="kt-stock-grid kt-flag-grid" data-flag-grid></div></div>
+  <footer class="kt-shop-destination-actions"><form method="dialog"><button data-shop-back autofocus class="kt-button">戻る</button></form></footer>
+</dialog>
+<dialog id="ktFlagItem" class="kt-shop-item" aria-labelledby="ktFlagDetailTitle">
+  <form method="dialog"><button class="kt-button" aria-label="閉じる">×</button></form>
+  <div data-flag-detail></div>
+</dialog>
+<dialog id="ktShopItem" class="kt-shop-item" aria-labelledby="ktShopItemTitle">
+  <form method="dialog"><button id="ktShopItemClose" class="kt-button" aria-label="閉じる">×</button></form>
+  <div id="ktShopItemBody"></div>
+  <p id="ktShopItemStatus" role="status" aria-live="polite"></p>
+</dialog>
+<dialog id="ktShipShop" class="kt-settings kt-ship-shop" aria-labelledby="ktShipShopTitle">
+  <form method="dialog"><header><h2 id="ktShipShopTitle">船ショップ</h2><button class="kt-button" data-close>閉じる</button></header></form>
+  <p data-note></p><div data-grid></div><p role="status" aria-live="polite"></p>
+</dialog>
+<script type="module" src="js/kingdomTable/ui.js?v=jp-moonwake-1"></script>
+<script type='module' src='js/kingdomTable/ratingLeaderboard.js?v=profile-gear-v2-hull-clearance-v1-ship-pass-gate-v1-fleet-foley-v1-final-dock-v1-christening-grog-v1-whole-hand-grips-v2-kraken-v1-pirate-code-v1-secret-flags-v1-davy-locker-v1-weigh-anchor-v1-against-tide-v1-clear-salvo-v1-mighty-clear-v1-crimson-reward-v1-secret-crimson-v1-public-troy-flag-v1-bundle-v160-christmas-prizes-v1-santa-secret-flag-v1-santa-painted-art-v1'></script>
+<script type="module" src="js/kingdomTable/guestTransfer.js?v=1-christening-grog-v1-pirate-code-v1-mighty-clear-v1-bundle-v160"></script>
 </body>
 </html>
