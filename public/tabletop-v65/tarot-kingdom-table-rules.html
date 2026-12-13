@@ -45,7 +45,7 @@
             <li>同数字の大札入りの組は、スートを問わず返せます。小札だけの組で、大札入りの同数字には返せません。ロックや8の制限、大札の専用条件は満たす必要があります。</li>
             <li>通常は数字が大きい方が強く、Aは小札で一番強い札です。Aは大札1・15とは別の数字です。通常時、小札Aの1枚場には同じスート色の大札16〜19で返せます（ソードA→16、カップA→17、ペンタクルA→18、ワンドA→19）。</li>
             <li>11バック中は数字が小さい方が強くなります。同数字の反発と、大札の優先は変わりません。</li>
-            <li>出せる札があってもパスできます。最後に出した人以外が全員パスすると場が流れ、最後に出した人が次の親になります。</li>
+            <li>出せる札があってもパスできます。手番を飛ばされた人もパス扱いです。誰かが札を出すと、それまでのパスがすべて解除されます。最後に出した人以外が全員パスすると場が流れ、その人が次の親になります。</li>
             <li>場に札があり、自分の手札が場札の枚数より少ないときは自動でパスします。同じ枚数なら自動パスしません。</li>
           </ul>
     </div>
@@ -174,7 +174,7 @@
           <p>大札流しは＋1翻。大札11「正義」で11バックを解除したときは「正義執行」で＋1翻、節制14で効果を解除したときは「清めの盃」で＋1翻です。</p>
           <p>同じ数字を3枚まとめて通常出しするたびに「スリーカード」で＋1翻。その3枚で上がる場合も付きます。5枚役・コールには付きません。</p>
           <p>負けた人の支払いは「残った手札の枚数 × 翻 × 10枚」。翻は上がった人の翻に、自分が残した小札Aの枚数を足します。親が負けると自分の支払いにさらに1翻を足します。持っているチップより多くは払いません。</p>
-          <p>4人なら4局、3人なら3局です。親が上がると親を続け、同じ局を繰り返します（連荘）。誰かのチップが0になるか、全局を終えると終了。連荘が続いても局数の2倍の回数で終わります。最後にチップが多い人が勝ちです。</p>
+          <p data-app-only data-en="In a regular match, each player takes a turn as dealer. If the dealer goes out, they stay on. If the final dealer goes out and is alone in first place after scoring, the match ends instead. Repeats have no limit. The match also ends when the dealer rotation is complete or someone runs out of chips. The player with the most chips wins.">通常戦では、全員に親が回ります。親が上がると同じ局を繰り返します（連荘）。ただし、最後の親が上がり、精算後に単独1位なら、連荘せずに対戦終了です。連荘に回数制限はありません。親が一巡したとき、または誰かのチップが0になったときも終了です。最後にチップが多い人が勝ちです。</p>
     </div>
     <footer class="nv-rule-sheet-foot">
       <a class="nv-rule-step" href="#opening" data-rule="opening" data-rule-step>‹ 初手が出せないとき</a>
@@ -235,6 +235,6 @@
       <span></span>
     </footer>
   </dialog>
-<script type="module" src="js/kingdomTable/rulesBook.js?v=doc-locale-v1"></script>
+<script type="module" src="js/kingdomTable/rulesBook.js?v=shared-v217-practice-rules"></script>
 </body>
 </html>

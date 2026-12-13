@@ -29,7 +29,7 @@ import { updateAcquisition, updateTurns } from './tableFeedback.js?v=1';
 import { sortByNumber, displayHand, moveCard, installHandDrag } from './handOrder.js?v=suit-cycle-v1';
 import { makePracticeLineup } from './practiceCpu.js?v=entry-lineup-v1';
 import { calculateRating, makeOpponents, RATING_RULES } from './rating.js';
-import * as tableHostAdapter from './localTable.js?v=table-host-v1-full-locale-v1';
+import * as tableHostAdapter from './localTable.js?v=table-host-v1-full-locale-v1-v217-practice-end';
 import { resolveTableHost } from './tableHost.js?v=table-host-v1';
 import { getAvatar, avatarImage, createLocalAvatar, fitOpponentFanWidth, avatarGripClip } from './avatarArt.js?v=roster-kraken-ink-v1';
 import { openingRoleName as ruleOpeningRoleName } from './roleRecordKey.js?v=piece-of-eight-v1';
@@ -1905,6 +1905,7 @@ function after() {
     }
     if (round.phase === 'over') {
         const result = settleRound(match);
+        if (!tutorial) tableHostAdapter.finishPracticeLastDealer(match, result);
         if (ratingPreview && match.over && !match.ratingResult) {
             match.ratingResult = calculateRating({ playerRating: match.startRating, opponentRatings: match.opponentRatings,
                 playerChips: match.chips[ME], opponentChips: match.chips.slice(1) });
