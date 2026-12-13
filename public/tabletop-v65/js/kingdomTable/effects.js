@@ -1,4 +1,4 @@
-import {cutinPortrait,ROLE_CUTIN_MS} from './roleCinematic.js?v=role-cutin-v1';
+import {cutinPortrait,ROLE_CUTIN_MS} from './roleCinematic.js?v=role-cutin-v1-cutin-chime-v1';
 // Tarot Kingdom, table version: presentation on top of the table — card flights, stamps, chip showers.
 // Presentation only: nothing here reads or changes the round, the chips or the deck.
 // Everything is drawn in one fixed layer from screen boxes, so a re-render of the table never cuts an effect short.
@@ -38,7 +38,7 @@ export function after(ms, ready, run) {
 }
 
 // The hand is already fully visible. Hold only its presentation, not round state.
-export function roleCutin(face, done) {
+export function roleCutin(face, done, onGlint) {
     if(!moving()) { done(); return; }
     const overlay=document.createElement('div');
     overlay.className='kt-role-cutin';
@@ -48,6 +48,10 @@ export function roleCutin(face, done) {
         portrait.firstElementChild.addEventListener('error',()=>portrait.remove(),{once:true});
     }
     layer.append(overlay);
+    // The eye glint peaks at 38% of the cut-in, not when cards reach the table.
+    if (face?.src && onGlint) later(Math.round(ROLE_CUTIN_MS*.38), () => {
+        if (!document.hidden && overlay.isConnected && overlay.querySelector('.kt-role-cutin-art')) onGlint();
+    });
     later(ROLE_CUTIN_MS,()=>{overlay.remove(); done();});
 }
 
@@ -141,9 +145,21 @@ export function boxAt(point, width, height) {
 
 // Moves a card face or back from one screen box to another along a short arc.
 // With `keep`, the card stays where it landed until `sweep` or `cancelAll` takes it away.
-export function fly(node, from, to, { duration = 300, delay = 0, keep = false, spin = 0 } = {}) {
+export function fly(node, from, to, { duration = 300, delay = 0, keep = false, spin = 0, readable = false, landingBack = null, landingNode = null, sourceBack = null, emerge = false } = {}) {
     if (!moving() || !from || !to) return Promise.resolve(node);
+    if (readable && (landingBack || sourceBack || emerge)) return flyThroughCardZones(node,{landingBack,landingNode,sourceBack,emerge,from,to,duration,delay});
     node.classList.add('kt-fx-card');
+    if (readable) {
+        // A steady, full-size face: show both endpoints instead of shrinking into a pile.
+        node.classList.add('kt-readable-card-flight');
+        const w = Math.round(Math.max(44, Math.min(57, innerWidth * .14))), h = Math.round(w * 1.5);
+        const visible = box => {
+            const {x,y} = centre(box);
+            return boxAt({x:Math.max(w/2+4,Math.min(innerWidth-w/2-4,x)),
+                y:Math.max(h/2+4,Math.min(innerHeight-h/2-4,y))},w,h);
+        };
+        from = visible(from); to = visible(to);
+    }
     fieldPlace(node, to);
     const a = centre(from);
     const b = centre(to);
@@ -152,24 +168,85 @@ export function fly(node, from, to, { duration = 300, delay = 0, keep = false, s
     const width = to.pose?.width || to.width;
     const scale = from.width && width ? from.width / width : 1;
     const lift = Math.min(70, 18 + Math.hypot(dx, dy) * 0.14);
-    const animation = node.animate([
+    const animation = node.animate(readable ? [
+        { transform: `translate(${dx}px,${dy}px)`, opacity:1, offset:0 },
+        { transform: `translate(${dx}px,${dy}px)`, opacity:1, offset:.16, easing:'cubic-bezier(.35,0,.22,1)' },
+        { transform:'translate(0,0)', opacity:1, offset:.76 },
+        { transform:'translate(0,0)', opacity:1, offset:.93 },
+        { transform:'translate(0,0)', opacity:0, offset:1 }
+    ] : [
         { transform: sourceTransform(from,to,dx,dy,scale,spin), opacity: delay ? 0 : 0.7 },
         { transform: cardTransform(to,dx/2,dy/2-lift,((scale+1)/2)*1.1,spin/2), opacity: 1, offset: 0.55 },
         { transform: poseTransform(to) || 'none', opacity: 1 }
-    ], { duration, delay, easing: 'cubic-bezier(.25,.8,.3,1)', fill: 'backwards' });
+    ], { duration, delay, easing: readable ? 'linear' : 'cubic-bezier(.25,.8,.3,1)', fill: 'backwards' });
     return animation.finished.catch(() => {}).then(() => {
         if (!keep) node.remove();
         return node;
     });
 }
 
+// Keep the face readable between the smaller exit and entry poses.
+function flyThroughCardZones(face,{landingBack,landingNode,sourceBack,emerge,from,to,duration,delay}) {
+    const w=Math.round(Math.max(44,Math.min(57,innerWidth*.14))), h=Math.round(w*1.5);
+    const clamp=({x,y})=>({x:Math.max(w/2+4,Math.min(innerWidth-w/2-4,x)),
+        y:Math.max(h/2+4,Math.min(innerHeight-h/2-4,y))});
+    const source=centre(from), end=landingBack?centre(to):clamp(centre(to));
+    const start=clamp(source), length=Math.hypot(source.x-end.x,source.y-end.y);
+    const n=Math.min(42,length*.24)/Math.max(1,length);
+    const ahead=clamp({x:source.x+(end.x-source.x)*n,y:source.y+(end.y-source.y)*n});
+    const near=clamp({x:end.x+(source.x-end.x)*n,y:end.y+(source.y-end.y)*n});
+    const midway=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+    const scale=width=>Math.max(.24,Math.min(.7,width/w));
+    const a=scale(from.width), b=scale(landingNode?.offsetWidth||to.width);
+    const turn=Number.parseFloat(landingNode?.style.getPropertyValue('--kt-fan-angle'))||0;
+    const pose=(p,x=1,y=1,angle=0)=>`translate(${p.x-end.x}px,${p.y-end.y}px) rotate(${angle}deg) scale(${x},${y})`;
+    const point=(transform,opacity,offset,easing)=>({transform,opacity,offset,easing});
+    const ease='cubic-bezier(.3,0,.25,1)';
+    const open=pose(midway(source,ahead),.045,(1+a)/2);
+    const close=pose(midway(near,end),.045,(1+b)/2,turn/2);
+    const landed=pose(end,b,b,turn);
+    const timing={duration,delay,fill:'backwards'};
+    for (const card of [face,sourceBack,landingBack].filter(Boolean)) {
+        card.classList.add('kt-fx-card','kt-readable-card-flight');
+        card.setAttribute('aria-hidden','true');
+        fieldPlace(card,boxAt(end,w,h));
+    }
+    const beginning=sourceBack?[
+        point(open,0,0),point(open,0,.139),point(open,1,.14),
+        point(pose(ahead),1,.24),point(pose(ahead),1,.32,ease)
+    ]:emerge?[
+        point(pose(source,a,a),1,0),point(pose(ahead),1,.23),point(pose(ahead),1,.32,ease)
+    ]:[point(pose(start),1,0),point(pose(start),1,.14,ease)];
+    const tail=landingBack?[
+        point(pose(near),1,.64),point(pose(near),1,.72),point(close,1,.81),
+        point(close,0,.811),point(close,0,1)
+    ]:[point(pose(end),1,.76),point(pose(end),1,.93),point(pose(end),0,1)];
+    const flights=[settle(face.animate([...beginning,...tail],timing),face)];
+    if(sourceBack){
+        sourceBack.classList.add('kt-flight-source-back');
+        flights.push(settle(sourceBack.animate([
+            point(pose(source,a,a),1,0),point(open,1,.14),point(open,0,.141),point(open,0,1)
+        ],timing),sourceBack));
+    }
+    if(landingBack){
+        landingBack.classList.add('kt-flight-landing-back');
+        flights.push(settle(landingBack.animate([
+            point(close,0,0),point(close,0,.809),point(close,1,.81),
+            point(landed,1,.95),point(landed,1,.975),point(landed,0,1)
+        ],timing),landingBack));
+    }
+    const reveal=landingNode?.animate([{opacity:0,offset:0},{opacity:0,offset:.95},{opacity:1,offset:1}],timing);
+    return Promise.all(flights).then(()=>{reveal?.cancel();return face;});
+}
+
 const SWEEP_MS = 420;
 const SWEEP_STAGGER_MS = 35;
-export const sweepDuration = count => moving() && count > 0 ? SWEEP_MS + (count - 1) * SWEEP_STAGGER_MS : 0;
+const RETRIEVE_SWEEP_MS = 260;
+export const sweepDuration = (count, quick = false) => moving() && count > 0 ? (quick ? RETRIEVE_SWEEP_MS : SWEEP_MS + (count - 1) * SWEEP_STAGGER_MS) : 0;
 
 // The CPU waits for the final outgoing card, not for adjoining sounds, chips, or banners.
-export function queueSweep(items, at, ready = null) {
-    if (!sweepDuration(items.length)) return null;
+export function queueSweep(items, at, ready = null, quick = false) {
+    if (!sweepDuration(items.length, quick)) return null;
     // Keep previously visible cards on the table while the new play lands.
     // Transient plays are mounted by their own flight, not by this hold.
     const held = [];
@@ -184,12 +261,12 @@ export function queueSweep(items, at, ready = null) {
             resolve();
         };
         pendingSweeps.add(finish);
-        after(at, ready, () => sweep(items).then(finish));
+        after(at, ready, () => sweep(items, quick).then(finish));
     });
 }
 
 // The field is cleared: the cards slide off the table like a wave carrying them away.
-function sweep(items) {
+function sweep(items, quick) {
     if (!moving()) return Promise.resolve();
     return Promise.all(items.map(({ node, rect }, index) => {
         node.classList.add('kt-fx-card');
@@ -200,7 +277,7 @@ function sweep(items) {
             { transform: pose || 'none', opacity: 1 },
             { transform: `translate(${-rect.width * 0.4}px, -8px) rotate(-6deg) ${pose}`, opacity: 1, offset: 0.25 },
             { transform: `translate(${-window.innerWidth * 0.75}px, 18px) rotate(-24deg) ${pose}`, opacity: 0 }
-        ], { duration: SWEEP_MS, delay: index * SWEEP_STAGGER_MS, easing: 'cubic-bezier(.5,0,.75,.4)', fill: 'both' });
+        ], { duration: quick ? RETRIEVE_SWEEP_MS : SWEEP_MS, delay: quick ? 0 : index * SWEEP_STAGGER_MS, easing: 'cubic-bezier(.5,0,.75,.4)', fill: 'both' });
         return settle(animation, node);
     }));
 }
@@ -247,8 +324,14 @@ export function flash(kind = 'gold') {
 }
 
 // A word stamped on the table: "8カット", "上がり" and so on. Returns how long it stays.
-export function stamp(text, point, kind = 'gold', { compact = false, ruleCue = false, onDone, big = false } = {}) {
+export function stamp(text, point, kind = 'gold', { compact = false, ruleCue = false, onDone, big = false, title = false } = {}) {
     const node = place(el('span', `kt-fx-stamp is-${kind}${compact ? ' is-win' : ''}${big ? ' is-big is-win' : ''}`, text), { left: point.x, top: point.y });
+    if(title){node.classList.add('kt-effect-title');node.lang='en';}
+    if (big && /^[A-Za-z]+！$/.test(text)) {
+        node.lang = 'en';
+        const punctuation = el('span', 'kt-fx-display-bang', '！');
+        node.replaceChildren(text.slice(0, -1), punctuation);
+    }
     // Keep the whole word on screen when it belongs to a seat at the edge.
     const half = node.offsetWidth / 2 + 8;
     node.style.left = `${Math.min(Math.max(point.x, half), window.innerWidth - half)}px`;
@@ -275,15 +358,56 @@ export function stamp(text, point, kind = 'gold', { compact = false, ruleCue = f
     return duration;
 }
 
+// Kept above the card faces, separate from the floating Đ and the ship's role title.
+export function specialRoleCaption(text, field, table, onShow) {
+    const width=Math.min(420, table.width - 10, innerWidth - 16);
+    if (width < 100) return Promise.resolve();
+    const x=Math.max(width/2 + 8, Math.min(innerWidth - width/2 - 8, field.left + field.width/2));
+    const node=place(el('strong','kt-special-role-title kt-effect-title',text),
+        {left:x, top:Math.max(28, field.top - 2), width});
+    node.lang='en';
+    onShow?.();
+    const motion=moving(), duration=motion?800:700;
+    const base='translate(-50%, -100%)';
+    const keyframes=motion?[
+        {opacity:0, transform:base+' translateY(6px)'},
+        {opacity:1, transform:base, offset:0.15},
+        {opacity:1, transform:base, offset:0.82},
+        {opacity:0, transform:base+' translateY(-3px)'},
+    ]:[{opacity:1, transform:base},{opacity:1, transform:base}];
+    return settle(node.animate(keyframes,{duration,easing:'ease-out',fill:'both'}),node);
+}
+
 // A band across the table for a five-card role. `tier` 'legend' adds light rays behind the name.
-const LONG_BANNER_TEXT_LENGTH = 12;
-export function banner(text, rect, tier = 'normal', sub = '') {
+function fitBannerTitle(label, band, textNode) {
+    if(!label.isConnected) return;
+    label.style.fontSize = '';
+    const range = document.createRange();
+    range.selectNode(textNode);
+    const width = range.getBoundingClientRect().width;
+    // Keep side room for the slide and the lettering's glow.
+    const available = band.clientWidth * .90 - 12;
+    if(width > available && available > 0){
+        const base = parseFloat(getComputedStyle(label).fontSize);
+        label.style.fontSize = Math.floor(base * available / width * 10) / 10 + 'px';
+    }
+}
+export function banner(text, rect, tier = 'normal', sub = '', {title = false} = {}) {
     const band = place(el('div', `kt-fx-banner is-${tier}`), { left: rect.left, top: centre(rect).y - 38, width: rect.width, height: 76 });
     if (tier === 'legend') band.append(el('span', 'kt-fx-rays'));
     const label = el('strong', 'kt-fx-banner-text', text);
-    label.classList.toggle('is-long', text.length > LONG_BANNER_TEXT_LENGTH);
+    if(title){label.classList.add('kt-effect-title');label.lang='en';}
     if (sub) label.append(el('small', '', sub));
     band.append(label);
+    if(title){
+        const textNode = label.firstChild;
+        fitBannerTitle(label,band,textNode);
+        const font = getComputedStyle(label).fontFamily;
+        if(document.fonts && !document.fonts.check('700 30px ' + font,text)){
+            void document.fonts.load('700 30px ' + font,text)
+                .then(()=>fitBannerTitle(label,band,textNode)).catch(()=>{});
+        }
+    }
     const duration = tier === 'legend' ? 1300 : 950;
     if (!moving()) {
         settle(band.animate([{ opacity: 1 }, { opacity: 1, offset: 0.85 }, { opacity: 0 }], { duration, fill: 'both' }), band);
@@ -306,8 +430,10 @@ export function banner(text, rect, tier = 'normal', sub = '') {
 }
 
 // A speech bubble over a seat: "パス", "親を渡す".
-export function bubble(text, rect) {
-    const node = place(el('span', 'kt-fx-bubble', text), { left: centre(rect).x, top: rect.top });
+export function bubble(text, rect, { treatment } = {}) {
+    const pass = treatment === 'pass';
+    const node = place(el('span', pass ? 'kt-fx-bubble is-pass' : 'kt-fx-bubble', text), { left: centre(rect).x, top: rect.top });
+    if (pass) node.lang = 'en';
     const rise = moving() ? -14 : 0;
     settle(node.animate([
         { transform: 'translate(-50%, -60%) scale(.6)', opacity: 0 },
@@ -318,9 +444,10 @@ export function bubble(text, rect) {
 }
 
 // The han a role earned flies to the seat that holds it, and the seat's han pill jumps.
-export function orb(text, from, target, tier = 'gold') {
+export function orb(text, from, target, tier = 'gold', {title = false} = {}) {
     const start = centre(from);
     const node = place(el('span', `kt-fx-orb is-${tier}`, text), { left: start.x, top: start.y });
+    if(title){node.classList.add('kt-effect-title');node.lang='en';}
     const to = target?.getBoundingClientRect();
     if (!to || !moving()) {
         settle(node.animate([{ transform: 'translate(-50%, -50%)', opacity: 1 }, { transform: 'translate(-50%, -50%)', opacity: 0 }], { duration: 700, fill: 'both' }), node);
@@ -383,18 +510,19 @@ export function countUp(node, from, to, duration = 700, format = (value) => Stri
 
 // Hand cards come off the deck one after another. The animation ends on each card's own fan position.
 export function deal(nodes, from) {
-    if (!moving() || !from) return 0;
+    if (!moving() || !from || !nodes.length) return {ms:0,ready:null};
     const start = centre(from);
-    nodes.forEach((node, index) => {
+    const duration=300, lead=120, stride=22;
+    const jobs=nodes.map((node, index) => {
         const rect = node.getBoundingClientRect();
         const end = centre(rect);
         const resting = getComputedStyle(node).transform;
-        node.animate([
+        return node.animate([
             { transform: `translate(${start.x - end.x}px, ${start.y - end.y}px) scale(.45) rotate(-30deg)`, opacity: 0 },
             { transform: resting === 'none' ? 'none' : resting, opacity: 1 }
-        ], { duration: 300, delay: 120 + index * 55, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards' });
+        ], { id:'kt-opening-hand-deal', duration, delay: lead + index * stride, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards' }).finished.catch(()=>{});
     });
-    return 120 + Math.max(0, nodes.length - 1) * 55 + 300;
+    return {ms:lead+(nodes.length-1)*stride+duration,ready:untilPresentationReady(done=>Promise.all(jobs).then(done))};
 }
 
 // A light passes over the hand: your turn.
@@ -482,7 +610,7 @@ export function burst(point, count, colours, distance = 150) {
     }
 }
 
-export function take(node, from, to, { liftAt = 0, hold = 400, duration = 220, endSpin = 0 } = {}) {
+export function take(node, from, to, { liftAt = 0, hold = 400, duration = 220, endSpin = 0, keep = false } = {}) {
     if (!moving() || !from || !to) return Promise.resolve(node);
     node.classList.add('kt-fx-card', 'is-taken');
     fieldPlace(node, to);
@@ -502,7 +630,7 @@ export function take(node, from, to, { liftAt = 0, hold = 400, duration = 220, e
         { transform: poseTransform(to) || cardTransform(to,0,0,1,endSpin) }
     ], { duration: total, fill: 'both' });
     return animation.finished.catch(() => {}).then(() => {
-        node.remove();
+        if(!keep) node.remove();
         return node;
     });
 }
@@ -591,12 +719,13 @@ export function toss(items) {
 export const AGARI_SLAM_MS=620;
 export const AGARI_PAUSE_MS=160;
 export const AGARI_FLIGHT={thrown:false,peak:2.3,rise:120};
-export function agariStrike(rect,table,app,mine,colour) {
+export function agariStrike(rect,table,app,mine,colour,tableOnly=false) {
     if(!rect||!moving())return;
     agariImpact(rect,{power:3,colour});
     shake(table,18);
+    burst(centre(rect),tableOnly ? 14 : 30,['#d9a86a','#8a5a2c','#ffe08a','#fff6dc'],tableOnly ? 105 : 200);
+    if (tableOnly) return;
     flash(mine?'white':'gold');
-    burst(centre(rect),30,['#d9a86a','#8a5a2c','#ffe08a','#fff6dc'],200);
     shake(app,8);
     later(110,()=>agariImpact(rect,{power:3}));
 }

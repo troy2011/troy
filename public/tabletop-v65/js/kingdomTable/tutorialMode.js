@@ -1,8 +1,8 @@
-import { settlementHanBreakdown, formatHanEntry } from './match.js?v=finish-locale-v1-dealer-first-v1';
-import { activeTableLanguage, localizedLabel, formatScoreHan } from './tableLocale.js?v=6';
-import { tutorialCopy as copy, tutorialText, tutorialPageUrl, tutorialIsEnglish } from './tutorialLocale.js';
-import { quickOutcome, quickAction } from './tutorialQuickCopy.js?v=full-locale-v1';
-import { CHAPTERS, ME, NAMES, tutorialNames, startChapter, currentStep, chapterDone, perform, performCpu } from './tutorialScript.js?v=full-locale-v1-dealer-first-v1';
+import { settlementHanBreakdown, formatHanEntry } from './match.js?v=173-death-1';
+import { activeTableLanguage, localizedLabel, formatScoreHan } from './tableLocale.js?v=english-audit-v1';
+import { tutorialCopy as copy, tutorialText, tutorialPageUrl, tutorialIsEnglish } from './tutorialLocale.js?v=1-doubloon-v1-dealer-first-v1-christening-grog-v1-pirate-code-v1-pirate-flags-v2-mighty-clear-v1-role-names-v1-bundle-v160-english-audit-v1';
+import { quickOutcome, quickAction } from './tutorialQuickCopy.js?v=tournament-final-v1-doubloon-v1-yoho-v1-christening-grog-v1-pirate-code-v1-mighty-clear-v1-role-names-v1-bundle-v160';
+import { CHAPTERS, ME, NAMES, tutorialNames, startChapter, currentStep, chapterDone, perform, performCpu } from './tutorialScript.js?v=skip-pass-v1';
 export { CHAPTERS, NAMES, tutorialNames };
 const DONE_KEY = 'tarot-kingdom-tutorial:done';
 const $ = id => document.getElementById(id);
@@ -33,7 +33,7 @@ export function tutorialIndex(params) {
 export const tutorialHref = index => tutorialPageUrl('/tarot-kingdom-table.html?tutorial=' + (index+1));
 const pickerHref = () => document.documentElement.dataset.tutorialPicker || '/tarot-kingdom-tutorial.html';
 const shortTitles = { basics: 'Basics', numbers: 'Rank effects', majors: 'Major Arcana', roles: 'Five-card hands', finish: 'Call and finish' };
-const introCue = { basics:['先に手札をなくせば勝ち','Play all your cards first to win.'], numbers:['数字の効果を試そう','Try the different rank effects.'], majors:['大札の効果を試そう','Explore the effects of Major Arcana cards.'], roles:['5枚役を出してみよう','Try playing a five-card hand.'], finish:['コールして上がろう','Make a Call and go out.'] };
+const introCue = { basics:['先に手札をなくせば勝ち','Play all your cards first to win.'], numbers:['数字の効果を試そう','Try the different rank effects.'], majors:['大札の効果を試そう','Explore the effects of Major Arcana cards.'], roles:['5枚役を出してみよう','Try playing a five-card hand.'], finish:['中央の札を奪って上がろう','Take the center card and go out.'] };
 
 function disclosure(label, body) {
     const details = el('details','kt-tutorial-disclosure');
@@ -100,7 +100,7 @@ export function createTutorialMode({ loadMatch, render, openDialog, closeDialog,
         extra.push(el('p','',tutorialText(session.chapter.outro)));
         if (session.chapter.table) extra.push(roleTable());
         const body = [];
-        if (session.result) body.push(el('p','kt-result-note',copy('合計 ' + session.result.winnerHan + '翻', 'Total: ' + formatScoreHan(session.result.winnerHan, 'en'))));
+        if (session.result) body.push(el('p','kt-result-note',copy('合計 ' + session.result.winnerHan + 'Đ', 'Total: ' + formatScoreHan(session.result.winnerHan, 'en'))));
         body.push(disclosure(session.result ? copy('得点とルールの詳細', 'Scoring and rules') : copy('ルールの詳細', 'Rules in detail'), extra));
         const next = last ? [copy('ホームへ', 'Home'),()=>{location.href=tutorialPageUrl('/tarot-kingdom-table.html');},true]
             : [copy('次の章へ', 'Next chapter'),()=>launch(session.index+1,true),true];
@@ -172,7 +172,7 @@ function resultBody(session) {
     const notes = el('ul', 'kt-result-note kt-han-breakdown');
     const language = activeTableLanguage();
     notes.lang = language;
-    notes.setAttribute('aria-label', language === 'en' ? 'Han breakdown' : '翻の内訳');
+    notes.setAttribute('aria-label', language === 'en' ? 'Đ breakdown' : 'Đの内訳');
     notes.append(...settlementHanBreakdown(match, result).map(entry => el('li', '', formatHanEntry(entry, language))));
     const head = el('p', 'kt-result-head');
     const names = tutorialNames(language);
@@ -183,7 +183,7 @@ function resultBody(session) {
         if (pay.aces) extra.push(copy(`A${pay.aces}枚 +${pay.aces * rules.aceHan}`, `${pay.aces} ${pay.aces === 1 ? 'Ace' : 'Aces'} +${pay.aces * rules.aceHan}`));
         if (round.dealer === pay.from) extra.push(copy(`親 +${rules.dealerHan}`, `Dealer +${rules.dealerHan}`));
         const text = el('p', 'kt-result-row', copy(
-            `${NAMES[pay.from]}：${pay.cards}枚 × ${pay.han}翻${extra.length ? `（${extra.join('、')}）` : ''} × ${rules.cardRate} ＝ `,
+            `${NAMES[pay.from]}：${pay.cards}枚 × ${pay.han}Đ${extra.length ? `（${extra.join('、')}）` : ''} × ${rules.cardRate} ＝ `,
             `${names[pay.from]}: ${pay.cards} ${pay.cards === 1 ? 'card' : 'cards'} × ${formatScoreHan(pay.han, 'en')}${extra.length ? ` (${extra.join(', ')})` : ''} × ${rules.cardRate} = `
         ));
         text.append(el('strong', 'kt-chip', String(pay.paid)));
@@ -193,12 +193,10 @@ function resultBody(session) {
 }
 
 function roleTable() {
-    const rows = [['ストレート', '2翻（ハイ：3翻）'], ['フラッシュ', '2翻（ハイ：3翻）'], ['フルハウス', '3翻（ハイ：4翻）'], ['フォーカード', '4翻'], ['エレメンタル', '10翻'], ['ザ・ワールド', '5翻（ハイ：15翻）'],
-        ['ファイブカード', '10翻（ハイ：15翻）'], ['ストレートフラッシュ', '5翻'], ['ハイエレメンタル', '12翻'], ['ロイヤルストレートフラッシュ', '10翻']];
-
-    const englishHan = ['2 han (high: 3 han)', '2 han (high: 3 han)', '3 han (high: 4 han)', '4 han', '10 han', '5 han (high: 15 han)', '10 han (high: 15 han)', '5 han', '12 han', '10 han'];
+    const rows = [["ストレート", "2Đ"], ["フラッシュ", "2Đ"], ["フルハウス", "3Đ"], ["フォーカード", "4Đ"], ["ザ・ワールド", "5Đ"], ["ファイブカード", "8Đ"], ["ストレートフラッシュ", "8Đ"], ["ロイヤルストレートフラッシュ", "12Đ"]];
+    const englishHan = ["2Đ", "2Đ", "3Đ", "4Đ", "5Đ", "8Đ", "8Đ", "12Đ"];
     const table = el('table', 'tt-table-han');
-    table.append(el('caption', 'kt-dialog-label', copy('5枚役で場を流したときの翻（弱い順）', 'Han earned for clearing with a five-card hand (weakest first)')));
+    table.append(el('caption', 'kt-dialog-label', copy('5枚役で場を流したときのĐ（弱い順）', 'Đ earned for clearing with a five-card hand (weakest first)')));
     const body = el('tbody');
     for (const [index, [name, han]] of rows.entries()) {
         const row = el('tr');
@@ -209,10 +207,8 @@ function roleTable() {
     }
     table.append(body);
     const notes = el('ul', 'tt-rules');
-    notes.append(el('li', '', copy('コールで作った役は1翻少なくなります。', 'A hand made with Call earns 1 less han.')),
-        el('li', '', copy('大札0（愚者）は5枚役で好きな数字の代わりになります。', 'The Fool (Major 0) is wild in a five-card hand.')),
-        el('li', '', copy('エレメンタルは小札Aを4枚ともう1枚。悪魔15ならハイファイブカードです。', 'Elemental uses all four Minor Aces plus any other card. Add The Devil (15) for High Five of a Kind.')),
-        el('li', '', copy('ハイエレメンタルは大札16〜19ともう1枚の大札。世界21ならハイワールドです。', 'High Elemental uses Majors 16–19 plus another Major. Add The World (21) for High World.')));
+    notes.append(el('li', '', copy('中央の札を奪った役は表より1Đ少なくなります。フルハウスは手札4枚に合う数字が1種類なら2Đ、2種類なら1Đ。', 'Taking the center card normally subtracts 1Đ. Full House: 2Đ with one completing number, 1 with two, using the selected four cards.')),
+        el('li', '', copy('小札A4枚に愚者（0）・魔術師（1）・悪魔（15）のいずれかを足すとファイブカード。それ以外の5枚目ならフォーカード。中央の白札は、21（世界）を含む白札5枚をそろえるときだけ奪えます。', 'Four Minor Aces plus the Fool (0), Magician (1), or Devil (15) make Five of a Kind. With any other fifth card, they make Four of a Kind. You can only take a white center card by making five white cards including 21 (The World).')));
     const wrap = el('div');
     wrap.append(table, notes);
     return wrap;

@@ -1,5 +1,5 @@
-import { activeTableLanguage } from './tableLocale.js?v=6';
-import { documentEnglish } from './ruleDocumentEnglish.js?v=1';
+import { activeTableLanguage } from './tableLocale.js?v=english-audit-v1';
+import { documentEnglish } from './ruleDocumentEnglish.js?v=182-raid-release-candidate-v1-skip-pass-v1';
 
 export function localizeRuleDocument(doc = document, language = activeTableLanguage()) {
     doc.documentElement.lang = language;

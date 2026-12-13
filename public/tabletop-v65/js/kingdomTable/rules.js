@@ -13,12 +13,10 @@ const OPENING_BARRED = new Set([16, 17, 18, 19, 21]);
 export const LAST_CARD_HAN = 1;
 export const MAJOR_CLEAR_HAN = 1;
 export const DEVIL_CLEAR_HAN = MAJOR_CLEAR_HAN; // Compatibility with saved pre-High rounds.
-export const HIGH_ROLE_HAN = Object.freeze({ straight: 3, flush: 3, fullHouse: 4, quad: 10, elemental: 10, highElemental: 12, five: 15, world: 15 });
-const HIGH_ROLE_NAMES = Object.freeze({ straight: 'ハイストレート', flush: 'ハイフラッシュ', fullHouse: 'ハイフルハウス', quad: 'エレメンタル', elemental: 'エレメンタル', highElemental: 'ハイエレメンタル', five: 'ハイファイブカード', world: 'ハイワールド' });
-// Han earned when a five-card role clears the field (or goes out), by roleRank(). A role made by a call earns one less.
-export const ROLE_HAN = [0, 2, 2, 3, 4, 5, 5, 10, 10, 12];
+// Stored rank IDs stay stable for existing match history.
+export const ROLE_HAN = Object.freeze([0, 2, 2, 3, 4, 5, 8, 8, 12]);
 export const CALL_HAN_PENALTY = 1;
-export const ROLE_NAMES = ['', 'ストレート', 'フラッシュ', 'フルハウス', 'フォーカード', 'ザ・ワールド', 'ストレートフラッシュ', 'ファイブカード', 'ロイヤルストレートフラッシュ', 'ハイエレメンタル'];
+export const ROLE_NAMES = ['', 'ストレート', 'フラッシュ', 'フルハウス', 'フォーカード', 'ザ・ワールド', 'ストレートフラッシュ', 'ファイブカード', 'ロイヤルストレートフラッシュ'];
 
 // Minor cards: num 2..14, ace is 15. Major cards: num 0..21.
 export function buildDeck() {
@@ -61,6 +59,10 @@ function compareLists(a, b) {
 
 // Best five-card role of exactly five cards, or null.
 export function evaluateRole(cards) {
+    const role = evaluateRoleBase(cards);
+    return role && cards.some(c => isMajor(c, 0)) ? { ...role, fool: true } : role;
+}
+function evaluateRoleBase(cards) {
     if (cards.length !== 5 || new Set(cards.map(card => card.id)).size !== 5) return null;
     const fool = cards.some((c) => isMajor(c, 0));
     const rest = cards.filter((c) => !isMajor(c, 0));
@@ -89,11 +91,10 @@ export function evaluateRole(cards) {
     const aces = cards.filter(card => isMinor(card, 15)).length;
     if (aces === 4) {
         const fifth = cards.find(card => !isMinor(card, 15));
-        if (isMajor(fifth, 15)) return { rank: 7, tb: [15], high: 'five' };
-        return { rank: 4, tb: [15, fifth.num], high: 'elemental' };
-    }
-    if (allMajor && [16, 17, 18, 19].every(num => desc.includes(num))) {
-        return desc[0] === 21 ? { rank: 5, tb: desc, high: 'world' } : { rank: 9, tb: desc, high: 'highElemental' };
+        // For this five-card pattern only, the Magician treats all four Aces as 1.
+        if (isMajor(fifth, 1)) return { rank: 7, tb: [1] };
+        // The Fool and the Devil complete the same four Aces at Ace strength.
+        return (fool || isMajor(fifth, 15)) ? { rank: 7, tb: [15] } : { rank: 4, tb: [15, fifth.num] };
     }
     const suitFlush = !fool && SUITS.some((suit) => cards.every((c) => suitsOf(c).includes(suit)));
 
@@ -103,33 +104,47 @@ export function evaluateRole(cards) {
     if (groups[0].n + (fool ? 1 : 0) >= 4) return { rank: 4, tb: [groups[0].num, groups[1] ? groups[1].num : 0] };
     if (groups.length === 2 && (fool ? groups[0].n === 2 : groups[0].n === 3)) {
         const [a, b] = fool ? [...groups].sort((x, y) => y.num - x.num) : groups;
-        return { rank: 3, tb: [a.num, b.num], ...(aces === 3 ? { high: 'fullHouse' } : {}) };
+        return { rank: 3, tb: [a.num, b.num] };
     }
-    if (suitFlush || allMajor) return { rank: 2, tb: desc,
-        ...(suitFlush && cards.filter(card => card.major).length === 1
-            && cards.some(card => card.major && card.num >= 16 && card.num <= 19) ? { high: 'flush' } : {}) };
-    if (straightTop) return { rank: 1, tb: [straightTop], ...(straightTop >= 15 ? { high: 'straight' } : {}) };
+    if (suitFlush || allMajor) return { rank: 2, tb: desc };
+    if (straightTop) return { rank: 1, tb: [straightTop] };
     return null;
 }
 
 // Keep the stored ranks unchanged: a 15-high straight flush is 11-12-13-14-A.
 // Its derived role ID also recognizes games saved before the royal role existed.
 export function roleRank(role) {
-    return role.rank === 6 && role.tb[0] === 15 ? 8 : role.rank;
+    return role.rank === 9 ? 2 : role.rank === 6 && role.tb[0] === 15 ? 8 : role.rank;
 }
-export const roleName = role => HIGH_ROLE_NAMES[role.high] || ROLE_NAMES[roleRank(role)];
-export const roleHan = role => HIGH_ROLE_HAN[role.high] ?? ROLE_HAN[roleRank(role)];
+export const roleName = role => ROLE_NAMES[roleRank(role)];
+export const roleHan = role => ROLE_HAN[roleRank(role)];
+export function rolePlayHan(role, call = false) {
+    if (!call) return roleHan(role);
+    return roleRank(role) === 3 && role.callWaits === 2 ? 1 : roleHan(role) - CALL_HAN_PENALTY;
+}
+
+// Only minor single field cards can complete a Full House Call. Count numbers,
+// not individual suits, ignoring the player's other cards and seen/discarded cards.
+const minorDeck = buildDeck().filter(c => !c.major);
+export function fullHouseCallWaits(cards) {
+    if (cards.length !== 4) return 0;
+    const ids = new Set(cards.map(c => c.id)), ranks = new Set();
+    const possible = new Set(cards.filter(c => !isMajor(c, 0)).map(numberKey));
+    for (const candidate of minorDeck) {
+        if (!possible.has(numberKey(candidate)) || ids.has(candidate.id) || ranks.has(numberKey(candidate))) continue;
+        if (evaluateRoleBase([candidate, ...cards])?.rank === 3) ranks.add(numberKey(candidate));
+    }
+    return ranks.size;
+}
 export function roleStrength(role) {
     const rank = roleRank(role);
-    if (role.high === 'elemental' || role.high === 'quad') return 4.5;
-    if (rank === 9) return 7.5;
     if (rank === 7) return 6;
     if (rank === 6) return 7;
     if (rank === 8) return 8;
     return rank;
 }
 export function compareRoles(a, b) {
-    return roleStrength(a) - roleStrength(b) || compareLists(a.tb, b.tb);
+    return roleStrength(a) - roleStrength(b) || compareLists(a.tb, b.tb) || Number(!a.fool) - Number(!b.fool);
 }
 
 const fieldTop = (state) => state.field.plays[state.field.plays.length - 1].cards;
@@ -175,14 +190,13 @@ export function checkNormal(state, p, cards) {
     const world = isMajor(card, 21);
     const loneAce = cards.length === 1 && isMinor(top[0], 15);
     const devilAgainstAce = loneAce && isMajor(card, 15);
-    if (state.cut && !(world && isMajor(top[0], 8))) return no('8のあとはコールかパスだけです');
-    if (playHasMajor && top.every(c => isMinor(c, 15))
-        && !devilAgainstAce && !(loneAce && card.num === aceCounterMajor(top[0].suit))) {
+    if (state.cut) return no('8のあとはコールかパスだけです');
+    if (playHasMajor && top.every(c => isMinor(c, 15))) {
         if (!loneAce) return no('小札Aの複数枚には大札を混ぜて返せません');
-        const counter = aceCounterMajor(top[0].suit);
-        return no(state.back
-            ? '11バック中は、この大札で小札Aに返せません。'
-            : `この大札では小札Aに返せません（${ACE_SUIT_NAME[top[0].suit]}は大札${counter}）。`);
+        if (!state.back && !devilAgainstAce) {
+            const counter = aceCounterMajor(top[0].suit);
+            if (card.num !== counter) return no(`この大札では小札Aに返せません（${ACE_SUIT_NAME[top[0].suit]}は大札${counter}）。`);
+        }
     }
     if (state.lock && !cards.every((c) => suitsOf(c).some(suit => lockSuits(state.lock).includes(suit)) || isMajor(c, 14))) return no('ロック中はそのスートで返します');
     if (world) {
@@ -206,7 +220,21 @@ export function checkNormal(state, p, cards) {
     return cards.some(c => counters.has(c.suit)) ? YES : no('同じ数字は、反発するスートか大札で返せます');
 }
 
-// Five hand cards as a role: led, or laid on a weaker role.
+// The same high card that caps a run is used here (A is low in A–2–3–4–5).
+function roleHighCards(role, cards) {
+    const high = role.rank === 1 || role.rank === 6 ? role.tb[0]
+        : Math.max(...cards.filter(card => !isMajor(card, 0)).map(card => card.num));
+    return cards.filter(card => !isMajor(card, 0) && card.num === high);
+}
+
+function roleSuitCounter(role, reply, fieldRole, prior) {
+    const top = roleHighCards(fieldRole, prior);
+    return roleHighCards(role, reply).some(card => top.some(fieldCard =>
+        numberKey(card) === numberKey(fieldCard) &&
+        suitsOf(fieldCard).some(suit => suitsOf(card).includes(EQUAL_NUMBER_COUNTER[suit]))));
+}
+
+// Five hand cards as a role: led, or laid on a weaker role or a valid suit tie.
 export function checkRole(state, p, cards) {
     if (cards.length !== 5 || !ownCards(state, p, cards)) return no('5枚役は手札5枚で作ります');
     const role = evaluateRole(cards);
@@ -215,6 +243,17 @@ export function checkRole(state, p, cards) {
     if (state.field.kind !== 'role') return no('通常出しの場に手札だけの5枚役は重ねられません');
     const d = compareRoles(role, state.field.role);
     if (d > 0) return { ok: true, role };
+    if (d === 0) {
+        const top = state.field.plays.at(-1);
+        // A Call keeps the borrowed card in the previous play for ownership.
+        const prior = top.call ? [...(state.field.plays.at(-2)?.cards ?? []), ...top.cards] : top.cards;
+        if (roleSuitCounter(role, cards, state.field.role, prior)) return { ok: true, role };
+        return no('同じ強さの役は、互いのハイカードの色で比べます');
+    }
+    if (roleStrength(role) === roleStrength(state.field.role) &&
+        compareLists(role.tb, state.field.role.tb) === 0 && role.fool && !state.field.role.fool) {
+        return no('同じ役・同じ数字なら、愚者なしの役が勝ちます');
+    }
     return no('場より強い役が必要です');
 }
 
@@ -223,9 +262,10 @@ export function checkCall(state, p, cards) {
     if (cards.length !== 4 || !ownCards(state, p, cards)) return no('コールは手札4枚で行います');
     if (state.field.kind !== 'normal' || state.field.count !== 1) return no('コールは1枚の場にだけできます');
     const base = fieldTop(state)[0];
+    if (state.cut && isMajor(base, 8)) return no('大札8：場を確実に流す');
     const role = evaluateRole([base, ...cards]);
     if (!role) return no('場札と合わせて5枚役になっていません');
-    if (base.major && role.rank !== 5 && role.rank !== 9) return no('大札の場はザ・ワールド系かハイエレメンタルだけコールできます');
+    if (base.major && role.rank !== 5) return no('大札の場はザ・ワールドだけコールできます');
     const hand = handOf(state, p);
     if ((role.rank === 1 || role.rank === 6) && hand.some((c) => numberKey(c) === numberKey(base))) {
         return no('場札と同じ数字を持っているとストレートのコールはできません');
@@ -236,7 +276,7 @@ export function checkCall(state, p, cards) {
         }
         if (cards.every((c) => c.num < base.num)) return no('場札が最強になるフラッシュのコールはできません');
     }
-    return { ok: true, role };
+    return { ok: true, role: role.rank === 3 ? { ...role, callWaits: fullHouseCallWaits(cards) } : role };
 }
 
 function combinations(list, size) {
@@ -296,9 +336,19 @@ const note = (state, event) => { state.events.push(event); };
 function awardRoleHan(state) {
     if (state.field.kind !== 'role') return;
     const top = state.field.plays[state.field.plays.length - 1];
-    const add = roleHan(state.field.role) - (top.call ? CALL_HAN_PENALTY : 0);
+    const add = rolePlayHan(state.field.role, top.call);
     state.han[top.by] += add;
     note(state, { type: 'han', by: top.by, add, total: state.han[top.by], role: state.field.role, call: !!top.call });
+}
+
+function awardBroadsideOnPlay(state, p) {
+    const previous = state.events.slice(0,-1);
+    // The current accepted play is already in the log. Never pay again, including on older saved rounds.
+    if (previous.some(e => e.type === 'broadsideHan' && e.by === p)) return;
+    if (previous.filter(e => e.type === 'play' && e.by === p && (e.kind === 'role' || e.kind === 'call')).length < 1) return;
+    const add = state.priorBroadsides?.[p] ? 6 : 3;
+    state.han[p] += add;
+    note(state, { type: 'broadsideHan', by: p, add, total: state.han[p] });
 }
 const nextSeat = (state, seat) => (seat + 1) % state.players.length;
 
@@ -356,9 +406,9 @@ function clearField(state, byPass) {
     awardMajorClearHan(state);
     const top = state.field.plays.at(-1);
     const ownNormal = byPass && state.field.kind === 'normal' && !top?.start && top?.by === state.last;
-    const death = ownNormal && top.cards.length === 1 && isMajor(top.cards[0], 13);
+    const death = ownNormal && top.cards.some(card => isMajor(card, 13));
     const devil = ownNormal && top.cards.length === 1 && isMajor(top.cards[0], 15) ? top.cards[0] : null;
-    if (death) discardStrongestCourts(state, state.last);
+    if (death) discardStrongestCards(state, state.last);
     for (const play of state.field.plays) {
         for (const c of play.cards) (c.major ? state.aside : state.players[play.by].grave).push(c);
     }
@@ -391,40 +441,50 @@ function clearField(state, byPass) {
     finishClear(state);
 }
 
-function discardStrongestCourts(state, actor) {
+function discardStrongestCards(state, actor) {
+    let affected = 0;
     for (let seat = nextSeat(state,actor); seat !== actor; seat = nextSeat(state,seat)) {
         const hand = handOf(state,seat);
         if (hand.length <= 1) continue;
         let strongest = null;
+        // A beats Devil at the same printed value; reversal flips that ordering too.
+        const strength = card => isMinor(card, 15) ? 15.5 : card.num;
         for (const card of hand)
-            if (!card.major && card.num >= 11 && card.num <= 14
-                && (!strongest || (state.back ? card.num < strongest.num : card.num > strongest.num))) strongest = card;
-        if (!strongest) continue;
+            if (!strongest || (state.back ? strength(card) < strength(strongest) : strength(card) > strength(strongest))) strongest = card;
         takeFromHand(state,seat,[strongest]);
         state.players[seat].grave.push(strongest);
         note(state,{type:'deathDecree',by:actor,from:seat,card:strongest});
+        affected++;
     }
+    if (affected >= 2) note(state,{type:'feedTheFish',by:actor});
 }
 
-function advanceSeat(state, from, skip = 0) {
-    let seat = from;
-    for (let i = 0; i <= skip; i += 1) seat = nextSeat(state, seat);
+function advanceSeat(state, from) {
+    let seat = nextSeat(state, from);
     for (let i = 0; i < state.players.length && state.passed.includes(seat); i += 1) seat = nextSeat(state, seat);
     state.turn = seat;
 }
 
 export function mustAutoPass(state) {
-    // A call uses four cards against one; all other legal replies need at least the field count.
-    return state.phase === 'play' && !!state.field.kind && state.turn !== state.last
-        && !state.passed.includes(state.turn) && handOf(state, state.turn).length < state.field.count;
+    if(state.phase!=='play' || !state.field.kind || state.turn===state.last || state.passed.includes(state.turn))return false;
+    const short=handOf(state,state.turn).length;
+    if(short<state.field.count)return true;
+    if (!state.cut || state.field.kind!=='normal' || state.field.count!==1) return false;
+    const top = fieldTop(state)[0];
+    // Previously saved rounds may still have an unresolved Strength as their top card.
+    return isMajor(top, 8) || (short<4 && isMinor(top,8));
 }
 
-function recordPass(state, p, auto = false) {
+function recordPass(state, p, auto = false, forced = auto) {
     state.passed.push(p);
-    note(state, auto ? { type: 'pass', by: p, auto: true } : { type: 'pass', by: p });
-    const complete = state.players.every((_, i) => i === state.last || state.passed.includes(i));
-    if (complete) clearField(state, true);
-    return complete;
+    note(state, { type: 'pass', by: p, ...(auto ? {auto:true} : {}), ...(forced && !auto ? {forced:true} : {}) });
+    return clearIfAllOthersPassed(state);
+}
+
+function clearIfAllOthersPassed(state) {
+    if (!state.players.every((_, i) => i === state.last || state.passed.includes(i))) return false;
+    clearField(state, true);
+    return true;
 }
 
 export function resolveForcedPasses(state) {
@@ -438,8 +498,8 @@ export function resolveForcedPasses(state) {
     return changed;
 }
 
-function advance(state, from, skip) {
-    advanceSeat(state, from, skip);
+function advance(state, from) {
+    advanceSeat(state, from);
     resolveForcedPasses(state);
 }
 
@@ -476,14 +536,21 @@ function applyNormalEffects(state, p, cards, prevTop, laidOn, startingCard = fal
     }
     state.trashBy = cards.some(card => card.num === 12) ? p : null;
     if (key === 8) {
-        if (cards.length >= 2) { clearField(state, false); return; }
+        if (cards.length >= 2 || cards.some(card => isMajor(card, 8))) { clearField(state, false); return; }
         state.cut = true;
         note(state, { type: 'cut' });
     }
     if (startingCard) return; // The deck reveal is not a player action; the dealer still moves first.
     const skip = cards.reduce((sum, c) => sum + (c.num === 5 ? (c.major ? 2 : 1) : 0), 0);
-    if (skip) note(state, { type: 'skip', count: skip });
-    advance(state, p, skip);
+    if (skip) {
+        note(state, { type: 'skip', count: skip });
+        // Forced passes are not voluntary declines. A skip never passes the
+        // player who just played, even when the printed count wraps the table.
+        for (let seat = nextSeat(state, p), left = skip; seat !== p && left > 0; seat = nextSeat(state, seat), left--)
+            state.passed.push(seat);
+        if (clearIfAllOthersPassed(state)) return;
+    }
+    advance(state, p);
 }
 
 function takeFromHand(state, p, cards) {
@@ -536,8 +603,8 @@ export function deathSwap(state, p, id) {
         participants.forEach(({seat,card},i) => {
             const to = participants[(i + 1) % participants.length].seat;
             handOf(state, to).push(card);
-            // Only the public route, never the card identity, is needed for the animation.
-            if (pending.mode === 'devil') note(state, {type:'devilCardTransfer',by:pending.seats[0],from:seat,to});
+            // The server removes the face for viewers who did not send or receive it.
+            if (pending.mode === 'devil') note(state, {type:'devilCardTransfer',by:pending.seats[0],from:seat,to,card});
         });
         (state.privateGifts ??= []).push(...participants.map(({card}) => card.id));
     }
@@ -559,7 +626,7 @@ export function deathSwap(state, p, id) {
     state.phase = 'play';
     note(state, {type:'deathSwapComplete',by:actor,devil});
     if (devil) finishClear(state);
-    else advance(state, actor, 0);
+    else advance(state, actor);
     return YES;
 }
 
@@ -581,7 +648,7 @@ function beginDevilSwap(state, p, card) {
 // Resolve only a legacy ferry choice already pending in a saved round.
 export function ferry(state,p,id) {
     if(state.phase!=='ferry'||state.turn!==p)return no('今は追加で出せません');
-    if(id==null){state.phase='play';advance(state,p,0);return YES;}
+    if(id==null){state.phase='play';advance(state,p);return YES;}
     const card=ferryCandidates(state,p).find(candidate=>candidate.id===id);
     if(!card)return no('手札の大札0〜12を1枚選んでください');
     state.phase='play';
@@ -607,6 +674,7 @@ function commitPlay(state,p,cards,kind,res,ferried=false) {
         state.field.kind = 'role';
         state.field.count = 5;
         state.field.role = res.role;
+        awardBroadsideOnPlay(state, p);
     }
     if (!handOf(state, p).length) {
         // Going out comes before any effect of the cards. A role that goes out counts as having held.
@@ -615,6 +683,8 @@ function commitPlay(state,p,cards,kind,res,ferried=false) {
         state.phase = 'over';
         state.winner = p;
         state.lastCardHan = finishingBonus;
+        // Save the legal pre-play board fact. Choice discards/gifts and the legacy ferry are not replies.
+        if (!ferried && kind === 'normal' && prevTop?.length && cards.every(c => c.num <= 2)) state.sinkOrSwimWinner = p;
         note(state, { type: 'win', by: p, lastCardHan: state.lastCardHan });
         return YES;
     }
@@ -628,13 +698,18 @@ function commitPlay(state,p,cards,kind,res,ferried=false) {
         state.lock = null;
     }
     state.trashBy = null;
-    advance(state, p, 0);
+    advance(state, p);
     return YES;
 }
 
 export function pass(state, p) {
-    if (!options(state, p).canPass) return no('今はパスできません');
-    if (!recordPass(state, p)) advance(state, p, 0);
+    const available = options(state, p);
+    if (!available.canPass) return no('今はパスできません');
+    if (available.canPlay) {
+        state.declinedLegalPlay ??= state.players.map(() => false);
+        state.declinedLegalPlay[p] = true;
+    }
+    if (!recordPass(state, p, false, !available.canPlay)) advance(state, p);
     return YES;
 }
 
@@ -670,19 +745,22 @@ export function trash(state, p, id) {
         if (!cards) return no('その札は除外できません');
         if (death && !isCourtCard(cards[0])) return no('死神で除外できるのは小札11〜14です');
         takeFromHand(state, p, cards);
-        state.players[p].exiled.push(cards[0]);
-        note(state, { type: 'trash', by: p });
+        const toGrave = !death && !cards[0].major;
+        (toGrave ? state.players[p].grave : state.players[p].exiled).push(cards[0]);
+        note(state, { type: 'trash', by: p, card:cards[0], ...(toGrave?{toGrave:true}:{}) });
         if (!handOf(state, p).length) {
+            // Only a real Knight Banish qualifies, not a legacy Death exile.
+            if (state.trashKind === 'knight') state.banishFinish = true;
             state.phase = 'over'; state.winner = p; state.lastCardHan = 0; state.judgement = false; state.trashKind = null;
             delete state.effectTriggerCard; delete state.judgementTriggerCard;
             // Cards remain authoritative in exiled; lastPlay retains the public winning-card proof.
-            state.lastPlay = { by: p, type: 'trash', role: null, cards };
+            state.lastPlay = { by: p, type: 'trash', role: null, cards, ...(toGrave?{toGrave:true}:{}) };
             note(state, { type: 'win', by: p, lastCardHan: 0, method: 'trash' });
             return YES;
         }
     }
     state.trashKind = null;
-    if (death) { delete state.effectTriggerCard; state.phase = 'play'; advance(state, p, 0); }
+    if (death) { delete state.effectTriggerCard; state.phase = 'play'; advance(state, p); }
     else finishClear(state);
     return YES;
 }
@@ -699,8 +777,7 @@ export function give(state, p, id) {
         takeFromHand(state, p, cards);
         handOf(state, to).push(cards[0]);
         (state.privateGifts ??= []).push(cards[0].id);
-        // Seat indices only: the face is available through the recipient's private hand.
-        note(state, { type: 'give', by: p, to });
+        note(state, { type: 'give', by: p, to, card:cards[0] });
         if (!handOf(state, p).length) {
             state.phase = 'over'; state.winner = p; state.lastCardHan = 0; state.judgement = false; state.giveTo = null;
             delete state.effectTriggerCard; delete state.judgementTriggerCard;
@@ -737,8 +814,9 @@ export function retrieve(state, p, id) {
         const owner = state.players.findIndex((pl, i) => i !== p && pl.grave.some((c) => c.id === id && !c.major));
         if (owner < 0 || handOf(state, p).length >= HAND_LIMIT) return no('その札は回収できません');
         const grave = state.players[owner].grave;
-        handOf(state, p).push(grave.splice(grave.findIndex((c) => c.id === id), 1)[0]);
-        note(state, { type: 'retrieve', by: p, from: owner });
+        const [card]=grave.splice(grave.findIndex((c) => c.id === id), 1);
+        handOf(state, p).push(card);
+        note(state, { type: 'retrieve', by: p, from: owner, card });
     }
     startLead(state, p);
     return YES;

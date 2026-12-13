@@ -1,4 +1,14 @@
-import { choiceAbility } from './abilityNames.js?v=pirate-ability-finish-han-v1';
+import { ABILITY, choiceAbility } from './abilityNames.js?v=pirate-ability-finish-han-v1-christening-grog-v1-pirate-code-v1';
+
+// Keep the choice mechanics/localization separate from the theatrical title.
+export function choiceTitle(name) {
+    return ({
+        [ABILITY.banish]:'BANISH',
+        [ABILITY.hang]:'HANGED OVER',
+        [ABILITY.resurrection]:'RESURRECTION',
+        [ABILITY.devil]:"DEAD MAN'S CHEST",
+    })[name] || '';
+}
 
 // Public triggering card only: never substitute a selected card from anyone's hand.
 const choicePhases = new Set(['exchange', 'trash', 'give', 'deathSwap', 'retrieve', 'ferry']);
@@ -21,7 +31,8 @@ export function renderChoiceFocus(round, table, host, makeCard, retrieveDialog =
     if (card && name) {
         const title = host.ownerDocument.createElement('strong');
         title.className = 'kt-choice-label';
-        title.textContent = name;
+        title.lang = 'en';
+        title.textContent = choiceTitle(name);
         host.append(title);
     }
 }

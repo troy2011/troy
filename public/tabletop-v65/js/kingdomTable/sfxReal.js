@@ -317,7 +317,7 @@ export const SCENES = [
                 hiss(at, 0.007, { gain: 0.25, type: 'highpass', freq: 5500, q: 0.7, pan, wet: 0 });
                 slide(at + 0.005, 0.07, { gain: 0.16, freq: 4200, to: 3000, pan });
             }],
-            b: ['さらっと滑らせる', (at) => slide(at, 0.12, { gain: 0.14, freq: 3200, to: 2400, pan: rand(-0.3, 0.3) })],
+            b: ['さらっと滑らせる', (at, level = 1) => slide(at, 0.12, { gain: 0.14 * level, freq: 3200, to: 2400, pan: rand(-0.3, 0.3) })],
             c: ['指で弾いて飛ばす', (at) => {
                 const pan = rand(-0.3, 0.3);
                 hiss(at, 0.005, { gain: 0.3, freq: vary(3800, 0.1), q: 2, pan, wet: 0 });
@@ -382,7 +382,7 @@ export const SCENES = [
         }
     },
     {
-        name: 'han', label: '翻が増える', note: '増える翻が多いほど長くなる（1〜4）',
+        name: 'han', label: 'Đが増える', note: '増えるĐが多いほど長くなる（1〜4）',
         args: [['少し', [1]], ['普通', [2]], ['たくさん', [4]]],
         takes: {
             a: ['金貨を積む', (at, steps = 2) => {
@@ -408,12 +408,9 @@ export const SCENES = [
         }
     },
     {
-        name: 'last-card', label: '残り1枚', note: '乾いた札の弾け音。合図の木音とは別。',
+        name: 'last-card', label: '残り1枚', note: '卓上ベルが読み込めない場合の短い鐘。',
         takes: {
-            a: ['札のパシッ', (at) => {
-                hiss(at, 0.064, { gain: 0.38, type: 'bandpass', freq: 1900, q: 0.75 });
-                thump(at + 0.007, 115, 0.085, { gain: 0.24, drop: 0.55, wet: 0.04 });
-            }]
+            a: ['短い鐘', (at) => bell(at, scale(10), {gain:.15,ringFor:.62,wet:.05})]
         }
     },
     {
@@ -467,7 +464,7 @@ export const SCENES = [
         }
     },
     {
-        name: 'legend', label: '伝説の役', note: '10翻クラスの大役',
+        name: 'legend', label: '伝説の役', note: '10Đクラスの大役',
         takes: {
             a: ['大砲2発と鐘とリュート', (at) => {
                 cannon(at, 0.8, -0.3);

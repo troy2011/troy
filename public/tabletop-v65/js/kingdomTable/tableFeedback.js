@@ -23,3 +23,16 @@ export function updateTurns(previous, round, me, events) {
         : counts.flatMap((count, seat) => count === 1 && previous.counts[seat] > 1 ? [seat] : []);
     return { state: { own, counts }, ownEntered, lastSeats };
 }
+
+// Ignore turn order and pass stamps. Even when an online poll skips over a
+// clear and sees an identical-looking field again, the new play cancels a reservation.
+const passContextEvents = new Set(['start', 'play', 'clear', 'back', 'reset', 'lock', 'cut']);
+export function queuedPassFieldKey(round) {
+    const {kind, count, role, plays} = round.field;
+    const changes = round.events.reduce((n, event) => n + Number(passContextEvents.has(event.type)), 0);
+    return JSON.stringify([
+        changes, kind, count, role,
+        plays.map(play => play.cards.map(card => card.id)),
+        !!round.back, !!round.cut, !!round.judgement, round.lock ?? null, round.direction
+    ]);
+}

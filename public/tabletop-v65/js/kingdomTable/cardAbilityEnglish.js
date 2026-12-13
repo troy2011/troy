@@ -1,11 +1,11 @@
 // Card-inspector copy is keyed by printed card identity, not Japanese prose.
-import { ABILITY } from './abilityNames.js?v=pirate-ability-finish-han-v1';
+import { ABILITY } from './abilityNames.js?v=pirate-ability-finish-Đ-v1-christening-grog-v1-pirate-code-v1';
 const suits = {wand:'Wands',cup:'Cups',sword:'Swords',coin:'Pentacles'};
 const counterNumbers = {wand:19,cup:17,sword:16,coin:18};
-const counters = {16:'Swords',17:'Cups',18:'Pentacles',19:'Wands'};
+const counters = {16:'yellow',17:'blue',18:'green',19:'red'};
 const names = Object.freeze({
     [ABILITY.hang]:'Hung Over', [ABILITY.resurrection]:'Resurrection', [ABILITY.banish]:'Banish',
-    [ABILITY.mighty]:'Mighty Cut', [ABILITY.justice]:'Live Reverse', [ABILITY.clearance]:'Cleanse',
+    [ABILITY.mighty]:'Mighty Cut', [ABILITY.clearance]:'Christening', [ABILITY.grog]:'Double Grog',
     [ABILITY.world]:"World's End", [ABILITY.death]:'The Reaping', [ABILITY.devil]:"Dead Man's Chest",
 });
 const lock = ['Lock','Beat a single card of this suit to lock it. Only the same suit or Temperance can be played until the table clears or someone calls.'];
@@ -17,17 +17,17 @@ const minor = {
     13:[lock],14:[lock],
 };
 const major = {
-    0:[['Wild','Fills a missing rank in a five-card hand. Has no suit and cannot stand in for a Minor Ace.'],['Five-card hand','Combine with four Minor Aces for Elemental.']],
-    1:[['All suits','Rank 1. Counts as all four suits for locks and flushes.']],
-    5:[['Double Skip','Skip the next two seats on a normal play. Each Minor 5 adds one more skip.']],
-    8:[[names[ABILITY.mighty],'Only The World can answer the next play.']],
-    11:[[names[ABILITY.justice],'Reverse number strength.'],['Justice Served','Ending 11 Back earns +1 han.']],
+    0:[['Rank 0 or joker','Play as 0 in a regular play. Fills a missing rank in a five-card hand. Has no suit.'],['Five-card hand','Four Minor Aces plus this card make Five of a Kind.']],
+    1:[['All suits','Rank 1. Counts as all four suits for locks and flushes.'],['Five-card hand','Four Minor Aces plus the Magician make five ones.']],
+    5:[[names[ABILITY.grog],'Skip the next two seats on a normal play. Each Minor 5 adds one more skip.']],
+    8:[[names[ABILITY.mighty],'Clears the table outright.']],
+    11:[['Eleven Back','Reverse number strength.'],['Pirate Code','Ending 11 Back earns +1Đ.']],
     12:[[names[ABILITY.hang],'If you clear the table, you may give a card to the opponent with the fewest cards. Break ties by choosing the nearest opponent in the current turn order. You may give away your last card to go out.']],
-    13:[[names[ABILITY.death],'If this card clears the table on its own, each opponent discards their strongest Minor 11–14. Under 11 Back, the order is reversed. No one discards their last card.']],
-    14:[[names[ABILITY.clearance],"On a normal play, remove any suit lock, 11 Back, and Judgement's pending retrieval. Remove at least one to earn +1 han. This does not clear the table and cannot be played during 8 Cut."]],
-    15:[['Strength','Loses to an Ace.'],[names[ABILITY.devil],'If this card clears the table on its own, each player may select a card or decline. If at least two select a card, they pass their cards simultaneously to the next participant in turn order.'],['Han transfer','Take 1 han from each opponent who declined and has at least 1 han.'],['Five-card hand','Combine with four Minor Aces for High Five of a Kind.']],
+    13:[[names[ABILITY.death],'If a normal play containing Death clears the table, each opponent discards their strongest card, including white cards. Under 11 Back, the order is reversed. No one discards their last card.']],
+    14:[[names[ABILITY.clearance],"On a normal play, remove any suit lock, 11 Back, and Judgement's pending retrieval. Remove at least one to earn +1Đ. This does not clear the table and cannot be played during 8 Cut."]],
+    15:[['Strength','Loses to an Ace.'],[names[ABILITY.devil],'If the Devil clears the table, each player may select a card or decline. If at least two select a card, they pass their cards simultaneously to the next participant in turn order.'],['Đ transfer','Take 1Đ from each opponent who declined and has at least 1Đ.'],['Five-card hand','The Devil and four Minor Aces make Five of a Kind.']],
     20:[['Reverse ranks','A normal play reverses number strength, or restores the normal order if already reversed.'],[names[ABILITY.resurrection],"The player who clears the table may recover one Minor card from another player's graveyard if they hold fewer than eight cards."]],
-    21:[[names[ABILITY.world],'Unless 11 Back is active, beat a single Major and clear the table immediately. This can also beat Major 8.'],['Five-card hand','Five Majors including The World make The World. Combine it with Majors 16–19 for High World.']],
+    21:[[names[ABILITY.world],'Unless 11 Back is active, beat a single Major and clear the table immediately.'],['Five-card hand','Five Majors including The World make The World.']],
 };
 const majorFlavor = [
     'The destination was still unwritten. A dog chased the Fool out onto the plank.',
@@ -126,18 +126,19 @@ export function cardInspectEnglish(card) {
     if (!card.major) {
         clauses=num===15?[
             ['Counter',`When played singly, a Major of the same suit can beat it (${suits[suit]}: Major ${counterNumbers[suit]}). That counter does not work during 11 Back.`],
-            ['Five-card hand','Counts as 1 only in an A–2–3–4–5 straight. Four Aces plus a fifth card make Elemental. If the fifth card is The Devil, it makes High Five of a Kind.'],
-            ['Payment','If you lose, each Ace left in your hand adds +1 han to your payment.'],
+            ['Five-card hand','Counts as 1 in an A–2–3–4–5 straight or in Five of a Kind with the Magician. Four Minor Aces plus the Fool (0), Magician (1), or Devil (15) make Five of a Kind. With any other fifth card, they make Four of a Kind.'],
+            ['Payment','If you lose, each Ace left in your hand adds +1Đ to your payment.'],
         ]:minor[num]??[];
     } else {
         const suitName=counters[num];
         clauses=suitName?[
-            ['Counters',`Counts as ${suitName}. Can beat singles matching that suit according to normal strength. It also beats a Minor Ace, except during 11 Back.`],
-            ['Five-card hand','Four Minor cards of the same suit make High Flush. Majors 16–19 plus one other Major make High Elemental, or High World with The World.'],
+            ['Colors',`White + ${suitName}. Counts as either color.`],
+            ['Counters',`As a single, it only answers ${suitName} cards. It can beat that ace except during 11 Back.`],
+            ['Five-card hand',`Can make a Flush with four white cards or four ${suitName} cards.`],
         ]:[...(major[num]??[])];
-        if (num>=16) clauses.push(['Major Arcana Clear','Play this as a normal single and clear the table yourself to earn +1 han.']);
+        if (num>=16) clauses.push(['Careening','Play this as a normal single and clear the table yourself to earn +1Đ.']);
         if (suitName||num===21) clauses.push(['Play condition','Cannot lead on an empty table unless it is your last card.']);
-        clauses.push(['Final Trump','Go out by playing this card on its own to earn +1 han.']);
+        clauses.push(['Final Trump','Go out by playing this card on its own to earn +1Đ.']);
     }
     return {effects:clauses.map(([label,text])=>({label,text})),flavor};
 }

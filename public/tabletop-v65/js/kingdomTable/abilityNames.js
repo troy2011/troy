@@ -1,6 +1,6 @@
 export const ABILITY = Object.freeze({
     hang: 'ハングドォーバー', resurrection: 'リザレクション', banish: 'バニッシュ',
-    mighty: 'マイティ・カット', justice: 'ライブリバース', clearance: '清めの盃',
+    mighty: 'マイティ・カット', clearance: 'クリスニング', grog: 'ダブルグロッグ',
     world: 'ワールドエンド', death: 'ザ・リーピング', devil: 'デッドマンズ・チェスト'
 });
 export function choiceAbility(round, card) {
@@ -19,7 +19,6 @@ export function playAbility(play, consequences) {
     for (const card of play.cards) {
         if (!card.major) continue;
         const label = card.num === 8 && (has('cut') || has('clear')) ? ABILITY.mighty
-            : card.num === 11 && has('back') ? ABILITY.justice
             : card.num === 14 && has('reset') ? ABILITY.clearance
             : card.num === 21 && card === play.cards[0] && has('clear') ? ABILITY.world : '';
         if (label) return { card, label };

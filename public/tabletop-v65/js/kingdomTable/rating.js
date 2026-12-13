@@ -34,6 +34,12 @@ export function calculateRating({ playerRating, opponentRatings, playerChips, op
     return { previous, rating, change: rating - previous, actual, expected, comparisons };
 }
 
+// Rate against the arms as ordinary seats, all at the captain's start rating.
+export function calculateKrakenRating(playerRating, playerChips, armChips) {
+    return calculateRating({playerRating, playerChips, opponentChips: armChips,
+        opponentRatings: armChips.map(() => playerRating)});
+}
+
 export function cpuLevel(rating) {
     const value = normalizeRating(rating);
     let lower = 0;

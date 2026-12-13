@@ -1,5 +1,5 @@
-import { CHAPTERS, ME } from './tutorialScript.js?v=full-locale-v1-dealer-first-v1';
-import { tutorialText, tutorialCopy, tutorialPageUrl, tutorialIsEnglish } from './tutorialLocale.js';
+import { CHAPTERS, ME } from './tutorialScript.js?v=173-death-1';
+import { tutorialText, tutorialCopy, tutorialPageUrl, tutorialIsEnglish } from './tutorialLocale.js?v=1-doubloon-v1-dealer-first-v1-christening-grog-v1-pirate-code-v1-pirate-flags-v2-mighty-clear-v1-role-names-v1-bundle-v160-english-audit-v1';
 
 const DONE_KEY = 'tarot-kingdom-tutorial:done';
 const $ = id => document.getElementById(id);

@@ -1,38 +1,38 @@
-import { ABILITY } from './abilityNames.js?v=pirate-ability-finish-han-v1';
-import { activeTableLanguage } from './tableLocale.js?v=6';
-import { cardInspectEnglish } from './cardAbilityEnglish.js?v=1';
+import { ABILITY } from './abilityNames.js?v=pirate-ability-finish-han-v1-christening-grog-v1-pirate-code-v1';
+import { activeTableLanguage } from './tableLocale.js?v=english-audit-v1';
+import { cardInspectEnglish } from './cardAbilityEnglish.js?v=174-dual-color';
 // Static, turn-independent TCG-style text for the 78 cards.
 const SUITS = {wand:'ワンド',cup:'カップ',sword:'ソード',coin:'ペンタクル'};
 const COUNTERS = {wand:19,cup:17,sword:16,coin:18};
-const COUNTER_SUITS = {16:'ソード',17:'カップ',18:'ペンタクル',19:'ワンド'};
+const COUNTER_COLORS = {16:'黄',17:'青',18:'緑',19:'赤'};
 
 const BACK = ['11バック','数字の強弱を反転。反転中なら元に戻す。場流し・コールで解除。5枚役の順位はそのまま。'];
 const CUT = ['8カット','1枚出し：次の手はコールかパスのみ。2枚以上：ただちに場を流す。'];
 const LOCK = ['ロック','同スートの1枚場にこの札で返すと、以後は同スートか節制のみ。場流し・コールで解除。'];
-const LAST = ['切札','このカード単体で最後に出して上がると＋1翻。'];
-const CLEAR = ['大札流し','この札を1枚で通常出しし、自分が場を流すと＋1翻。'];
+const LAST = ['切札','このカード単体で最後に出して上がると＋1Đ。'];
+const CLEAR = ['カリーニング','この札を1枚で通常出しし、自分が場を流すと＋1Đ。'];
 const OPEN = ['出す条件','空の場には出せない。最後の1枚なら出せる。'];
 
 const MINOR = {
     5:[['スキップ','通常出しした小札5の枚数だけ次の席を飛ばす。大札5は2席分。']],
     8:[CUT],
     11:[BACK],
-    12:[[ABILITY.banish,'場を流した時、手札1枚を除外してよい。最後の1枚でも上がれる。']],
+    12:[[ABILITY.banish,'場を流した時、手札を1枚手放せる。小札は墓地へ、大札は除外。最後の1枚でも上がれる。']],
     13:[LOCK], 14:[LOCK],
 };
 
 const MAJOR = {
-    0:[['ワイルド','5枚役で足りない数字を補う。スートは持たず、小札Aの代用は不可。'],['5枚役','小札A4枚と組むとエレメンタル。']],
-    1:[['全スート','数字は1。全4スートを持ち、ロックやフラッシュにも使える。']],
-    5:[['Wスキップ','通常出しで次の2席を飛ばす。小札5は1枚につきさらに1席。']],
-    8:[[ABILITY.mighty,'次の手は世界でしか返せない。']],
-    11:[[ABILITY.justice,'数字の強弱を反転。'],['正義執行','11バックを解除すると＋1翻。']],
+    0:[['数字0／ジョーカー','通常出しでは数字0。5枚役で足りない数字を補う。色は持たない。'],['5枚役','小札A4枚と組むとファイブカード。']],
+    1:[['すべての色','数字は1。すべての色を持ち、ロックやフラッシュにも使える。'],['5枚役','小札A4枚と組むと、1のファイブカード。']],
+    5:[[ABILITY.grog,'通常出しで次の2席を飛ばす。小札5は1枚につきさらに1席。']],
+    8:[[ABILITY.mighty,'場を確実に流す']],
+    11:[['11バック','数字の強弱を反転。'],['パイレーツ・コード','11バックを解除すると＋1Đ。']],
     12:[[ABILITY.hang,'場を流した時、手札1枚を手札が最少の相手へ渡してよい。同数なら今の手番方向で最も近い相手。最後の1枚を渡しても上がれる。']],
-    13:[[ABILITY.death,'1枚で出して場を流した時、各相手は一番強い小札11〜14を1枚捨てる。11バック中は強弱が逆。手札の最後の1枚は捨てない。']],
-    14:[[ABILITY.clearance,'通常出しでロック・11バック・審判の回収待ちを解除。1つ以上解除すると＋1翻。場は流さず、8カット中は出せない。']],
-    15:[['強弱','Aに負ける。'],[ABILITY.devil,'1枚で出して場を流した時、全員が手札1枚を選ぶか見送る。2人以上が選べば、今の手番方向で次の参加者へ同時に渡す。'],['翻の移動','見送った相手の蓄積翻から1翻ずつ得る。0翻からは取れない。'],['5枚役','小札A4枚と組むとハイファイブカード。']],
+    13:[[ABILITY.death,'死神を含む札を通常出しして場を流した時、各相手は一番強い札（白札も対象）を1枚捨てる。11バック中は強弱が逆。手札の最後の1枚は捨てない。']],
+    14:[[ABILITY.clearance,'通常出しでロック・11バック・審判の回収待ちを解除。1つ以上解除すると＋1Đ。場は流さず、8カット中は出せない。']],
+    15:[['強弱','Aに負ける。'],[ABILITY.devil,'悪魔で場を流した時、全員が手札1枚を選ぶか見送る。2人以上が選べば、今の手番方向で次の参加者へ同時に渡す。'],['Đの移動','見送った相手の蓄積Đから1Đずつ得る。0Đからは取れない。'],['5枚役','小札A4枚と組むとファイブカード。']],
     20:[['強弱反転','通常出しで数字の強弱を反転。反転中なら元に戻す。'],[ABILITY.resurrection,'場を流した人は、手札が8枚未満なら、ほかの人の墓地から小札1枚を回収してよい。']],
-    21:[[ABILITY.world,'11バック中でなければ、大札1枚に返して即流し。大札8にも返せる。'],['5枚役','世界を含む大札5枚でザ・ワールド。16〜19と組むとハイワールド。']],
+    21:[[ABILITY.world,'11バック中でなければ、大札1枚に返して即流し。'],['5枚役','世界を含む大札5枚でザ・ワールド。']],
 };
 
 const MAJOR_FLAVOR = [
@@ -109,17 +109,18 @@ export function cardInspectDetails(card, language = activeTableLanguage()) {
         if (language === 'en') return cardInspectEnglish(card);
         const clauses = num === 15 ? [
             ['天敵',`1枚場では同スートの大札（${SUITS[suit]}は${COUNTERS[suit]}）に返される。11バック中は返されない。`],
-            ['5枚役','A・2・3・4・5だけ1として扱う。A4枚＋1枚でエレメンタル。5枚目が悪魔ならハイファイブカード。'],
-            ['支払い','負けた時、手札のA1枚につき支払い＋1翻。'],
+            ['5枚役','AはA・2・3・4・5の並びと、魔術師とのファイブカードで1。A4枚に愚者・魔術師・悪魔のどれかを足すとファイブカード。'],
+            ['支払い','負けた時、手札のA1枚につき支払い＋1Đ。'],
         ] : MINOR[num] ?? [];
         return format(clauses, MINOR_FLAVOR[suit][num-2]);
     }
     if (num < 0 || num > 21) return EMPTY();
     if (language === 'en') return cardInspectEnglish(card);
-    const counter = COUNTER_SUITS[num];
+    const counter = COUNTER_COLORS[num];
     const base = counter ? [
-        ['返せる札',`${counter}を持つ。同スートの1枚場に強弱どおりに返す。小札Aにも返せるが、11バック中は不可。`],
-        ['5枚役','同スートの小札4枚と組むとハイフラッシュ。16〜19＋大札1枚でハイエレメンタル、世界ならハイワールド。'],
+        ['持っている色',`白＋${counter}。白札としても、${counter}の札としても使える。`],
+        ['返せる札',`1枚で返せるのは${counter}の札。小札Aにも返せるが、11バック中は不可。`],
+        ['5枚役',`白札4枚、または${counter}の札4枚とフラッシュを作れる。`],
     ] : MAJOR[num] ?? [];
     const clauses = [...base];
     if (num >= 16) clauses.push(CLEAR);

@@ -1,6 +1,9 @@
-import { localizeRuleDocument } from './ruleDocumentLocale.js?v=1';
+import { localizeRuleDocument } from './ruleDocumentLocale.js?v=shared-rulebook-take-v1-english-audit-v1-skip-pass-v1';
 
 localizeRuleDocument();
+if (document.documentElement.lang === 'en') {
+    for (const note of document.querySelectorAll('[data-app-only][data-en]')) note.textContent = note.dataset.en;
+}
 
 // The rules book: a chapter list that fits the screen, each chapter read in its own sheet.
 // Every open chapter is a history entry (#eight, #reply, ...), so the browser's back button closes it.

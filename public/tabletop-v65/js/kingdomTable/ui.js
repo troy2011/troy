@@ -1153,17 +1153,22 @@ function playEffects(events, fieldBefore, feedback) {
         case 'start': {
             const hand = [...$('ktHand').children];
             const dealt = Fx.deal(hand, deckBox());
-            hand.forEach((_, index) => Sfx.play('deal', (120 + index * 55) / 1000));
+            hand.forEach((_, index) => Sfx.play('deal', (120 + index * 22) / 1000));
             const first = $('ktFieldCards').querySelector('.kt-field-top .kt-card');
-            if (first) {
+            if (first && Fx.moving()) {
                 first.classList.add('is-arriving');
-                arrived=Fx.fly(backCard(), deckBox(), Fx.fieldCardPose(first), { duration: 320, delay: dealt }).then(() => {
-                    first.classList.remove('is-arriving');
-                    first.classList.add('is-landed');
-                });
-                Sfx.play('card', (dealt + 320) / 1000);
-            }
-            at = Math.max(at, dealt + 360);
+                const pose = Fx.fieldCardPose(first);
+                arrived = Fx.untilPresentationReady(done => Fx.after(0, dealt.ready, () => {
+                    Fx.fly(backCard(), deckBox(), pose, { duration: 320 }).then(() => {
+                        first.classList.remove('is-arriving');
+                        first.classList.add('is-landed');
+                        Sfx.play('card');
+                        done();
+                    });
+                }));
+                gateFieldSweep(arrived);
+            } else if (first) Sfx.play('card');
+            at = Math.max(at, dealt.ms + 360);
             if (event.type === 'start' && online.view?.members[round.turn]?.cpu && isCpuOpening(round)) {
                 gateFieldSweep(Fx.untilPresentationReady(done => Fx.after(0, arrived, () => Fx.later(CPU_OPENING_MS, done))));
             }

@@ -1,12 +1,14 @@
 // Tarot Kingdom, table version: a plain computer player. It only uses what a player at the table can see:
 // its own hand, the field and the public state.
-import { listMoves, options, numberKey, evaluateRole, suitsOf, roleStrength, trashCandidates, exchangeCandidates, ferryCandidates } from './rules.js?v=suit-opposition-v1-finish-han-v1-auto-pass-v1-dealer-first-v1';
-import { selectedCardEffect } from './selectedCardEffect.js?v=suit-opposition-v1-finish-han-v1-dealer-first-v1';
+import { listMoves, options, numberKey, evaluateRole, suitsOf, roleStrength, trashCandidates, exchangeCandidates, ferryCandidates } from './rules.js?v=180-fool-after-number';
+import { selectedCardEffect } from './selectedCardEffect.js?v=173-death-1';
 import { cpuLevel } from './rating.js';
 
 export const CPU_TURN_MS = 500;
 export const CPU_PASS_MS = 250;
 export const CPU_OPENING_MS = 1000;
+export const BEGINNER_CPU_MAX_RATING = 1100;
+const BEGINNER_ENDGAME_HAND = 4;
 const PLAYER_ACTIONS = new Set(['play', 'pass', 'draw', 'cede']);
 export function isCpuOpening(round) {
     return !!round?.events.some(event => event.type === 'start') &&
@@ -46,7 +48,7 @@ function cost(state, hand, move) {
     return strength(state, card) + major + broken * 6 - move.cards.length * 4;
 }
 
-function chooseStandardAction(state, p) {
+function chooseStandardAction(state, p, { saveStrongCard = true } = {}) {
     const hand = state.players[p].hand;
     if (state.phase === 'trash') {
         const candidates = trashCandidates(state, p);
@@ -62,7 +64,7 @@ function chooseStandardAction(state, p) {
     if (!moves.length) return opts.canDraw ? { type: 'draw' } : { type: 'pass' };
     const best = moves.reduce((a, b) => (cost(state, hand, b) < cost(state, hand, a) ? b : a));
     // Hold a top card back while the hand is still long and passing is allowed.
-    if (opts.canPass && best.type === 'normal' && hand.length >= 5 && best.cards.length < hand.length
+    if (saveStrongCard && opts.canPass && best.type === 'normal' && hand.length >= 5 && best.cards.length < hand.length
         && strength(state, best.cards[0]) >= 15) return { type: 'pass' };
     return { type: 'play', ids: best.cards.map((c) => c.id), kind: best.type };
 }
@@ -115,7 +117,9 @@ function plannedCost(state, p, move, leads) {
     return score;
 }
 
-export function chooseAction(state, p, { rating, random = Math.random } = {}) {
+export function chooseAction(state, p, { rating, random = Math.random,
+    beginnerEndgame = Number.isFinite(rating) && rating <= BEGINNER_CPU_MAX_RATING,
+} = {}) {
     if(state.phase==='ferry'){
         const next=ferryCandidates(state,p).sort((a,b)=>a.num-b.num)[0];
         return {type:'ferry',id:next?.id??null};
@@ -187,12 +191,20 @@ export function chooseAction(state, p, { rating, random = Math.random } = {}) {
     const winning = moves.find(move => move.cards.length === hand.length);
     if (winning) return asPlay(winning);
     if (!moves.length) return opts.canDraw ? { type: 'draw' } : { type: 'pass' };
-    if (level === 1) return chooseStandardAction(state, p);
+    // Beginners do not plan a strong last card. In a short hand, get rid of
+    // as many cards as possible, spending stronger legal cards first on ties.
+    if (beginnerEndgame && hand.length <= BEGINNER_ENDGAME_HAND) {
+        const power = move => move.cards.reduce((sum, card) => sum + strength(state, card), 0);
+        const best = moves.reduce((a, b) => b.cards.length > a.cards.length
+            || (b.cards.length === a.cards.length && power(b) > power(a)) ? b : a);
+        return asPlay(best);
+    }
+    if (level === 1) return chooseStandardAction(state, p, { saveStrongCard: !beginnerEndgame });
     if (level === 0) {
         if (opts.canPass && random() < 0.18) return { type: 'pass' };
         return asPlay(moves[Math.floor(random() * moves.length)]);
     }
-    if (level === 2) {
+    if (level === 2 || beginnerEndgame) {
         const best = moves.reduce((a, b) => b.cards.length > a.cards.length
             || (b.cards.length === a.cards.length && strength(state, b.cards[0]) < strength(state, a.cards[0])) ? b : a);
         return asPlay(best);

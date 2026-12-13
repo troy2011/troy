@@ -45,12 +45,12 @@ export function cutinPortrait(face) {
 export const roleAnticipationMs = (alreadyPaced, random = Math.random) => alreadyPaced ? 0 : 240 + Math.floor(random() * 281);
 
 // Keep the cut-in and card launches on the same cancellable presentation gate.
-export function startRoleLanding(fx, { at, sweepBefore, face, live, launch }) {
+export function startRoleLanding(fx, { at, sweepBefore, face, live, launch, onGlint }) {
     return fx.untilRoleReady(finish => fx.after(at, sweepBefore, () => {
         if (!live()) { finish(); return; }
         fx.roleCutin(face, () => {
             if (!live()) { finish(); return; }
             launch(finish);
-        });
+        }, onGlint ? () => { if (live()) onGlint(); } : undefined);
     }));
 }
