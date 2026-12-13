@@ -1,0 +1,50 @@
+TAROT KINGDOM: play-time Major Arcana sound cues
+All three CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+hanged-rope.ogg: "rope leathery creaking.wav", vestibule-door
+https://freesound.org/people/vestibule-door/sounds/664929/
+death-wind.ogg: "Wind whistle 1", Sadiquecat
+https://freesound.org/people/Sadiquecat/sounds/770280/
+devil-chain.ogg: "Big Metal Chain", qubodup (adapted from a CC0 recording by miguelstar2)
+https://freesound.org/people/qubodup/sounds/199282/
+Edited from public CC0 audio previews; short excerpt, EQ, level and fades.
+Tower, Star, Moon and Sun: original synthesized cues (no external audio).
+
+Judgement resurrection choir: 効果音辞典「神々しい光」（男声合唱）.
+https://sounddictionary.info/battle-1/
+https://sounddictionary.info/terms-of-use/
+Edited and encoded for the in-game resurrection cue. Do not redistribute as a sound asset.
+
+Action resolution sounds: 効果音辞典 (edited for in-game use only; no redistribution as sound assets).
+arcana-strength-v1.ogg: 獣モンスターの叫び1 (https://sounddictionary.info/battle-1/)
+arcana-death-v1.ogg: 剣で斬る2 (https://sounddictionary.info/battle-1/)
+arcana-devil-v1.ogg: 呪い魔法 (https://sounddictionary.info/battle-1/)
+arcana-hanged-v1.ogg: 風切り音1 (https://sounddictionary.info/battle-1/)
+arcana-temperance-v1.ogg: 状態異常回復魔法 (https://sounddictionary.info/battle-1/)
+arcana-world-v1.ogg: 魔法詠唱 (https://sounddictionary.info/battle-1/)
+arcana-tower-v1.ogg: 巨大モンスターが倒れる (https://sounddictionary.info/battle-1/) + 家が倒壊 (https://sounddictionary.info/battle-1/)
+arcana-star-v1.ogg: 輝く秘宝 (https://sounddictionary.info/anime-1/)
+arcana-moon-v1.ogg: 幽霊出現2 (https://sounddictionary.info/anime-1/)
+arcana-sun-v1.ogg: まぶしい太陽 (https://sounddictionary.info/anime-1/)
+arcana-justice-v1.ogg: 刀をチャキッと構える (https://sounddictionary.info/battle-1/)
+arcana-skip-v1.ogg: 風切り音2 (https://sounddictionary.info/battle-1/)
+arcana-knight-v1.ogg: 幽霊出現1 (https://sounddictionary.info/anime-1/)
+
+2026-12-02: Second revisions, edited for game playback.
+arcana-hanged-v2.ogg: 古びた木のドアを開ける1 (https://sounddictionary.info/life-1/)
+arcana-world-v2.ogg: 文字出現インパクト1 (https://sounddictionary.info/anime-1/)
+arcana-world-impact-v1.ogg: 文字出現インパクト2 (https://sounddictionary.info/anime-1/)
+arcana-moon-v2.ogg: 恐怖2 (https://sounddictionary.info/anime-1/)
+arcana-knight-v2.ogg: 文字出現インパクト3 (https://sounddictionary.info/anime-1/)
+
+2026-12-03: World uses only 文字出現インパクト2 (arcana-world-impact-v1.ogg).
+arcana-temperance-v2.ogg: CC0 water pour (astonedf / 841426) and water effects (DenysFontanarosa / 579752).
+arcana-skip-v2.ogg: CC0 wood impacts (sadlyshoe / 544266), hollow wood (alegemaate / 364704), and a little water.
+See the tabletop sound credits for source links.
+arcana-sun-v4.ogg: キラキラ光る (https://sounddictionary.info/anime-1/); edited for in-game use only.
+
+2026-12-05: World now uses 文字出現インパクト3 at card landing.
+arcana-world-impact-v2.ogg: 文字出現インパクト3 (https://sounddictionary.info/anime-1/)
+
+role-cutin-chime-v2.ogg: Onomatopoeia Flash 13-2 (High / Short), OtoLogic, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), https://otologic.jp/free/se/flash01.html. Trimmed, gain-adjusted, faded and converted to Ogg Vorbis.
+last-card-flash04-v1.ogg: Onomatopoeia Flash 04-1 (Low / Long), OtoLogic, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), https://otologic.jp/free/se/flash01.html. Trimmed, gain-adjusted, faded and converted to Ogg Vorbis.
+arcana-star-v3.ogg: Bell Accent 09-1 (Dry), OtoLogic, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), https://otologic.jp/free/se/bell-accent01.html. Trimmed, gain-adjusted at playback, faded and converted to Ogg Vorbis.

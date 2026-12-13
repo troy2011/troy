@@ -1,0 +1,54 @@
+.kt-role-ladder {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  inset-inline-start: 2px;
+  width: max-content;
+  margin: 0;
+  padding: 3px 5px;
+  background: linear-gradient(90deg, rgb(11 7 4 / 44%), rgb(11 7 4 / 20%) 88%, rgb(11 7 4 / 12%));
+  border-radius: 2px;
+  color: #fff;
+  pointer-events: none;
+  user-select: none;
+  font: 750 9px/1.22 system-ui, sans-serif;
+  text-shadow: 0 1px 2px #201208, 0 0 3px #201208;
+}
+.kt-role-ladder ol { display: block; list-style: none; padding: 0; margin: 0; }
+.kt-role-ladder li { white-space: nowrap; opacity: var(--kt-role-label-opacity, .76); }
+.kt-role-ladder li[data-unavailable] { opacity: var(--kt-role-weaker-opacity, .58); }
+.kt-role-ladder li[aria-current="true"] {
+  color: #ffdf94;
+  font-weight: 950;
+  opacity: 1;
+  text-shadow: 0 1px 2px #2c1404, 0 0 3px #ffe3ab, 0 0 6px #ffc270, 0 0 10px #ffb559;
+}
+.kt-role-ladder li { position: relative; padding-inline-start: 5px; }
+.kt-role-ladder li[data-playable]::before {
+  content: ""; position: absolute; top: 50%; inset-inline-start: 0; translate: 0 -50%;
+  width: 3px; height: 3px; border-radius: 50%; background: #ffd57b;
+}
+.kt-role-ladder[data-layout="compact"] { font-size: 9px; line-height: 1.15; }
+.kt-role-ladder[data-layout="tight"] { font-size: 8.5px; line-height: 1.10; padding: 0; letter-spacing: -.32px; }
+
+/* Strong, clean Japanese strokes, only in the localized guide. */
+.kt-role-ladder[data-language="ja"] {
+  font-family: "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  font-weight: 850;
+  --kt-role-label-opacity: .84;
+  --kt-role-weaker-opacity: .64;
+  font-size: 11px;
+  line-height: 1.12;
+}
+.kt-role-ladder[data-language="ja"][data-layout="compact"] { font-size: 10px; }
+.kt-role-ladder[data-language="ja"][data-layout="tight"] { font-size: 8.5px; }
+.kt-role-ladder[data-layout="tight"] li { padding-inline-start: 3px; }
+.kt-role-ladder[data-layout="tight"] li::before { width: 2px; height: 2px; }
+
+/* Anchor the shared suit key just above the left side of the local nameplate. */
+.kt-suit-guide-anchor { position:absolute; inset-inline-start:calc(var(--kt-role-gutter, 0px) + clamp(20px, 7vw, 34px)); inset-block-end:100%; }
+
+/* On short phones, free the left edge without moving the cards or buttons. */
+@media (max-width: 345px) and (max-height: 640px) {
+  #ktLocalPlayer { --kt-role-gutter: 61px; padding-inline-start: var(--kt-role-gutter); }
+}

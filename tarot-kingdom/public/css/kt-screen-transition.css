@@ -1,0 +1,21 @@
+/* A short lantern-dark cut between the tavern and the table. */
+.kt-screen-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 21;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 40%, #2d1a0c 0%, #160e08 53%, #0b0806 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kt-screen-veil { display: none; }
+}
+
+/* The rulebook is a separate same-origin document. Unsupported browsers
+   fall back to their normal navigation without delaying the click. */
+@view-transition { navigation: auto; }
+::view-transition-group(root) { animation-duration: 230ms; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-group(root) { animation-duration: 0s; }
+}

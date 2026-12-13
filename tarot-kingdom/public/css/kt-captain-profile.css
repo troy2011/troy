@@ -1,0 +1,47 @@
+.kt-captain-link[hidden]{display:none}
+.kt-captain-link{display:block;min-height:44px;margin:4px auto 0;padding:6px 12px;border:0;background:none;color:#f0d6a3;font:700 .88rem/1.4 system-ui,sans-serif;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
+.kt-captain-link--incomplete {
+  width: min(100%, 17rem);
+  min-height: 46px;
+  margin: 8px auto 0;
+  padding: 8px 32px;
+  position: relative;
+  border: 1px solid #ad8050;
+  border-radius: 6px;
+  background: #3c2a1d;
+  color: #fff2d7;
+  font-size: .96rem;
+  text-decoration: none;
+}
+.kt-captain-link--incomplete::after {
+  content: "";
+  position: absolute;
+  width: .43rem;
+  height: .43rem;
+  inset-inline-end: 1rem;
+  inset-block-start: 50%;
+  border-block-start: 1px solid #e7bb81;
+  border-inline-end: 1px solid #e7bb81;
+  transform: translateY(-50%) rotate(45deg);
+}
+@media (hover: hover) {
+  .kt-captain-link--incomplete:hover { background: #503626; }
+}
+.kt-captain-link:focus-visible{outline:2px solid #f5cf7d;outline-offset:2px;border-radius:4px}
+.kt-captain-profile{width:min(calc(100% - 24px),426px);max-height:min(92dvh,680px)}
+.kt-captain-name{display:grid;gap:6px}
+.kt-captain-name input{box-sizing:border-box;width:100%;min-height:44px;padding:8px 10px;border:1px solid #92795a;border-radius:6px;background:#100e0c;color:#fff4e2;font:inherit;font-size:16px}
+.kt-captain-crew{min-inline-size:0;margin:0;padding:0;border:0}
+.kt-captain-crew legend{font-weight:700}
+.kt-captain-crew p{margin:2px 0 7px;color:#dbc7ac;font-size:.875rem}
+.kt-captain-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.kt-captain-option{min-width:0;min-height:62px;display:grid;place-items:center;align-content:center;gap:3px;padding:4px 2px;border:1px solid #68523e;border-radius:6px;background:#292018;color:#f4e8d6;text-align:center}
+.kt-captain-option span{font-size:.75rem;line-height:1.2;overflow-wrap:anywhere}
+.kt-captain-option img{width:34px;height:34px}
+.kt-captain-option[aria-pressed=true]{border-color:#f5cf7d;background:#463020;box-shadow:inset 0 0 0 1px #f5cf7d}
+.kt-captain-actions{display:grid;grid-template-columns:1fr auto;gap:8px}
+.kt-captain-status{margin:0;color:#f5d28c;font-size:.875rem}
+.kt-captain-status:empty{display:none}
+.kt-captain-profile .kt-avatar-shop-head{gap:8px;padding:10px 13px}
+.kt-captain-profile .kt-avatar-shop-head h2{font-size:clamp(16px,5.5vw,21px);line-height:1.2;letter-spacing:0}
+.kt-captain-profile .kt-avatar-shop-close{flex:none;white-space:nowrap;min-width:44px;padding-inline:9px}

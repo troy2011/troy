@@ -1,0 +1,81 @@
+/* A little amber firefly, not a character panel. Never captures a tap. */
+.kt-guide-firefly {
+  position: absolute;
+  inline-size: 13px;
+  block-size: 13px;
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 58%, #fff7dc 0 1.3px, #ffcc75 1.7px 2.6px, transparent 3.4px),
+    radial-gradient(circle at 50% 58%, #f9b75855, transparent 66%);
+  filter: drop-shadow(0 0 3px #f6af5fa8);
+}
+.kt-guide-firefly::before,.kt-guide-firefly::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  width: 5px;
+  height: 3px;
+  background: linear-gradient(90deg, #ffe7b577, #fff1cdda);
+  border-radius: 75% 25% 75% 25%;
+}
+.kt-guide-firefly::before { left: 1px; transform: rotate(37deg); }
+.kt-guide-firefly::after { right: 1px; transform: scaleX(-1) rotate(37deg); }
+.kt-home-install-firefly { top: 2px; left: calc(100% - 4px); }
+.kt-first-voyage .kt-voyage-reading-light {
+  top: calc(50% - 6px);
+  inset-inline-start: 2px;
+  z-index: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kt-guide-firefly { opacity: .82; }
+}
+
+.kt-voyage-guide-anchor { position: relative; }
+.kt-voyage-button-light { top: 3px; inset-inline-end: 6px; z-index: 1; }
+
+/* Only the last-card guide is brighter. No flashed background, sound, or input capture. */
+.kt-last-card-guide {
+  position: fixed;
+  z-index: 1;
+  translate: -50% -50%;
+  inline-size: 30px;
+  block-size: 30px;
+  opacity: .95;
+  background:
+    radial-gradient(circle, #fffbeb 0 3.6px, #ffe3a0 4.1px 6px, #edaa50 6.5px 7.2px, transparent 8px),
+    radial-gradient(circle, #edaf6977, #cf863333 51%, transparent 72%);
+  filter: drop-shadow(0 1px 2px #2b140e) drop-shadow(0 0 4px #ffb8548c);
+}
+.kt-last-card-guide::before,.kt-last-card-guide::after {
+  top: 6px;
+  width: 9px;
+  height: 5px;
+  background: linear-gradient(90deg, #ffcf8366, #fff6d7);
+}
+.kt-last-card-guide::before { left: 4px; }
+.kt-last-card-guide::after { right: 4px; }
+/* A short taper follows the light so the direction reads on the bright tabletop. */
+.kt-last-card-guide-tail {
+  position: absolute;
+  right: 50%;
+  top: calc(50% - 2px);
+  inline-size: 34px;
+  block-size: 4px;
+  border-radius: 75% 20% 20% 75%;
+  background: linear-gradient(90deg, transparent, #ffc982a6 65%, #fff6d3);
+  transform: rotate(var(--kt-guide-heading));
+  transform-origin: right center;
+  opacity: .93;
+  transition: opacity 170ms ease-out;
+}
+.kt-last-card-guide.is-arrived .kt-last-card-guide-tail { opacity: 0; }
+.kt-last-card-guide.is-settled {
+  background:
+    radial-gradient(circle, #fffbeb 0 3.6px, #ffe3a0 4.1px 6px, transparent 7px),
+    radial-gradient(circle, transparent 10px, #ffd18ca8 10.6px 11.4px, transparent 12px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .kt-last-card-guide { opacity: .95; }
+}

@@ -1,0 +1,8 @@
+/* Desaturate the live scene rather than covering it with a white flash. */
+.kt-world-hush {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-backdrop-filter: grayscale(1);
+  backdrop-filter: grayscale(1);
+}

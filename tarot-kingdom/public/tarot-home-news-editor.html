@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ホームのニュース編集 | タロットキングダム</title>
+<link rel="stylesheet" href="css/tarot-home-news-editor.css?v=1">
+<script type="module" src="js/kingdomTable/homeNewsEditor.js?v=1"></script>
+</head>
+<body>
+<main>
+  <a href="/tarot-kingdom-table.html">ホームに戻る</a>
+  <h1>ホームのニュース</h1>
+  <p id="status" role="status">編集権限を確認中…</p>
+  <form id="editor" hidden>
+    <label for="mode">表示するニュース</label>
+    <select id="mode" name="mode">
+      <option value="automatic">クラーケン襲来待ちの告知に戻す</option>
+      <option value="custom">入力した文面を流す</option>
+      <option value="off">ニュース欄を表示しない</option>
+    </select>
+    <fieldset id="messages" hidden>
+      <legend>ニュースの文面</legend>
+      <label for="ja">日本語</label>
+      <textarea id="ja" name="ja" maxlength="180" rows="3"></textarea>
+      <label for="en" lang="en">English</label>
+      <textarea id="en" name="en" maxlength="180" rows="3" lang="en"></textarea>
+    </fieldset>
+    <button type="submit">保存する</button>
+  </form>
+  <a id="line" href="/tarot-kingdom-table.html" hidden>ゲーム画面でLINEログイン</a>
+</main>
+</body>
+</html>

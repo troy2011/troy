@@ -1,0 +1,22 @@
+// Brief recipes for the role-record screen; secret descriptions come from their flag definitions.
+export const roleRecordDetails = Object.freeze({
+    '1': ['数字が連続する5枚。AはA・2・3・4・5のときだけ1として使えます。', 'Five consecutive ranks. An Ace can be low only in A–2–3–4–5.'],
+    '2': ['同じスートの5枚、または大札5枚。上位の役ができていればそちらを優先します。', 'Five cards sharing a suit, or five Major Arcana cards. A stronger completed hand takes precedence.'],
+    '3': ['同じ数字3枚と、別の同じ数字2枚。', 'Three cards of one rank and two of another rank.'],
+    '4': ['同じ数字4枚と、別の札1枚。小札A4枚に愚者（0）・魔術師（1）・悪魔（15）のいずれかを足すとファイブカードになります。', 'Four cards of one rank and a fifth card. Four Minor Aces plus the Fool (0), Magician (1), or Devil (15) make Five of a Kind instead.'],
+    '5': ['世界（大札21）を含む大札5枚。', 'Five Major Arcana cards including The World (21).'],
+    '7': ['同じ数字の札5枚。または小札A4枚に愚者（0）・魔術師（1）・悪魔（15）のいずれか。', 'Five cards of the same rank, or four Minor Aces plus the Fool (0), Magician (1), or Devil (15).'],
+    '6': ['同じスートで、数字が連続する5枚。', 'Five consecutive ranks of the same suit.'],
+    '8': ['同じスートの11・12・13・14・A。', '11, 12, 13, 14 and Ace of the same suit.'],
+    'triplet': ['同じ数字を3枚まとめて通常出しすると＋1Đ。', 'Earn +1Đ by playing three cards of the same rank as a regular play.'],
+    'piece-of-eight': ['最初の手札8枚が、数字の重複なしですべて偶数か奇数なら配札だけで上がり。', 'Go out at the deal if all eight opening cards have distinct ranks and are all even or all odd.'],
+    'justice-execution': ['正義（大札11）を出して11バックを解除すると＋1Đ。', 'Earn +1Đ by playing Justice (11) to end 11 Back.'],
+    'temperance-clear': ['節制（大札14）でロック・11バック・審判の回収待ちのいずれかを解除すると＋1Đ。', 'Earn +1Đ by playing Temperance (14) to lift a Lock, end 11 Back or cancel Judgement’s pending recovery.'],
+    'five-card-finish': ['5枚役で上がると＋1Đ。中央の札を奪って上がっても付きます。', 'Earn +1Đ for going out with a five-card hand, including one made by taking the center card.'],
+    'no-quarter-win': ['出せる札があるのにパスし、その局で一度も札を出さなかった相手がいる状態で上がる。該当する相手だけ支払いが＋1Đ。', 'Go out while at least one opponent has passed on a legal play and laid no cards that round. Only qualifying opponents pay an extra 1Đ.'],
+    'broadside': ['同じ局で5枚役を2回出すと＋3Đ。中央の札を奪って作った役も、相手に返された役も数えます。', 'Earn +3Đ by playing two five-card hands in the same round. Hands made by taking the center card and hands later beaten both count.'],
+    'double-broadside': ['同じ試合の別の局でもう一度ブロードサイドを達成すると、＋3Đの代わりに＋6Đ。', 'Achieve Broadside again in a different round of the same match to earn +6Đ instead of +3Đ.'],
+    'plunder-and-burn': ['上がって、ほかの全員のチップを0にする。加点はありません。', 'Go out and reduce every opponent’s chips to zero. No extra Đ.'],
+    'final-trump': ['最後の1枚として大札を出して上がると＋1Đ。', 'Earn +1Đ by legally playing a Major Arcana card as your last card.'],
+    'careening': ['大札16〜21を1枚で出し、その札で場を流すと＋1Đ。直接上がった場合は切札になります。', 'Earn +1Đ by playing a single Major Arcana 16–21 and clearing the table with it. Going out instead earns Final Trump.'],
+});

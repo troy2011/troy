@@ -1,0 +1,636 @@
+{
+  "schema": 1,
+  "source": "TROY",
+  "files": [
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/abilityNames.js",
+      "sites": "public/js/kingdomTable/abilityNames.js",
+      "sha256": "ddf96d3f38dc3ac4c45e92bb57274d9000b1d7a46eae46607271dea246bd1ab4",
+      "size": 1557
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/ai.js",
+      "sites": "public/js/kingdomTable/ai.js",
+      "sha256": "490cca3e789de5f00363fe2ef0c1444cade550c4ca5d4bea9b5216592d20bc49",
+      "size": 11519
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/cardAbility.js",
+      "sites": "public/js/kingdomTable/cardAbility.js",
+      "sha256": "fa63425cdceec6e622321ab02a76f72a585cf3fd300bbe4ca3f5980018852ce1",
+      "size": 12188
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/cardAbilityEnglish.js",
+      "sites": "public/js/kingdomTable/cardAbilityEnglish.js",
+      "sha256": "13e75f7ee1f60bcd03d934a9d0934f3eb58a2baa2da70b543c51fc11bfa9ef64",
+      "size": 11785
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/cheerPlan.js",
+      "sites": "public/js/kingdomTable/cheerPlan.js",
+      "sha256": "1689aa7658c8c8a6dbb42e149ecce242ef06c5acbde656c7b450a7ba46da0835",
+      "size": 928
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/choiceFocus.js",
+      "sites": "public/js/kingdomTable/choiceFocus.js",
+      "sha256": "728522e0c3ba3f9b5f938394e3d4eda14dfbf3ba09252d8f1537d58c13f4b127",
+      "size": 1626
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/effects.js",
+      "sites": "public/js/kingdomTable/effects.js",
+      "sha256": "ad69aeac21eb9b7d9da7a2b33f2125b2cfb8909612657876abf77a162dabbcbc",
+      "size": 30441
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/handInspect.js",
+      "sites": "public/js/kingdomTable/handInspect.js",
+      "sha256": "8fb918f6d60db71fd746cf9e18264b5741c999d21423babeaf7f7db4baee6c7d",
+      "size": 2195
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/handOrder.js",
+      "sites": "public/js/kingdomTable/handOrder.js",
+      "sha256": "4ccbe914b38a5095704a6b76eb64e2ae935c7068d9cdc0c9f92a5ef4b9419a41",
+      "size": 5033
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/match.js",
+      "sites": "public/js/kingdomTable/match.js",
+      "sha256": "2f185f00bb1792b01309f6f5847f59736bba8125f26ad962b3b217810f7037f5",
+      "size": 9346
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/rating.js",
+      "sites": "public/js/kingdomTable/rating.js",
+      "sha256": "c618c5b5dc9b5e41210d72cf076e8d276009ce938c593f1171fa79318a688535",
+      "size": 3244
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/roleAccents.js",
+      "sites": "public/js/kingdomTable/roleAccents.js",
+      "sha256": "f8c2838f343b20d353877f6a0a7af4606f6b66e3e1a17d5bbc7990f1a7a7d834",
+      "size": 1294
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/roleCinematic.js",
+      "sites": "public/js/kingdomTable/roleCinematic.js",
+      "sha256": "70a6e3af525c3273f40d61404d7ad53fc0969a4a7fd4794ae98650d728fe0992",
+      "size": 2593
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/roleJuicePlan.js",
+      "sites": "public/js/kingdomTable/roleJuicePlan.js",
+      "sha256": "fab26095722fa44a646b890ff295491578c8dd3f209864688214d43aae1c78b4",
+      "size": 3174
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/roleJuiceSound.js",
+      "sites": "public/js/kingdomTable/roleJuiceSound.js",
+      "sha256": "ba994daede884d3a8515cec2b6b8ec7183d876cedabcad4d77c6eb3b4dc54600",
+      "size": 10275
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/roleShip.js",
+      "sites": "public/js/kingdomTable/roleShip.js",
+      "sha256": "e2b234c8af578390f13f60f8fc7f3726818c8893b05fa251b394c085dd22cf9d",
+      "size": 20130
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/roleRecordKey.js",
+      "sites": "public/js/kingdomTable/roleRecordKey.js",
+      "sha256": "1faf2f99d02b7ec8b1bd18c7f80736f6c20f14e31cbe12505c81efd0fa1df96d",
+      "size": 2239
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/rules.js",
+      "sites": "public/js/kingdomTable/rules.js",
+      "sha256": "ec5eb2bee85ef4e4fa72df7a1ccbcc36f8fe82c1779043dd23c44721fe62e7d8",
+      "size": 38877
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/rulesBook.js",
+      "sites": "public/js/kingdomTable/rulesBook.js",
+      "sha256": "595198c844076129fe78ef8544c0f8100b5c1290f996593387891cff8978f574",
+      "size": 3384
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/audioCreditsLocale.js",
+      "sites": "public/js/kingdomTable/audioCreditsLocale.js",
+      "sha256": "f454c844481039b99701120fdcf66f7b389b1f07a5312ff1e8e02b56b6b2ceec",
+      "size": 122
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/ruleDocumentEnglish.js",
+      "sites": "public/js/kingdomTable/ruleDocumentEnglish.js",
+      "sha256": "a8a3ff097cc5c73b419837dec712697db6fdcb1ff1f9ac6ae3a4a049795b7411",
+      "size": 40712
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/ruleDocumentLocale.js",
+      "sites": "public/js/kingdomTable/ruleDocumentLocale.js",
+      "sha256": "7c9615a0724182ecda8a132b4e218d19979448c1fa41c8c1f9a0111dcd6234d9",
+      "size": 1554
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/ruleProps.js",
+      "sites": "public/js/kingdomTable/ruleProps.js",
+      "sha256": "e8d6a3baf1e3259c40ecc422b9b8195c779d4cd391036290ffa3464d402af27e",
+      "size": 8890
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/rulePropMaterials.js",
+      "sites": "public/js/kingdomTable/rulePropMaterials.js",
+      "sha256": "4254e1d2b317797d4fe198354f30cd63568226eb83cd5ccc26515ae65b3eac2b",
+      "size": 662
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/selectedCardEffect.js",
+      "sites": "public/js/kingdomTable/selectedCardEffect.js",
+      "sha256": "ee60364b3edc7dd3b29c48d17d98ae7aa108d13551ddfcc6ebb952777ced4802",
+      "size": 4427
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/sfxReal.js",
+      "sites": "public/js/kingdomTable/sfxReal.js",
+      "sha256": "6ae6d3757e714e086b2007cd537ea044476d038306af3b3575c26406355c2bd8",
+      "size": 36686
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/tableFeedback.js",
+      "sites": "public/js/kingdomTable/tableFeedback.js",
+      "sha256": "8603623150cb52db46909930183e12fe2248d2821913787c531d125f3cdfdeb0",
+      "size": 1795
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/tableHost.js",
+      "sites": "public/js/kingdomTable/tableHost.js",
+      "sha256": "1180d5781af3b149d326f3ec6ccea7c4a10d9318ea117c1fd79165e40a5dd324",
+      "size": 605
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/tableLocale.js",
+      "sites": "public/js/kingdomTable/tableLocale.js",
+      "sha256": "ecc7dc9a4332ac2c0b5a6c35994361ac871481a6020fcc9e8d8b3db9593f6c94",
+      "size": 4643
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/tableEnglish.js",
+      "sites": "public/js/kingdomTable/tableEnglish.js",
+      "sha256": "f5385da6c41aedcf5f7449ad43636b9aa90cd8ec356315327a304597572f485a",
+      "size": 33811
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/tavernTutorial.js",
+      "sites": "public/js/kingdomTable/tavernTutorial.js",
+      "sha256": "7bbb761bf0ee1aa393c91ebaae25f4d4630a32b781c178ebf66cc1ba91a0e5a9",
+      "size": 1830
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/turnOrder.js",
+      "sites": "public/js/kingdomTable/turnOrder.js",
+      "sha256": "abef714d258261042d67a33f4f55012dcde26ab2cc56565fc9448b3e92e53be1",
+      "size": 496
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/tutorialLocale.js",
+      "sites": "public/js/kingdomTable/tutorialLocale.js",
+      "sha256": "f38ca33c7370dd3478fc22858b1285a9cc8a68d08e539962a27ada1f68864c13",
+      "size": 15210
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/tutorialMode.js",
+      "sites": "public/js/kingdomTable/tutorialMode.js",
+      "sha256": "3a6a3e98d9f20ccbef2b7252e9c857aad62ffabbe1ade836e03ed88f2985b74c",
+      "size": 12988
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/tutorialPicker.js",
+      "sites": "public/js/kingdomTable/tutorialPicker.js",
+      "sha256": "66eecde9cd4fc5a8ca3f90eac21f0670bc99d6fafb148f50ebad95a850ba0c80",
+      "size": 2936
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/tutorialQuickCopy.js",
+      "sites": "public/js/kingdomTable/tutorialQuickCopy.js",
+      "sha256": "0053b01c671448239f0ca208af7e585b61d351e3e7df11a36748d66719011e03",
+      "size": 3306
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/tutorialScript.js",
+      "sites": "public/js/kingdomTable/tutorialScript.js",
+      "sha256": "ea6bd584be8653573c625477b0dd5e19d2a0302fcbe432900e7d2c05e08b6678",
+      "size": 16317
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/package.json",
+      "sites": "public/js/kingdomTable/package.json",
+      "sha256": "3ca9d4afd21425087cf31893b8f9f63c81b0b8408db5e343ca76e5f8aa26ab9a",
+      "size": 23
+    },
+    {
+      "troy": "public/tabletop-v65/css/tarot-common-board.css",
+      "sites": "public/css/tarot-common-board.css",
+      "sha256": "a500c298fb295e21a038f1959c2d5ed2135f18693fd6f48c32870fa5339dd87a",
+      "size": 31061
+    },
+    {
+      "troy": "public/tabletop-v65/css/kt-live-tutorial.css",
+      "sites": "public/css/kt-live-tutorial.css",
+      "sha256": "89d5cd4dc375c9ffba90ea7155d7b933570c4e468838e606c36270fedb749666",
+      "size": 2088
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/tavern-v1/chips.webp",
+      "sites": "public/assets/tarot-kingdom-table/tavern-v1/chips.webp",
+      "sha256": "61ef373817e142782a633303512091a9d474073264fc7049f09f7a720c5cd7de",
+      "size": 18642
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/rule-props/hourglass-reference-shadow.webp",
+      "sites": "public/assets/tarot-kingdom-table/rule-props/hourglass-reference-shadow.webp",
+      "sha256": "87ecfbf3895dcb9cdc08d36220ab6eddb893fd46ff4c633b9991da2a511c0c0b",
+      "size": 27028
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/rule-props/whisky-spill-shadow.webp",
+      "sites": "public/assets/tarot-kingdom-table/rule-props/whisky-spill-shadow.webp",
+      "sha256": "e2b1162baa9cd8feb97d4be5ff61624b467de26be4ce2b2a24236fee91256cd4",
+      "size": 199744
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/rule-props/whisky-bottle-back.webp",
+      "sites": "public/assets/tarot-kingdom-table/rule-props/whisky-bottle-back.webp",
+      "sha256": "61cf3fa4c55e6ebcec83e9f66025a466c57ad510e2a1b241d94312ad9ca1ccee",
+      "size": 82898
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/rule-props/knife-reference-shadow.webp",
+      "sites": "public/assets/tarot-kingdom-table/rule-props/knife-reference-shadow.webp",
+      "sha256": "2c45fcf01a21d7ce3ce887a29414cb7381d0116fde75af20af1391c39d7d7ec2",
+      "size": 29514
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/rule-props/tankard-coin-shadow.webp",
+      "sites": "public/assets/tarot-kingdom-table/rule-props/tankard-coin-shadow.webp",
+      "sha256": "ca061db4ae036d5c97858ab09e94112a31332220ea1558072dd5ce6fd9442c58",
+      "size": 21010
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/rule-props/tankard-cup-shadow.webp",
+      "sites": "public/assets/tarot-kingdom-table/rule-props/tankard-cup-shadow.webp",
+      "sha256": "9bfe641d5c9b2a1031fd6facf64c0f4dd0f66e9baeaa3227ad7cd102888f5676",
+      "size": 30586
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/rule-props/tankard-shadow.webp",
+      "sites": "public/assets/tarot-kingdom-table/rule-props/tankard-shadow.webp",
+      "sha256": "d61d3eb45cefbe45b33a3c44f24c0b8a0e73872aa8b359d1540ff650d70ccfe2",
+      "size": 81200
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/rule-props/tankard-sword-shadow.webp",
+      "sites": "public/assets/tarot-kingdom-table/rule-props/tankard-sword-shadow.webp",
+      "sha256": "4ef1b4fec0a479740606fd2cd7c7b7f34a9bc6ab02e65b54dbd2e22ea7f956fb",
+      "size": 25706
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/rule-props/tankard-wand-shadow.webp",
+      "sites": "public/assets/tarot-kingdom-table/rule-props/tankard-wand-shadow.webp",
+      "sha256": "6fb0c8d896a03496339fb7e6c2472ebe6d3c8113060c5c00aa7a2b39897cbcfd",
+      "size": 25102
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/straight-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/straight-ship.webp",
+      "sha256": "b76802ddd3011819a8a542a21a33c2926da30df458dbcea5489d77155ccf7cb9",
+      "size": 149620
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/straight-call-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/straight-call-ship.webp",
+      "sha256": "f4ccd7e7786589e37770261bfa7fbc44fb768809ed03e0c89cef1b9bacd1b2dc",
+      "size": 127992
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/fire-flush-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/fire-flush-ship.webp",
+      "sha256": "99d40afc82b175345d5c3122487166fbfe1e016c41d6eb4ad6a71053f75ad667",
+      "size": 109682
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/water-flush-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/water-flush-ship.webp",
+      "sha256": "c9baeb4e903dc5d934c62b0699f6efc055e523e1c08a62c09f9e2bd424838ec0",
+      "size": 78962
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/wind-flush-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/wind-flush-ship.webp",
+      "sha256": "8c71414bc69903daffeca78b7a10ce486c5fa3061e8f942e3cfa925701b6646e",
+      "size": 141886
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/earth-flush-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/earth-flush-ship.webp",
+      "sha256": "3e4001baf9f60db086bf68cb66b9cfcdaa7c8e5ab6f3e91bf5675fde5bdc5d42",
+      "size": 134360
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/full-house-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/full-house-ship.webp",
+      "sha256": "45b8a4ab94a65169e5a79c7bd2471a12b17a0ec99bc096250b14bbd8c34ec3f8",
+      "size": 156116
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/full-house-call-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/full-house-call-ship.webp",
+      "sha256": "d5a45985342be1d61716b9f9520e005741fbe74c643026bbd3a19a026d315dc1",
+      "size": 124354
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/four-card-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/four-card-ship.webp",
+      "sha256": "a838eacdb8ca33136b27b2853e40b4b099abd3399c2e05f5a1f95db7faffa32c",
+      "size": 129810
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/four-card-call-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/four-card-call-ship.webp",
+      "sha256": "6c2d7ab5c14b7df186a68b38a6a0ef22d181023dd329bcc57556fb047ebb58b3",
+      "size": 130242
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/elemental-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/elemental-ship.webp",
+      "sha256": "a00106a11ed84044bee02f613e318a869c34a183f949b2ff08b8e1d157693689",
+      "size": 141830
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/elemental-call-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/elemental-call-ship.webp",
+      "sha256": "ec8e62b8c33fbc3fd7df69ad3291d02752b16615d5089f45657de41e3842b2fc",
+      "size": 117194
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/world-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/world-ship.webp",
+      "sha256": "5cbcbb13d03f15017e2dff212a97f7a5711b85f1a68977d6d5ef69c9aa6671f7",
+      "size": 132972
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/world-call-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/world-call-ship.webp",
+      "sha256": "ba65d6a31aa195e758cf37c4e5fb7c4721a9c3f4aeb8403e7dc1d53b5f9d0395",
+      "size": 119976
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/five-card-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/five-card-ship.webp",
+      "sha256": "827f35a090dcd79874b988b1b40e5ae279febd0a092aebd6abda30ff90b7295e",
+      "size": 126422
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/five-card-call-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/five-card-call-ship.webp",
+      "sha256": "c877462e0f8f47339fe4bccd7aabf3346a14058361da42f49ddca19ede7bf78d",
+      "size": 133532
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/straight-flush-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/straight-flush-ship.webp",
+      "sha256": "5ecf2e5d777c677f5c94738e26a236c43947bf34d6a9fe481f93fd53e102e447",
+      "size": 121504
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/straight-flush-call-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/straight-flush-call-ship.webp",
+      "sha256": "be5a00735255641819c89997ac145efbcdbad9a4ac2c0e1180df3d60840969c4",
+      "size": 142680
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/royal-straight-flush-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/royal-straight-flush-ship.webp",
+      "sha256": "1d24a7df4f313403fe009b9ace515229443117bd5c9d801486c632a1392ea733",
+      "size": 159160
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/royal-straight-flush-call-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/royal-straight-flush-call-ship.webp",
+      "sha256": "7d51f643ca6d52c63fe7d3a1d7e0dd891c21682b3438fdd7d404d809832ad843",
+      "size": 140688
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/straight-title.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/straight-title.webp",
+      "sha256": "e1a957372462d862936e5c921f66682560d3d51a383955acb4eb91011cd4a8ea",
+      "size": 14736
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/water-flush-title.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/water-flush-title.webp",
+      "sha256": "d10255621f410394ee31244df2fd0d789f29a3a4a90b721e845b2b6f3c632a2a",
+      "size": 16916
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/full-house-title.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/full-house-title.webp",
+      "sha256": "6548bd11cdfa03aca59859d77ed2187c1eee8bbd942ad6869d5cc6b4b8befa71",
+      "size": 18248
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/four-card-title.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/four-card-title.webp",
+      "sha256": "8bb0e52229454664485f0eb3f133a78627f4c0b6aefbe610a5ff124f58b830b4",
+      "size": 17456
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/elemental-title.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/elemental-title.webp",
+      "sha256": "aa47dbb7d92f83176ad5478e15b3cf13d3b1cc7b3f1e41dbd3a9871cc4a72e2d",
+      "size": 21724
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/high-elemental-title.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/high-elemental-title.webp",
+      "sha256": "d0efadd83c49d33f9c30b0f4c5782e2297364648dd5685ccbe7d7601a43b90b0",
+      "size": 27652
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/world-title.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/world-title.webp",
+      "sha256": "b8cea087869ea1e967eb386671f39258504a2a0e86bfd54d0339e90f18b73d73",
+      "size": 17906
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/five-card-title.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/five-card-title.webp",
+      "sha256": "727e3dbe3a9b7522555e621178228c4467c68fd4019607723e9c33f081559a9f",
+      "size": 20890
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/straight-flush-title.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/straight-flush-title.webp",
+      "sha256": "8ed4da35091553d0e89019e8eb15f4d35b5a9b7c6682d9f853be4c64144ff64f",
+      "size": 30718
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/royal-straight-flush-title.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/royal-straight-flush-title.webp",
+      "sha256": "dc82588a5181f9fb7864a032c870e4d956a9d48553a18935b4629598dfe0811d",
+      "size": 44830
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/foam-pass-slow.mp3",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/foam-pass-slow.mp3",
+      "sha256": "a38c11116270c6a4cc785e4be30114b05777a7e8e3efcfd77a48470980d36879",
+      "size": 36044
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/CREDITS.txt",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/CREDITS.txt",
+      "sha256": "4d654caa3b028d8a3068fb3c8ae08137c65e2f6894f30ebc8e506fe57bae506d",
+      "size": 292
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/rule-prop-foley-v1/hourglass.mp3",
+      "sites": "public/assets/tarot-kingdom-table/rule-prop-foley-v1/hourglass.mp3",
+      "sha256": "c9e40f789301a1c488f798be38b25d8b0263fe648cad88aa204b263c7c8b9620",
+      "size": 3492
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/rule-prop-foley-v1/whisky-bottle.mp3",
+      "sites": "public/assets/tarot-kingdom-table/rule-prop-foley-v1/whisky-bottle.mp3",
+      "sha256": "63cd464cc0d1357bac21d2c1ac90eb09ee8ca4b7907e3af722825bc9805918c8",
+      "size": 10074
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/rule-prop-foley-v1/knife.mp3",
+      "sites": "public/assets/tarot-kingdom-table/rule-prop-foley-v1/knife.mp3",
+      "sha256": "6103305245a0bc0c6e520b0eddec3d73d924200a985bcab95f9da5f5e5bdcd35",
+      "size": 5999
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/rule-prop-foley-v1/mug-coin.mp3",
+      "sites": "public/assets/tarot-kingdom-table/rule-prop-foley-v1/mug-coin.mp3",
+      "sha256": "a3f1f24be19779bf4b3ad71a249fe8132372585cc50edd1caed3c3f33aa39016",
+      "size": 5999
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/rule-prop-foley-v1/mug-cup.mp3",
+      "sites": "public/assets/tarot-kingdom-table/rule-prop-foley-v1/mug-cup.mp3",
+      "sha256": "adc41fae4e8841983061a0bc8a9d747ea789da45837445af382aeb7cb98ef56b",
+      "size": 5373
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/rule-prop-foley-v1/mug-sword.mp3",
+      "sites": "public/assets/tarot-kingdom-table/rule-prop-foley-v1/mug-sword.mp3",
+      "sha256": "ef7ed6503eee0b952b3d9fd656e8e43f5050f21f41817dc51b633e079765b020",
+      "size": 4119
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/rule-prop-foley-v1/mug-wand.mp3",
+      "sites": "public/assets/tarot-kingdom-table/rule-prop-foley-v1/mug-wand.mp3",
+      "sha256": "ba83e9063cb10a39788c3bb0dbb8ad295f6edfa566e72236127172abe09826b9",
+      "size": 5059
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/rule-prop-foley-v1/CREDITS.txt",
+      "sites": "public/assets/tarot-kingdom-table/rule-prop-foley-v1/CREDITS.txt",
+      "sha256": "597f7c4d76a4da2f3a3feaf5b057fbb5edf5efc279e8bc71bbd9af9fbff1322c",
+      "size": 957
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/rule-prop-foley-v1/tracks.json",
+      "sites": "public/assets/tarot-kingdom-table/rule-prop-foley-v1/tracks.json",
+      "sha256": "11bd8ae501ef2d2d08c7a6cc949b6ea67fdcfd4df067a00546af40fc2d892088",
+      "size": 3233
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/shipMuzzles.js",
+      "sites": "public/js/kingdomTable/shipMuzzles.js",
+      "sha256": "59a780f3bf46e3f82fc92eb3791f06d18bb2e2b099922e7d47d5c063f3f62e0e",
+      "size": 2282
+    },
+    {
+      "troy": "public/tabletop-v65/js/kingdomTable/shipScale.js",
+      "sites": "public/js/kingdomTable/shipScale.js",
+      "sha256": "e5c4393a788a367360c8323342cbad3508b8a81ca1667bb8104a85862727fb83",
+      "size": 2240
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/ability-fonts-v1/Almendra-Bold-latin.woff2",
+      "sites": "public/assets/tarot-kingdom-table/ability-fonts-v1/Almendra-Bold-latin.woff2",
+      "sha256": "2a7027702a8f6f31d61f3353f6e3aa3a4a3f7ce418e597cc4e6c3c0d6118dd23",
+      "size": 11544
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/ability-fonts-v1/Almendra-OFL.txt",
+      "sites": "public/assets/tarot-kingdom-table/ability-fonts-v1/Almendra-OFL.txt",
+      "sha256": "17adb114c5240fedf08312315c01c9ca7979a8df188ed5f284e5702bd6f6d276",
+      "size": 4755
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/adventure-galley-fresh-v2-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/adventure-galley-fresh-v2-ship.webp",
+      "sha256": "05ca0b39f5428b4c58c3c53b07a44460425b3de462cf5b294200ecc9ed28e5a0",
+      "size": 672296
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/bounty-canvas-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/bounty-canvas-ship.webp",
+      "sha256": "05c72c75063489f1bcda48a8e92ddfd91301bc3bd053f98ef45c02f4a6e1fa6e",
+      "size": 256034
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/constitution-canvas-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/constitution-canvas-ship.webp",
+      "sha256": "a146bbe2636c20aad94bfbb25e4596c03f688507dad8daaef13feddc34639931",
+      "size": 244298
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/galera-real-fresh-v2-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/galera-real-fresh-v2-ship.webp",
+      "sha256": "1644644a5d5391f62e36740ff98f6bc334366a35fd2585756b08843730fe780b",
+      "size": 605862
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/mary-celeste-new-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/mary-celeste-new-ship.webp",
+      "sha256": "eabe15253ad23daf13b368ee836254a0227e11e708192d3c0b0199169b2e0b1e",
+      "size": 241818
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/nameless-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/nameless-ship.webp",
+      "sha256": "ecaa8d5a09b04443ccfb066f9d8eaf70e9680d4c1f180240a1b55da600882374",
+      "size": 134090
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/oseberg-fresh-v2-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/oseberg-fresh-v2-ship.webp",
+      "sha256": "79532f42efd03bb3e4300d3ce2dd74cc88bd9191a290252590504e02788dc9bf",
+      "size": 547464
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/ranger-weathered-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/ranger-weathered-ship.webp",
+      "sha256": "4efed915ee665f805e61eff36a23c5c5c3c12c87e5c2d8a6bf7f6dacaf172716",
+      "size": 489244
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/vasa-fresh-v2-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/vasa-fresh-v2-ship.webp",
+      "sha256": "0222a3984172253885b986dbf2822a48b7c1178190f4fcaef798568bd244157e",
+      "size": 680802
+    },
+    {
+      "troy": "public/tabletop-v65/assets/tarot-kingdom-table/role-ship-v1/victoria-offset-sails-ship.webp",
+      "sites": "public/assets/tarot-kingdom-table/role-ship-v1/victoria-offset-sails-ship.webp",
+      "sha256": "5e1ca734a7550047708358043da61fc5f34414eef07915cb85f407dfaf244356",
+      "size": 247920
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+/* Illustrated tavern actions. Artwork does not carry room, account or control text. */
+#ktTavernOnline .kt-invited{
+  color:#e7c695;font:700 .88rem/1.25 var(--kt-serif);
+  border-top:1px solid #c693536c;padding-top:12px;margin-top:3px;
+}
+.kt-tavern-theme #ktSetup.nv-on-page[data-nv-mode="online"] #ktCreateRoom{
+  background:#542116 url("../assets/tarot-kingdom-table/action-gilded-red-v1.webp") center/100% 100% no-repeat;
+  box-shadow:none;border-color:transparent;color:#fff1d2;
+}
+#ktSetup[data-nv-mode="online"] .kt-room-rule label{justify-content:center;min-height:44px;gap:.3rem}
+@media(max-width:360px){
+  #ktSetup[data-nv-mode="online"] .kt-room-rule {column-gap:5px;font-size:.875rem}
+}
+#ktSetup[data-nv-mode="online"] :is(#ktNickname,#ktJoinCode){background:#150d08db;border-color:#a1734496}
+#ktLobby[data-raid-lobby] #ktRoomMembers{
+  grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:clamp(0px,4svh - 24px,8px) 0 clamp(1px,5svh - 28px,12px);
+}
+#ktLobby[data-raid-lobby] #ktRoomMembers li{
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:45px minmax(2em,auto) auto;justify-items:center;
+  align-items:start;gap:2px;border:0;background:none;box-shadow:none;padding:3px 1px;
+  min-height:91px;min-width:0;text-align:center;color:#f8e3b8;line-height:1.2;
+}
+#ktLobby[data-raid-lobby] #ktRoomMembers .nv-player-avatar{
+  width:44px;height:44px;border:1px solid #c69354;border-radius:50%;object-fit:cover;
+}
+#ktLobby[data-raid-lobby] #ktRoomMembers li::before{
+  width:44px;height:44px;border-radius:50%;border:1px solid #b78a55a8;align-self:start;
+  background:radial-gradient(circle at 50% 33%,#ccab7b 0 14%,transparent 16%),radial-gradient(ellipse at 50% 91%,#b79565 0 27%,transparent 29%),#102926;
+}
+#ktLobby[data-raid-lobby] #ktRoomMembers li.nv-seat-with-icon::before{display:none}
+#ktLobby[data-raid-lobby] #ktRoomMembers span{font-size:clamp(11px,3.3vw,15px);overflow-wrap:anywhere}
+#ktLobby[data-raid-lobby] #ktRoomMembers small{font-size:11px;border:0;padding:0;color:#e3bd80}
+#ktLobby[data-raid-lobby] .kt-lobby-heading{background:none;box-shadow:none;border:0;padding:4px}
+.kt-tavern-theme #ktSetup.nv-on-page[data-nv-mode="online"]:not(:has(#ktLobby:not([hidden])))>.kt-tavern-console{
+  background:
+    url("../assets/tarot-kingdom-table/voyage-ui-v1/tavern-foot.webp") center bottom/100% auto no-repeat,
+    linear-gradient(#452d20,#2a1a12 68%,#23140a);
+  padding-bottom:calc(28% + env(safe-area-inset-bottom));
+}
+#ktSetup[data-nv-mode="online"] .nv-page-head{
+  --nv-page-head-art:linear-gradient(0deg,#10190bee,transparent 43%),url("../assets/tarot-kingdom-table/voyage-ui-v1/tavern-window.webp") top center/100% auto no-repeat,#120d08;
+  min-height:clamp(90px,27vw,156px);align-content:end;
+}
+#ktSetup[data-nv-mode="online"] .nv-page-head::after{
+  margin:5px 0 0;height:1px;opacity:.8;
+}
+#ktSetup[data-nv-mode="online"]:not(:has(#ktLobby:not([hidden]))) #ktTavernSeats{
+  border-color:var(--kt-inset-rule);box-shadow:none;background:var(--kt-inset-wood);
+}
+.kt-tavern-theme #ktSetup[data-nv-mode="online"] #ktTavernOnline:not(:has(#ktLobby:not([hidden]))){
+  background:linear-gradient(#3a261bdf,#24160ff0);border:1px solid #b58a514d;
+  margin:0 5%;padding:10px 5% 14px;gap:8px;
+}
+@media(max-height:650px){
+  .kt-tavern-theme #ktSetup.nv-on-page[data-nv-mode="online"]:not(:has(#ktLobby:not([hidden])))>.kt-tavern-console{padding-bottom:22%}
+}
+
+#ktSetup[data-nv-mode="online"]:not(:has(#ktLobby:not([hidden]))) .nv-page-head::after{
+  width:calc(100% + 128px);height:clamp(23px,8vw,45px);margin:3px -64px -14px;
+  background:url("../assets/tarot-kingdom-table/voyage-ui-v1/tavern-counter.webp") center 76%/cover no-repeat;
+  opacity:1;
+}
+.kt-crew-label{display:none}
+#ktLobby[data-raid-lobby] .kt-crew-label{
+  display:block;margin:4px 0 0;color:#f5cd87;font:800 1.15rem/1.2 var(--kt-serif);text-align:center;
+}
+#ktLobby[data-raid-lobby]{
+  background:
+    linear-gradient(#123c2cc2,transparent 22%,#0e2e23 37% 78%,transparent 95%),
+    url("../assets/tarot-kingdom-table/voyage-ui-v1/crew-harbor.webp") center 40px/100% auto no-repeat,
+    url("../assets/tarot-kingdom-table/voyage-ui-v1/crew-foot.webp") center bottom/100% auto no-repeat,#0e2e23 !important;
+  padding-bottom:max(70px,16%);gap:clamp(4px,2svh - 7px,10px);
+  border-color:#c091524d;box-shadow:none;
+}
+#ktLobby[data-raid-lobby] .kt-lobby-heading{
+  min-height:clamp(113px,30vw,182px);display:flex;flex-direction:column;justify-content:flex-end;
+  padding:4px 8px;color:#ffe6ba;text-shadow:0 1px 4px #050605,0 1px 9px #050605;
+}
+#ktLobby[data-raid-lobby] #ktRoomMembers .nv-seat-vacant::before{
+  background:#252b20 url("../assets/tarot-kingdom-table/voyage-ui-v1/crew-empty.webp") center/cover no-repeat;
+  opacity:.9;
+}
+#ktLobby[data-raid-lobby] #ktRoomMembers li:not(.nv-seat-with-icon)::before{
+  width:clamp(40px,14vw,63px);height:clamp(40px,14vw,63px);
+}
+#ktLobby[data-raid-lobby] #ktRoomMembers .nv-player-avatar{width:clamp(40px,14vw,63px);height:clamp(40px,14vw,63px)}
+#ktLobby[data-raid-lobby] #ktRoomMembers li{grid-template-rows:clamp(40px,14vw,63px) minmax(2em,auto) auto}
+/* Original selected proclamation artwork, with a live badge and real accessible controls. */
+html[lang="ja"] .kt-raid-dialog:not([data-crimson-raid]) .kt-raid-warrant{
+  display:block;aspect-ratio:1422/781;min-height:0;padding:0;border:0;box-shadow:none;
+  background:transparent url("../assets/tarot-kingdom-table/voyage-ui-v1/warrant-ja.webp") center/100% 100% no-repeat;
+}
+html[lang="ja"] .kt-raid-dialog:not([data-crimson-raid]) .kt-raid-warrant-text{position:static}
+html[lang="ja"] .kt-raid-dialog:not([data-crimson-raid]) .kt-raid-warrant-text :is(.kt-raid-issued,.kt-raid-wanted,h2){
+  position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0;border:0;
+}
+html[lang="ja"] .kt-raid-dialog:not([data-crimson-raid]) #ktRaidLevel{
+  position:absolute;left:8.5%;top:73.3%;width:16%;height:13.5%;display:grid;place-items:center;
+  padding:0;margin:0;border:0;background:none;box-shadow:none;font-size:clamp(12px,4vw,20px);letter-spacing:0;
+}
+.kt-raid-dialog .kt-raid-royal{
+  --king-art:url("../assets/tarot-kingdom-table/voyage-ui-v1/king-portrait.webp");
+  position:relative;isolation:isolate;border:0;border-radius:0;box-shadow:none;
+  background:linear-gradient(90deg,#23160d55,#23160d55) center/96% 83% no-repeat,
+    var(--royal-wood) center/96% 83% no-repeat;
+  margin-top:8px;padding:0;gap:0;align-items:stretch;
+  grid-template-columns:minmax(70px,29%) minmax(0,1fr);
+}
+.kt-raid-dialog .kt-raid-royal::before{
+  content:"";position:absolute;inset:0 4% 0 23%;z-index:-1;pointer-events:none;
+  clip-path:polygon(0 0,100% 0,100% 16%,0 16%,0 88%,100% 88%,100% 100%,0 100%);
+  border:0 solid transparent;border-image-source:var(--king-art);border-image-slice:0 1 0 0;border-image-width:0 100% 0 0;
+}
+.kt-raid-dialog .kt-raid-royal::after{
+  content:"";position:absolute;right:0;inset-block:0;width:8%;pointer-events:none;
+  background:var(--king-art) left center/auto 100% no-repeat;transform:scaleX(-1);
+  clip-path:polygon(0 0,100% 0,100% 22%,36% 25%,36% 72%,100% 81%,100% 100%,0 100%);
+}
+.kt-raid-dialog .kt-raid-royal>div{
+  position:relative;z-index:1;align-self:center;padding:15px 22px 13px 3px;min-width:0;
+}
+.kt-raid-dialog .kt-raid-royal img{
+  width:100%;height:100%;min-height:0;object-fit:fill;aspect-ratio:280/295;border:0;border-radius:0;background:none;box-shadow:none;
+}
+.kt-raid-dialog .kt-raid-speaker{border:0}
+html[lang="ja"] .kt-raid-appeal > span{display:inline-block;max-width:100%}
+.kt-shipyard-raid-line{margin:0;padding:6px 12px;color:#ffedca;font:600 .87rem/1.55 var(--royal-serif,serif);background:#271b12}
+.kt-raid-body .kt-raid-caller:not([hidden]){
+  min-height:42px;display:flex;align-items:center;padding:6px 9% 6px 16%;border:0;box-shadow:none;
+  background:transparent url("../assets/tarot-kingdom-table/voyage-ui-v1/caller-plate.webp") center/100% 100% no-repeat;
+}
+.kt-raid-dialog .kt-raid-caller::before{display:none}
+
+.kt-raid-dialog .kt-raid-board::before{
+  background:url("../assets/tarot-kingdom-table/voyage-ui-v1/ranking-ship.webp") right center/auto 100% no-repeat;
+  inset:0 0 -43px 24%;opacity:.75;
+}
+html[lang="ja"] #ktRaidDialog .kt-raid-return{
+  width:min(162px,100%);min-height:52px;color:transparent;text-shadow:none;border:0;box-shadow:none;
+  background:transparent url("../assets/tarot-kingdom-table/voyage-ui-v1/back-tavern-ja.webp") center/contain no-repeat;
+}
+#ktSetup[data-nv-mode="online"] .nv-page-head{
+  --nv-page-head-art:linear-gradient(0deg,#140f0be3,transparent 92%),url("../assets/tarot-kingdom-table/voyage-ui-v1/tavern-window.webp") center/auto 100% repeat-x,#120d08;
+}
+#ktLobby[data-raid-lobby] .kt-lobby-heading h3{font-size:.9rem}
+#ktLobby[data-raid-lobby] .kt-lobby-heading :is(h3,#ktRoomCapacity){text-align:center}
+#ktLobby[data-raid-lobby] .kt-crew-label{margin-top:clamp(0px,4svh - 24px,8px)}
+html[lang="ja"] .kt-raid-dialog:not([data-crimson-raid]) #ktRaidLevel{top:70.4%}
+.kt-raid-body .kt-raid-caller:not([hidden]){
+  min-height:48px;padding-block:10px;
+  text-wrap:balance;font-size:clamp(11px,3.15vw,14px);line-height:1.28;overflow-wrap:anywhere;
+}
+.kt-tavern-theme #ktSetup.nv-on-page[data-nv-mode="rated"]:not(:has(#ktLobby:not([hidden])))>.kt-tavern-console{
+  background:url("../assets/tarot-kingdom-table/nassau-preview/practice-foot.webp") center bottom/100% auto no-repeat,
+    linear-gradient(160deg,#503527,#2d1c14 65%,#27170c);
+}
+#ktSetup[data-nv-mode="rated"] .nv-page-head::after{
+  width:calc(100% + 128px);height:clamp(117px,48vw,244px);margin:9px -64px -13px;
+  background:linear-gradient(0deg,#362318f5,transparent 24%),url("../assets/tarot-kingdom-table/voyage-ui-v1/cpu-tavern.webp") center/cover no-repeat;
+}
+#ktSetup[data-nv-mode="rated"] #ktTavernSeats{margin-top:10px;background:var(--kt-inset-wood);border-color:var(--kt-inset-rule)}
+#ktSetup[data-nv-mode="rated"] #ktTavernCpu{margin-bottom:auto}
+@media(max-height:650px){#ktSetup[data-nv-mode="rated"] .nv-page-head::after{height:min(32vh,150px)}}
+
+/* Keep the illustrated lobby as three distinct bands: title, harbor, room details. */
+.kt-raid-lobby-art{display:none}
+#ktLobby[data-raid-lobby]{
+  background:url("../assets/tarot-kingdom-table/voyage-ui-v1/crew-foot.webp") center bottom/100% auto no-repeat,#0e2e23 !important;
+}
+#ktLobby[data-raid-lobby] .nv-companion-title{
+  display:grid;justify-items:center;gap:4px;padding:8px 12px 7px !important;background:none;
+}
+#ktLobby[data-raid-lobby] .nv-companion-title::before{
+  content:"";display:block;width:min(68%,clamp(134px,54svh - 147px,238px));
+  aspect-ratio:460/151;background:var(--royal-crest) center/contain no-repeat;
+}
+#ktLobby[data-raid-lobby] .nv-companion-title h2{
+  margin:0;font-family:var(--kt-page-serif);font-weight:900;
+}
+#ktLobby[data-raid-lobby] .kt-raid-lobby-art{
+  display:block;width:100%;aspect-ratio:2.55;min-height:82px;max-height:clamp(82px,30svh - 87px,210px);margin:0 0 7px;
+  background:url("../assets/tarot-kingdom-table/voyage-ui-v1/crew-harbor.webp") center/cover no-repeat;
+}
+#ktLobby[data-raid-lobby] .kt-lobby-heading{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;
+  min-height:0;margin:0 5%;padding:8px 9px;text-shadow:none;
+  border:1px solid #b48b4f58;background:#0a2219e8;
+}
+#ktLobby[data-raid-lobby] .kt-lobby-heading h3{grid-area:1/1;text-align:left;font:800 .87rem/1.35 var(--kt-serif);margin:0;padding:0}
+#ktLobby[data-raid-lobby] #ktRoomCapacity{grid-area:1/2;text-align:right;font:800 .82rem/1.3 var(--kt-serif);padding:0;white-space:nowrap}
+#ktLobby[data-raid-lobby] #ktRoomRulesSummary{grid-column:1/-1;font-size:.8rem;text-align:left}
+
+/* Walnut stays exclusive to the standard entrance. Keep creation and invitation distinct. */
+#ktSetup[data-nv-mode="online"] .nv-page-title,
+.kt-tavern-theme #ktSetup.nv-on-page[data-nv-mode="online"] :is(#ktCreateRoom,#ktJoinRoom){font-family:var(--kt-page-serif);font-weight:900}
+#ktSetup[data-nv-mode="online"]:not(:has(#ktLobby:not([hidden]))) #ktTavernSeats{
+  margin-bottom:0;padding-bottom:8px;border-radius:5px 5px 0 0;
+}
+.kt-tavern-theme #ktSetup[data-nv-mode="online"] #ktTavernOnline:not(:has(#ktLobby:not([hidden]))){
+  border-radius:0 0 5px 5px;gap:8px;
+}
+#ktSetup[data-nv-mode="online"] .kt-room-rule{
+  position:relative;padding-left:3.4em;border-bottom:1px solid #ad865447;
+}
+#ktSetup[data-nv-mode="online"] .kt-room-rule legend{
+  width:auto;height:auto;clip-path:none;top:12px;left:0;color:#ffe5b2;
+  font:800 .88rem/1.35 var(--kt-serif);
+}
+
+/* Preserve the existing preference controls and give account details their own heading. */
+#ktSettingsDialog .kt-settings-play{
+  margin:14px 5% 0;padding:9px var(--kt-panel-pad) 2px;
+  border:1px solid var(--kt-inset-rule);background:var(--kt-inset-wood);box-shadow:inset 0 0 0 2px #21150b;
+}
+#ktSettingsDialog .kt-settings-play h3{
+  margin:0 0 6px;padding-bottom:7px;border-bottom:1px solid #745031;
+  font:800 1rem/1.3 var(--kt-serif);color:#ffe6b5;
+}
+#ktSettingsDialog .kt-settings-play .kt-settings-option{
+  min-height:48px;margin:0;padding:7px 0;border-width:0 0 1px;
+  border-radius:0;background:none;box-shadow:none;
+}
+#ktSettingsDialog .kt-settings-play .kt-settings-option:last-child{border-bottom:0}
+#ktSettingsDialog .kt-settings-play .kt-settings-option strong{font-size:.95rem;text-wrap:balance}
+#ktSettingsDialog .kt-settings-option:has(#ktTurnHints){
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;
+}
+#ktSettingsDialog .kt-settings-option:has(#ktTurnHints)>span{display:contents}
+#ktTurnHints{grid-column:2;grid-row:1}
+#ktSettingsDialog .kt-settings-option:has(#ktTurnHints) small{
+  grid-column:1/-1;color:#ead5b2;line-height:1.55;text-wrap:pretty;line-break:strict;
+}
+@supports(word-break:auto-phrase){
+  :lang(ja) .kt-settings-option small{word-break:auto-phrase;overflow-wrap:anywhere}
+}
+#ktSettingsDialog .kt-settings-play .kt-settings-match{margin:0 0 3px;padding:3px 0}
+
+#ktSettingsDialog :is(#ktSettingsPlayTitle,#ktSettingsAccountTitle){font-family:var(--kt-page-serif)}

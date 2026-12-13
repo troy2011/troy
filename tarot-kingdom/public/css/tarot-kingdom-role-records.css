@@ -1,0 +1,20 @@
+.kt-role-record-entry { min-height: 44px; font-size: 14px; }
+.kt-role-records { width: min(420px, calc(100% - 24px)); }
+.kt-role-records .kt-role-record-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; }
+.kt-role-record-tabs button { min-height: 40px; }
+.kt-role-record-tabs button[aria-pressed="true"] { color: #2a1a04; border-color: #fff3c9; background: var(--kt-gold); }
+.kt-role-record-summary { margin: 6px 0; font-weight: 700; color: var(--kt-gold); }
+.kt-role-record-summary:empty { display: none; }
+.kt-role-record-help { margin: 7px 0; color: var(--kt-dim); font-size: 14px; }
+.kt-role-records table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.kt-role-records th, .kt-role-records td { padding: 0; vertical-align: top; border-bottom: 1px solid #624326; }
+.kt-role-records th { text-align: left; font-weight: 500; }
+.kt-role-records td { padding: 12px 0 0 8px; text-align: right; color: var(--kt-gold); font-weight: 700; white-space: nowrap; }
+.kt-role-records .is-unplayed td { color: var(--kt-dim); font-weight: 400; }
+.kt-role-records a { color: var(--kt-gold); }
+.kt-role-records [hidden] { display: none; }
+
+.kt-role-record-detail summary { padding-block: 10px; min-height: 44px; line-height: 24px; cursor: pointer; color: var(--kt-ink); }
+.kt-role-record-detail summary::marker { color: var(--kt-gold); }
+.kt-role-record-detail summary:focus-visible { outline: 2px solid var(--kt-gold); outline-offset: -2px; }
+.kt-role-record-detail p { margin: 0 0 10px; padding-left: 14px; color: var(--kt-dim); font-size: 13px; line-height: 1.55; }

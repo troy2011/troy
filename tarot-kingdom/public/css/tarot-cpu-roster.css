@@ -1,0 +1,18 @@
+.kt-seat-hand-with-rate {
+  display:inline-grid;
+  grid-template-columns:max-content max-content;
+  justify-content:end;
+  align-items:baseline;
+  align-self:center;
+  column-gap:1px;
+  row-gap:1px;
+}
+.kt-seat-hand-with-rate .kt-seat-count { font-size:19px; line-height:1; }
+.kt-seat-fixed-rate {
+  grid-column:1 / -1;
+  justify-self:end;
+  color:#dcc395;
+  font:600 9px/1 system-ui,sans-serif;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}

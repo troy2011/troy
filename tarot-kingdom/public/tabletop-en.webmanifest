@@ -1,0 +1,31 @@
+{
+  "id": "/tarot-kingdom-table.html",
+  "name": "Tarot Kingdom",
+  "short_name": "Tarot Kingdom",
+  "lang": "en",
+  "start_url": "/tarot-kingdom-table.html?lang=en",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#24130d",
+  "background_color": "#24130d",
+  "icons": [
+    {
+      "src": "/assets/tarot-kingdom-table/install-skull-v2-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/tarot-kingdom-table/install-skull-v2-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/tarot-kingdom-table/install-skull-v2-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

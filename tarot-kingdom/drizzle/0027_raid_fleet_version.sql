@@ -1,0 +1,1 @@
+ALTER TABLE `kraken_raid_milestones` ADD `fleet_version` integer DEFAULT 0 NOT NULL;

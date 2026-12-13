@@ -1,0 +1,43 @@
+/* Quiet, non-blocking seat feedback; the existing NEW chip remains on the card itself. */
+.kt-your-turn-flag {
+    display: inline-flex; align-items: center; justify-content: center; gap: 2px;
+    padding: 1px 5px; border: 1px solid; border-radius: 5px; white-space: nowrap;
+    font-size: 11px; font-weight: 800; line-height: 1.25;
+}
+.kt-your-turn-flag { background: #14392f; border-color: #78d9ad; color: #d7ffe9; }
+.kt-me[data-kt-feedback="own-turn"] { box-shadow: 0 0 0 2px #78d9ad, 0 0 15px #78d9ad60; }
+@media (max-width: 390px) {
+    .kt-your-turn-flag { padding-inline: 4px; }
+}
+
+/* A personal stamp above the hand, never over the action buttons. */
+.kt-self-skip {
+    pointer-events: none; z-index: 3; translate: -50% -50%;
+    padding: 11px 13px;
+    background: radial-gradient(ellipse, #451a10d9 0 46%, #6d311944 62%, transparent 74%);
+    animation: kt-self-skip-impact .85s ease-out both;
+}
+.kt-self-skip-seal {
+    position: relative; display: block; transform: rotate(-5deg);
+    padding: 6px 20px; white-space: nowrap;
+    color: #ffe1af; background: linear-gradient(162deg,#5b3121,#341913 79%);
+    border-block: 3px double #c89559;
+    clip-path: polygon(9px 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,9px 100%,0 50%);
+    font: 800 clamp(17px,5vw,24px)/1.1 "KT Almendra","Noto Serif CJK JP",Georgia,serif;
+    letter-spacing: .08em; text-shadow: 0 2px #280e0a, 0 0 9px #cc683c9c;
+}
+.kt-self-skip-seal::before,.kt-self-skip-seal::after {
+    content: ""; position: absolute; top: 50%; width: 5px; height: 5px;
+    border: 1px solid #deae6e; transform: translateY(-50%) rotate(45deg);
+}
+.kt-self-skip-seal::before { left: 8px; }
+.kt-self-skip-seal::after { right: 8px; }
+@keyframes kt-self-skip-impact {
+    0% { opacity: 0; transform: scale(1.19); }
+    11% { opacity: 1; transform: scale(.97); }
+    26%, 73% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(.985); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .kt-self-skip { animation: none; }
+}

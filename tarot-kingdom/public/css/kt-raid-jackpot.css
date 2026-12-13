@@ -1,0 +1,106 @@
+/* The golden sea stays behind the same tap targets, HUD and ships. */
+.kt-raid-scene[data-jp-sea] .kt-raid-offshore::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:linear-gradient(#10182955,transparent 40%,#110a0644 66%,#0d080675),url("../assets/tarot-kingdom-table/raid-jackpot-v1/gold-sea.jpg") center/cover;
+  opacity:0;transition:opacity 980ms ease-out
+}
+.kt-raid-scene[data-jp-sea="gold"] .kt-raid-offshore::before{opacity:1;animation:kt-jp-tide 15s ease-in-out infinite alternate}
+@keyframes kt-jp-tide{from{transform:scale(1.006)}to{transform:translate(.16%,-.15%) scale(1.024)}}
+.kt-raid-scene[data-jp-sea="gold"] .kt-raid-offshore::after{opacity:0;transition:opacity 650ms ease-out}
+.kt-raid-scene[data-jp-sea="gold"] .kt-raid-creature{opacity:0;translate:0 10cqh;scale:.65;transition:opacity 950ms ease,translate 980ms ease,scale 980ms ease}
+.kt-raid-scene[data-jp-sea="gold"] .kt-raid-offshore{
+  isolation:isolate;
+}
+.kt-raid-scene[data-jp-sea] .kt-raid-star-treasure{display:none}
+.kt-jp-layer{position:fixed;inset:0;pointer-events:none;z-index:28;overflow:hidden}
+.kt-jp-layer:empty{display:none}
+.kt-jp-reader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.kt-jp-mark,.kt-jp-pot{
+  background:linear-gradient(175deg,#291f1a,#140e0df7);color:#ffedbb;border:1px solid #b58b4e;
+  box-shadow:inset 0 0 0 2px #221712,inset 0 0 0 3px #674c31,0 2px 7px #1008058c;
+  font-family:var(--royal-serif,serif);font-weight:700;
+}
+.kt-jp-mark{padding:3px 11px;border-radius:3px;font-size:clamp(10px,2.8vw,13px);white-space:nowrap;margin-inline-start:5px}
+.kt-jp-pot{
+  position:absolute;z-index:2;top:calc(50% - var(--kt-field-lift) - 65px);left:50%;
+  translate:-50% -50%;display:grid;grid-template-columns:auto 1fr;align-items:center;
+  column-gap:6px;min-width:104px;text-align:center;padding:4px 11px 5px;border-radius:6px;pointer-events:none;
+}
+.kt-jp-compact-count{display:none}
+.kt-jp-mark[hidden],.kt-jp-pot[hidden]{display:none}
+.kt-jp-caption{grid-column:1 / -1;grid-row:1;color:#e2be7c;font-size:9px;letter-spacing:.10em;white-space:nowrap;line-height:1.2}
+.kt-jp-number{grid-column:2;grid-row:2;font-size:22px;line-height:1.05;font-variant-numeric:tabular-nums}
+.kt-jp-pot-coin{grid-column:1;grid-row:2;width:16px;height:auto;align-self:center}
+.kt-jp-plus{position:absolute;left:calc(100% + 6px);top:55%;color:#ffebb3;font-size:13px;opacity:0}
+#ktTable[data-jp-near] .kt-jp-pot{animation:kt-jp-pulse 1.8s ease-in-out 2}
+@keyframes kt-jp-pulse{50%{box-shadow:inset 0 0 0 2px #221712,0 0 15px #e6aa54ac}}
+.kt-jp-cinematic{
+  position:absolute;inset:0;overflow:hidden;display:grid;place-items:center;
+  background:radial-gradient(ellipse at 50% 51%,#21140955,#090c16ca 64%,#080c18e3);isolation:isolate
+}
+.kt-jp-cinematic[data-kind="opening"]{
+  background:radial-gradient(ellipse 90% 54% at 50% 46%,#1e130961,#090c16df 81%,#080c18c0 100%);
+  mask-image:linear-gradient(#000 63%,#0009 77%,#0002 96%);
+  animation:kt-jp-veil 2700ms both
+}
+@keyframes kt-jp-veil{0%{opacity:0}12%,71%{opacity:1}100%{opacity:0}}
+.kt-jp-chest{position:absolute;width:min(75vw,360px,56vh);aspect-ratio:401/368;top:49%;left:50%;translate:-50% -50%}
+.kt-jp-chest>img{position:absolute;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 16px #070403cd)}
+.kt-jp-open,.kt-jp-title{opacity:0}
+.kt-jp-cinematic:not([data-stage="locked"]) .kt-jp-closed{visibility:hidden}
+.kt-jp-cinematic[data-stage="opened"] .kt-jp-open{opacity:1}
+.kt-jp-cinematic[data-stage="title"] .kt-jp-chest{opacity:0;transition:opacity 230ms ease-out}
+.kt-jp-compass{width:53px;position:absolute;top:27%;left:50%;translate:-50% -50%;animation:kt-jp-needle 700ms ease-out both;filter:drop-shadow(0 3px 7px #0008)}
+.kt-jp-cinematic:not([data-stage="locked"]) .kt-jp-compass{display:none}
+@keyframes kt-jp-needle{0%{opacity:0;rotate:-180deg}65%{opacity:1}100%{opacity:1;rotate:0deg}}
+.kt-jp-chain{position:absolute;display:flex;align-items:center;z-index:3;white-space:nowrap;filter:drop-shadow(0px 3px 2px #0009)}
+.kt-jp-chain img{width:clamp(12px,5vmin,24px);margin-inline-end:-33%;rotate:var(--link-spin)}
+.kt-jp-flare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 48% 26% at 50% 49%,#ffcb7266,transparent);opacity:0;z-index:-1}
+.kt-jp-cinematic[data-stage="opened"] .kt-jp-flare{animation:kt-jp-glow .85s both}
+@keyframes kt-jp-glow{10%{opacity:.95;scale:.6}45%{opacity:.8}100%{opacity:0;scale:1.25}}
+.kt-jp-title{
+  display:grid;gap:12px;justify-items:center;text-align:center;color:#ffedbe;
+  padding:16px;max-width:min(92vw,540px);font-family:var(--royal-serif,Georgia,serif);
+  text-shadow:0 3px 7px #180b02;
+}
+.kt-jp-title>b{font-size:clamp(24px,9vw,70px);line-height:1.02;letter-spacing:.034em;overflow-wrap:anywhere}
+.kt-jp-title>span,.kt-jp-title>small{font-size:clamp(10px,3.3vw,17px);color:#edd3a2}
+.kt-jp-cinematic[data-stage="title"] .kt-jp-title,.kt-jp-cinematic[data-stage="paid"] .kt-jp-title{opacity:1;transition:opacity 200ms ease}
+.kt-jp-cinematic[data-kind="claim"]{background:none}
+.kt-jp-claim{position:absolute;left:var(--jp-claim-x);top:var(--jp-claim-y);translate:-50% -50%;
+  gap:2px;width:max-content;max-width:86vw;padding:7px 16px;border:1px solid #b18b4d;border-radius:5px;background:#201e1aef}
+.kt-jp-claim>b{font-size:clamp(14px,4vw,23px);line-height:1.2}
+.kt-jp-claim>strong{font-size:clamp(21px,6vw,33px);font-variant-numeric:tabular-nums;line-height:.92}
+.kt-jp-claim>span{letter-spacing:.24em;border-bottom:1px solid #c498555f;padding:0 12px 2px}
+.kt-jp-flight{position:absolute;width:18px;filter:drop-shadow(0 1px 2px #1009)}
+@media(max-height:670px),(max-width:350px){
+ .kt-jp-pot,.kt-jp-mark-label{display:none}
+ .kt-jp-mark{padding-inline:6px;margin-inline-start:2px}
+ .kt-jp-compact-count{display:inline;font-variant-numeric:tabular-nums}
+}
+@media(prefers-reduced-motion:reduce){
+ .kt-raid-scene[data-jp-sea] *, .kt-raid-scene[data-jp-sea] *::before,
+ .kt-raid-scene[data-jp-sea] *::after, .kt-jp-cinematic,.kt-jp-pot,.kt-jp-title{transition:none!important;animation:none!important}
+}
+
+/* The existing masked foreground is the waterline. Lower the painted body
+   behind it without resizing the creature or moving the deck. */
+.kt-raid-scene[data-victory="flight"] .kt-raid-creature,
+.kt-raid-scene[data-victory="sinking"] .kt-raid-creature{
+  opacity:1;scale:1;translate:0 0;transition:none
+}
+.kt-raid-scene[data-victory="flight"] .kt-raid-offshore::before{opacity:0;transition:none}
+.kt-raid-scene[data-victory="flight"] .kt-raid-offshore::after,
+.kt-raid-scene[data-victory="sinking"] .kt-raid-offshore::after{opacity:1;transition:none}
+.kt-raid-scene[data-victory="sinking"] .kt-raid-creature{animation:kt-victory-submerge 600ms cubic-bezier(.32,.02,.72,.97) both}
+.kt-raid-scene[data-victory="sinking"] .kt-raid-mantle::after{
+  content:"";position:absolute;inset:46% 18% -3%;pointer-events:none;
+  background:url("../assets/tarot-kingdom-table/kraken-raid-v1/contact-spray.svg") center/contain no-repeat;
+  animation:kt-victory-spray 470ms ease-out both
+}
+.kt-raid-scene[data-victory="gone"] .kt-raid-creature{visibility:hidden;transition:none}
+@keyframes kt-victory-submerge{0%{translate:0 0}85%{opacity:1}100%{translate:0 15cqh;opacity:0}}
+@keyframes kt-victory-spray{from{opacity:0;scale:.78}28%{opacity:.9}to{opacity:0;scale:1.12}}
+@media(prefers-reduced-motion:reduce){
+  .kt-raid-scene[data-victory="sinking"] .kt-raid-creature{visibility:hidden}
+}

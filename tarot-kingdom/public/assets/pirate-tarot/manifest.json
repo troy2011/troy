@@ -1,0 +1,2538 @@
+{
+  "schemaVersion": 2,
+  "assetVersion": "20261129-round-minor-square-major-aces-glow-cup9-fe892a0c0a37a7bb",
+  "sourceEdition": "Pirate Tarot approved print faces / 2026-11-30 final Ace chest glow and painterly Nine of Cups",
+  "frontRevision": "20261129-round-minor-square-major",
+  "majorFrame": "02 航海の天測儀・枠全体編集v15／オーディンの目",
+  "policy": "Final canonical printed fronts. Isotropic contain fit with transparent padding. Existing card back byte-identical.",
+  "encoding": {
+    "format": "webp",
+    "effort": 5,
+    "fit": "contain",
+    "padding": "transparent",
+    "variants": [
+      {
+        "directory": "cards",
+        "width": 640,
+        "height": 960,
+        "quality": 82
+      },
+      {
+        "directory": "thumbs",
+        "width": 160,
+        "height": 240,
+        "quality": 74
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "major-0",
+      "sourceId": "major-00",
+      "label": "愚者",
+      "selectedVersion": "愚者v3・板歩きを見上げる海のワニ／犬の毛と首の鍵修正版",
+      "source": "art/major/00_The_Fool.png",
+      "sourceSha256": "ec149111784747d41e7b8fbc0318cecf1a1e96404176eaa2ffd9f8298a29a4df",
+      "sourceBytes": 3010054,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/major/00_The_Fool.png",
+        "sha256": "6123a7eb9c3a694acc6d425d805153017ebbfd1c2f30c36a5e5aeb5c88489c3c",
+        "bytes": 5738258,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/major-0.webp",
+        "bytes": 179780,
+        "width": 640,
+        "height": 960,
+        "sha256": "163010118ca97297a68e6d9d46f71f617b09a3758041bd4c662818a3ec65f188"
+      },
+      "thumbs": {
+        "path": "thumbs/major-0.webp",
+        "bytes": 14228,
+        "width": 160,
+        "height": 240,
+        "sha256": "29c297085c4a0d552e99b4eeee0c3b66493bedd7d79837d3928c86850fa1be73"
+      }
+    },
+    {
+      "id": "major-1",
+      "sourceId": "major-01",
+      "label": "魔術師",
+      "selectedVersion": "パイプたばこ・2026-11-05採用",
+      "source": "art/major/01_The_Magician.png",
+      "sourceSha256": "bc4a1014db9822b814f4431795678c7bb1fbd989e62a385ed3ffba445dd278eb",
+      "sourceBytes": 2554081,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/major/01_The_Magician.png",
+        "sha256": "28c1380aa8f42d4c37fc09d8bd735b42a28603a0a4912eb0f5b3f5a2f530e52f",
+        "bytes": 5433431,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/major-1.webp",
+        "bytes": 140668,
+        "width": 640,
+        "height": 960,
+        "sha256": "47d1982385f8fe04331d4f8db4d66041eef372eb71a8b475985fb9239fb290b3"
+      },
+      "thumbs": {
+        "path": "thumbs/major-1.webp",
+        "bytes": 12556,
+        "width": 160,
+        "height": 240,
+        "sha256": "6f472184bc53a5d7cf6367fac3760d9ea4f187fda3aa43e8b1ca413533ecb3b6"
+      }
+    },
+    {
+      "id": "major-2",
+      "sourceId": "major-02",
+      "label": "女教皇",
+      "selectedVersion": "女教皇",
+      "source": "art/major/02_The_High_Priestess.png",
+      "sourceSha256": "57e759cd660439fe0b0fefe250d1873fb64b8fc6125a38ebd986341264bd40a2",
+      "sourceBytes": 2388339,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/major/02_The_High_Priestess.png",
+        "sha256": "face196ada6999f0de85708ad3b43986421b292288eebf1635acd76b5333a8b9",
+        "bytes": 5117181,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/major-2.webp",
+        "bytes": 126134,
+        "width": 640,
+        "height": 960,
+        "sha256": "823789690125c6f32f870dfdf11acfd55985805688ddf9cbd1d1870fea773843"
+      },
+      "thumbs": {
+        "path": "thumbs/major-2.webp",
+        "bytes": 11492,
+        "width": 160,
+        "height": 240,
+        "sha256": "3e4fce71902d4cba898919639a5c6a9241fc3165417681da9b8d38c4e2312cc5"
+      }
+    },
+    {
+      "id": "major-3",
+      "sourceId": "major-03",
+      "label": "女帝",
+      "selectedVersion": "女帝・星柄金バングルv6",
+      "source": "art/major/03_The_Empress.png",
+      "sourceSha256": "b33bd32b68cee0c9057d607591986e0ff09d092031f8ddc5d7e7b0842db1004a",
+      "sourceBytes": 2870243,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/major/03_The_Empress.png",
+        "sha256": "539a33e5b977fb257e603f08e761b582192afd7dc1c08c3e21568dcc54ba4628",
+        "bytes": 5709132,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/major-3.webp",
+        "bytes": 165836,
+        "width": 640,
+        "height": 960,
+        "sha256": "bbcaa20878210f701d32148e0a4b89607c830f39b1040ab1ae932703d4d1057b"
+      },
+      "thumbs": {
+        "path": "thumbs/major-3.webp",
+        "bytes": 14116,
+        "width": 160,
+        "height": 240,
+        "sha256": "2745503fa0befeb12e0ee0d05a30ed22036219df262249a77132edad61a5b8fc"
+      }
+    },
+    {
+      "id": "major-4",
+      "sourceId": "major-04",
+      "label": "皇帝",
+      "selectedVersion": "皇帝・背景船の帆とマストの前後関係修正版v3（本人などの画素を維持した合成版）",
+      "source": "art/major/04_The_Emperor.png",
+      "sourceSha256": "6acbc2317acb1c689c9f9b2bb70b568b850529067d7bdeebc21f1f4df55b3e99",
+      "sourceBytes": 2788001,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/major/04_The_Emperor.png",
+        "sha256": "89bd44a0c6ba7f3f10d64e716a9b3d52193af59fe79d7a4bbc8df7a5a6a0d7bb",
+        "bytes": 5331643,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/major-4.webp",
+        "bytes": 156108,
+        "width": 640,
+        "height": 960,
+        "sha256": "937ed9341a044dd57b69e853165a79e82f1bdbf00721e87c08f0ebb2e5bf412b"
+      },
+      "thumbs": {
+        "path": "thumbs/major-4.webp",
+        "bytes": 12040,
+        "width": 160,
+        "height": 240,
+        "sha256": "72e901428119b3c903366eef5859a17647ef989b55fe6a921146860cf6e7a227"
+      }
+    },
+    {
+      "id": "major-5",
+      "sourceId": "major-05",
+      "label": "教皇",
+      "selectedVersion": "法王・象徴追加採用版（バッカスの足元に交差する二本の鍵）",
+      "source": "art/major/05_The_Hierophant.png",
+      "sourceSha256": "7acbab2e47091a74da440e75ceadfcef5843a1a8547cba0f09a802328ddf2e5c",
+      "sourceBytes": 2837103,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/major/05_The_Hierophant.png",
+        "sha256": "8c790e3813f2ea85b6709581e2d6e4448d5e9ac6253011f637eebaebc03921bf",
+        "bytes": 5471866,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/major-5.webp",
+        "bytes": 168742,
+        "width": 640,
+        "height": 960,
+        "sha256": "9bbb2025dec2f27682a38f8f05963424451487798738b84d04afa4842952bbcd"
+      },
+      "thumbs": {
+        "path": "thumbs/major-5.webp",
+        "bytes": 13870,
+        "width": 160,
+        "height": 240,
+        "sha256": "d70851c87b19e0f8e4ac019ca94d83ead062ecc7f10da04ddc65170b838ded60"
+      }
+    },
+    {
+      "id": "major-6",
+      "sourceId": "major-06",
+      "label": "恋人",
+      "selectedVersion": "恋人・女性が天を見上げる版v1",
+      "source": "art/major/06_The_Lovers.png",
+      "sourceSha256": "440a4e6b94219c62279ac6c805c49b5be512aba3579669ca6def267b72452b69",
+      "sourceBytes": 2822993,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/major/06_The_Lovers.png",
+        "sha256": "4e72a088766a85566ea3b4a2731cfbe635cb8b7e11b74a530b32e2f63b9e97c9",
+        "bytes": 5634446,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/major-6.webp",
+        "bytes": 158144,
+        "width": 640,
+        "height": 960,
+        "sha256": "41ec112795bb4e75df77286def3a9f945eb1d2e46e76984ffd597f312c60f649"
+      },
+      "thumbs": {
+        "path": "thumbs/major-6.webp",
+        "bytes": 12940,
+        "width": 160,
+        "height": 240,
+        "sha256": "96eae01b17ea5bc563ad94425aa3e39cc3421e43e3519b85df9619c71958cc7b"
+      }
+    },
+    {
+      "id": "major-7",
+      "sourceId": "major-07",
+      "label": "戦車",
+      "selectedVersion": "戦車・元絵の手綱除去／左手を左太ももに自然に置くv2",
+      "source": "art/major/07_The_Chariot.png",
+      "sourceSha256": "2936f5f282fda83ccc2c5648292c77ec18a3b9f1db239d1f05832ae9daa91ab8",
+      "sourceBytes": 3103085,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/major/07_The_Chariot.png",
+        "sha256": "e08720293e28cbe850c22533e949f78bdf8faef90dbbc56311a9613e819eaf76",
+        "bytes": 5697946,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/major-7.webp",
+        "bytes": 181748,
+        "width": 640,
+        "height": 960,
+        "sha256": "c6a1e7d6be39af8c77c1987f342c03cec3429159a3ee30b71d92ead36abc8862"
+      },
+      "thumbs": {
+        "path": "thumbs/major-7.webp",
+        "bytes": 14454,
+        "width": 160,
+        "height": 240,
+        "sha256": "820b6d9a4da2233e3ae42cddd1c1a4ce51d5d89775f22b28053a4418c28c8aa5"
+      }
+    },
+    {
+      "id": "major-8",
+      "sourceId": "major-08",
+      "label": "力",
+      "selectedVersion": "力・暗い胸元無限大",
+      "source": "art/major/08_Strength.png",
+      "sourceSha256": "015ea94ddb1f6ca047a6331774cc4b94f0566236bfd5e36b99e42854fd10ee97",
+      "sourceBytes": 2523254,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/major/08_Strength.png",
+        "sha256": "7de2b4640019470a96f8816243e10c47f0410bd3fee06ab858c353e61680cc30",
+        "bytes": 5285860,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/major-8.webp",
+        "bytes": 143338,
+        "width": 640,
+        "height": 960,
+        "sha256": "698c052a2fe8374ae54747eeeb7e92739084a076a9fda19f6a9caea00a26ab97"
+      },
+      "thumbs": {
+        "path": "thumbs/major-8.webp",
+        "bytes": 12240,
+        "width": 160,
+        "height": 240,
+        "sha256": "69dee43a3da4cb2e69900e062c77e352430bc7cb1247ec888a429a2d69d64ef7"
+      }
+    },
+    {
+      "id": "major-9",
+      "sourceId": "major-09",
+      "label": "隠者",
+      "selectedVersion": "隠者・原画全体の機械的左右反転版（六芒星・元の炎v2から1回）",
+      "source": "art/major/09_The_Hermit.png",
+      "sourceSha256": "1ed5cae513da430167265c5a18cbdd0f3ddc837dac3084a96bd7b087d2d1e82e",
+      "sourceBytes": 3606429,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/major/09_The_Hermit.png",
+        "sha256": "3a1fdffc60b293a30f725774b7f3419a2698d76820d5bb9fa2e73bf2df7f0b7a",
+        "bytes": 4920304,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/major-9.webp",
+        "bytes": 142254,
+        "width": 640,
+        "height": 960,
+        "sha256": "1817cb105988bcf3de1a9684b93e01a4369fafe48be0fc13fcd6b8890d79f22a"
+      },
+      "thumbs": {
+        "path": "thumbs/major-9.webp",
+        "bytes": 11174,
+        "width": 160,
+        "height": 240,
+        "sha256": "f8f295d5d38975624fbac7da997c02d2d27b41bb12b115a3eeef11797f4e236e"
+      }
+    },
+    {
+      "id": "major-10",
+      "sourceId": "major-10",
+      "label": "運命の輪",
+      "selectedVersion": "運命の輪・猫／小蛇／木ジャッカル／小木片v32",
+      "source": "art/major/10_Wheel_of_Fortune.png",
+      "sourceSha256": "113bb699b7007bc0153e83b3d4c5a3122f191241bb1b903dbdb2cde803a96f82",
+      "sourceBytes": 3296425,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/major/10_Wheel_of_Fortune.png",
+        "sha256": "1717342cb05484c9578657f449a0a852e736721db842500f9fd69d9e0a2a4476",
+        "bytes": 5540901,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/major-10.webp",
+        "bytes": 183560,
+        "width": 640,
+        "height": 960,
+        "sha256": "e37ee73539d24ab2105549f4dd8f5dfe06227bbcc35ff69b67ea8606d9dc28bb"
+      },
+      "thumbs": {
+        "path": "thumbs/major-10.webp",
+        "bytes": 13642,
+        "width": 160,
+        "height": 240,
+        "sha256": "4b83f6514dd7a0be767293f1567a19ae7c04ae36308ca62cc7225b7a14f7fddd"
+      }
+    },
+    {
+      "id": "major-11",
+      "sourceId": "major-11",
+      "label": "正義",
+      "selectedVersion": "質感改良・両目の白濁化 正式採用版",
+      "source": "art/major/11_Justice.png",
+      "sourceSha256": "ebe346df3515356154540932d2dfdda4dfb4566011c684e2c8cf4ca547078215",
+      "sourceBytes": 2758959,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/major/11_Justice.png",
+        "sha256": "8cec5b81ba1e4e8de13441835268771f3911c20ecf7ed6f94aafc96b44b016e8",
+        "bytes": 5299605,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/major-11.webp",
+        "bytes": 147458,
+        "width": 640,
+        "height": 960,
+        "sha256": "e7a8d010ae72dcd3d229a8a9bfbe6136338ae49af341bf2cd4e526f0dcaf3e2b"
+      },
+      "thumbs": {
+        "path": "thumbs/major-11.webp",
+        "bytes": 12024,
+        "width": 160,
+        "height": 240,
+        "sha256": "1c037044a93104e7fae8158457b4a191b9285a5d243234d2ab396366af8e9b76"
+      }
+    },
+    {
+      "id": "major-12",
+      "sourceId": "major-12",
+      "label": "吊るされた男",
+      "selectedVersion": "吊るされた男・採用つま先修正版",
+      "source": "art/major/12_The_Hanged_Man.png",
+      "sourceSha256": "155ea116e10449cf2e80966602fb2d0e4c302023e503fcf786112cf9a29e9dbf",
+      "sourceBytes": 2137895,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/major/12_The_Hanged_Man.png",
+        "sha256": "1275873c7dfb63c6385fbad32bd75dcbe0b434a13632537d633fcefee9529064",
+        "bytes": 4868483,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/major-12.webp",
+        "bytes": 114904,
+        "width": 640,
+        "height": 960,
+        "sha256": "563de103234ec37fa9f1e7bdd2e2c6e9d6079fc27b9f51154a4f7b09d007bb50"
+      },
+      "thumbs": {
+        "path": "thumbs/major-12.webp",
+        "bytes": 10904,
+        "width": 160,
+        "height": 240,
+        "sha256": "ac196b6181bd05a1d67a42c6c1f36ba924ac7947bbf51487f3de0ec752db2071"
+      }
+    },
+    {
+      "id": "major-13",
+      "sourceId": "major-13",
+      "label": "死神",
+      "selectedVersion": "死神・黒いフード／白い五弁バラの黒帆／乗客4人／ザクロ採用版",
+      "source": "art/major/13_Death.png",
+      "sourceSha256": "43e001cbd18480fba0a6e67ccbf7ed2bd280ef26ed33778c213c71ee29856d88",
+      "sourceBytes": 2578254,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/major/13_Death.png",
+        "sha256": "fdf82292f4e74b92c389e5f9d7e52d146c10e36431ce13ad99e9c973c2f14185",
+        "bytes": 4817505,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/major-13.webp",
+        "bytes": 133950,
+        "width": 640,
+        "height": 960,
+        "sha256": "82647f780bea05d1ffd4dc6a96633de3769ce6d0698cb2a3e2fa7a2ec446d016"
+      },
+      "thumbs": {
+        "path": "thumbs/major-13.webp",
+        "bytes": 11262,
+        "width": 160,
+        "height": 240,
+        "sha256": "2da6982d8ff68d162445dd7ccc8ba58be8b877addf9607f4f60d786d33ff179f"
+      }
+    },
+    {
+      "id": "major-14",
+      "sourceId": "major-14",
+      "label": "節制",
+      "selectedVersion": "翼とネックレス・2026-11-05採用",
+      "source": "art/major/14_Temperance.png",
+      "sourceSha256": "e128fc283d4955a04c0ebc10b4b9917194e3ca4f1ab0e7ddb68868fceeed3204",
+      "sourceBytes": 2667935,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/major/14_Temperance.png",
+        "sha256": "ecf339b75baf6068b9297feb5be6e1a305ed77765ca392a64e5f8f187d48791d",
+        "bytes": 5496428,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/major-14.webp",
+        "bytes": 148166,
+        "width": 640,
+        "height": 960,
+        "sha256": "bb4ed6afd29ab68efee20f73186951a52853c4f520ef1cd45d0ebaf74c49a4e6"
+      },
+      "thumbs": {
+        "path": "thumbs/major-14.webp",
+        "bytes": 13016,
+        "width": 160,
+        "height": 240,
+        "sha256": "00152d64c8394e8d2d0db0105568894576a506213269a45aad5f35769e4cf3b8"
+      }
+    },
+    {
+      "id": "major-15",
+      "sourceId": "major-15",
+      "label": "悪魔",
+      "selectedVersion": "悪魔v8",
+      "source": "art/major/15_The_Devil.png",
+      "sourceSha256": "f0980e9c0bd8f06e2955481baedb327f7331dee470f14050e97cb4adf85f948d",
+      "sourceBytes": 2703687,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/major/15_The_Devil.png",
+        "sha256": "7f5f950c45b42647e7828752aa64ded1beb321287881e14268783ab8dcb3de25",
+        "bytes": 5158524,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/major-15.webp",
+        "bytes": 154862,
+        "width": 640,
+        "height": 960,
+        "sha256": "3a72b4b6753b018fe5ec6bd57dcc16f5282d24d628c0f38fd3b28f2227545337"
+      },
+      "thumbs": {
+        "path": "thumbs/major-15.webp",
+        "bytes": 12292,
+        "width": 160,
+        "height": 240,
+        "sha256": "065e8f656a2dac66994fd77300d403829468df9129a90dfba2a226bdce891cf9"
+      }
+    },
+    {
+      "id": "major-16",
+      "sourceId": "major-16",
+      "label": "塔",
+      "selectedVersion": "触手先端修正・2026-11-05採用",
+      "source": "art/major/16_The_Tower.png",
+      "sourceSha256": "5cf503df5087e3b9812f49825d230e43aff5b9bb35215adc31e734d597e6fe1a",
+      "sourceBytes": 2807481,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/major/16_The_Tower.png",
+        "sha256": "2fdc6e8cca62ab9d0570c49ae8a6fc29d89baa95bb2088bc037e78aa7d92e610",
+        "bytes": 5304508,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/major-16.webp",
+        "bytes": 153496,
+        "width": 640,
+        "height": 960,
+        "sha256": "d7e26cd8e692bd02e88ab20cd52db32c9d89638fe8cdf6b69f1c0140ad0be7c0"
+      },
+      "thumbs": {
+        "path": "thumbs/major-16.webp",
+        "bytes": 12896,
+        "width": 160,
+        "height": 240,
+        "sha256": "36f4e6264cce8b1dba9477a472a12e771b632f1c250cfe987ffedf2809c8b9f9"
+      }
+    },
+    {
+      "id": "major-17",
+      "sourceId": "major-17",
+      "label": "星",
+      "selectedVersion": "星v4・肩の画面右側の岩に鳥／採用済みの左右方向維持",
+      "source": "art/major/17_The_Star.png",
+      "sourceSha256": "7e8a1eed86377ec3e69bb1598549c455f9c33d24d34a15659f721d6c2b31fd0a",
+      "sourceBytes": 2802930,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/major/17_The_Star.png",
+        "sha256": "e96dee745fa30cdc16b659d83875bfd5249d57a1676edebeafc00785fc24e6ab",
+        "bytes": 5085685,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/major-17.webp",
+        "bytes": 139132,
+        "width": 640,
+        "height": 960,
+        "sha256": "9e6c15003f44beb79943bb382f4ff09effb3fcbbc3a33b03d9877273ad076f11"
+      },
+      "thumbs": {
+        "path": "thumbs/major-17.webp",
+        "bytes": 11014,
+        "width": 160,
+        "height": 240,
+        "sha256": "3058732a895995d0bd4157dd2d83bdd3374e83f624b279ddf31948edfe01e8b0"
+      }
+    },
+    {
+      "id": "major-18",
+      "sourceId": "major-18",
+      "label": "月",
+      "selectedVersion": "月・カリュプソ幻惑版／左右反転（星・月・2026-10-16）",
+      "source": "art/major/18_The_Moon.png",
+      "sourceSha256": "22f9729ed7de2a9bc922acf21c06b98e736b6018ea823c9325ef9b48c029efb0",
+      "sourceBytes": 4112082,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/major/18_The_Moon.png",
+        "sha256": "a375a89932a89a6873b5b48703a33e1f19fe83c1b8728ec3bb8710cc5bd9618c",
+        "bytes": 5479170,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/major-18.webp",
+        "bytes": 160260,
+        "width": 640,
+        "height": 960,
+        "sha256": "72670bdca0ed9e560aaa0f3acc78fa5859415afda72f1356eb7626e631ee140d"
+      },
+      "thumbs": {
+        "path": "thumbs/major-18.webp",
+        "bytes": 12964,
+        "width": 160,
+        "height": 240,
+        "sha256": "18de48b3e7dccafea593f8b51ce4ee376e7abc0976e6fa61effdd1426b4fd188"
+      }
+    },
+    {
+      "id": "major-19",
+      "sourceId": "major-19",
+      "label": "太陽",
+      "selectedVersion": "太陽・子どもがヒマワリ一輪を持つ採用版",
+      "source": "art/major/19_The_Sun.png",
+      "sourceSha256": "74cc2c19d2800eb5badb8730d94e3ac3cd4ff89074adab067c72f53b89c412ba",
+      "sourceBytes": 2703307,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/major/19_The_Sun.png",
+        "sha256": "261b8dbd68ca05b710569751ce415425e119b1be6ad5909e1628943565477016",
+        "bytes": 5600871,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/major-19.webp",
+        "bytes": 143366,
+        "width": 640,
+        "height": 960,
+        "sha256": "7822a99696085a1beab148412fda86bb17f6c21ace12233d81b261b169b1c9a2"
+      },
+      "thumbs": {
+        "path": "thumbs/major-19.webp",
+        "bytes": 12344,
+        "width": 160,
+        "height": 240,
+        "sha256": "558bdd8786de1bbde697efab2b9cae85abeb74b045da0e1a3b92b81b8fb53462"
+      }
+    },
+    {
+      "id": "major-20",
+      "sourceId": "major-20",
+      "label": "審判",
+      "selectedVersion": "審判・トリトンの太い一本尾・法螺貝の十字版",
+      "source": "art/major/20_Judgement.png",
+      "sourceSha256": "d1b4972132ff86bc17274c68e8e7dffd033f2e90138e816373f5e548981de426",
+      "sourceBytes": 2779459,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/major/20_Judgement.png",
+        "sha256": "2b617b90e4328946e64e824335a29488f2bb24c6a3967396b372b341a3718332",
+        "bytes": 5575753,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/major-20.webp",
+        "bytes": 157120,
+        "width": 640,
+        "height": 960,
+        "sha256": "5736e9c2d4495b021bfab935c46960a5202ead913cb02f011de0ae11e2aa079b"
+      },
+      "thumbs": {
+        "path": "thumbs/major-20.webp",
+        "bytes": 13214,
+        "width": 160,
+        "height": 240,
+        "sha256": "d9819947d51b8f0fd1cc5e34e70ecca2ffe4c15cea1328fc38260e9eee920224"
+      }
+    },
+    {
+      "id": "major-21",
+      "sourceId": "major-21",
+      "label": "世界",
+      "selectedVersion": "世界・象徴追加採用版（葉の輪を追加。右上が真珠飾りに接して少し見えにくい点は要確認）",
+      "source": "art/major/21_The_World.png",
+      "sourceSha256": "7b6ecaae4df51150c4adcaf3cec490f292c2b0dd79b66137d4d729939370eaa5",
+      "sourceBytes": 2805200,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/major/21_The_World.png",
+        "sha256": "1d844ec7c15039eca8d2a08ecbed4bdddd8ffedad5cf7777303fe83b2a8ae1a4",
+        "bytes": 5531190,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/major-21.webp",
+        "bytes": 162112,
+        "width": 640,
+        "height": 960,
+        "sha256": "5bbc37e45e85be95791b3c2900e40f023dc204500850d7fae78b1f9f497de003"
+      },
+      "thumbs": {
+        "path": "thumbs/major-21.webp",
+        "bytes": 13420,
+        "width": 160,
+        "height": 240,
+        "sha256": "29bc95614ec750990ae7e6fe307bb818aa518fc459911ccd1e19fa27534b3d17"
+      }
+    },
+    {
+      "id": "sword-1",
+      "sourceId": "swords-01",
+      "label": "剣のエース",
+      "selectedVersion": "2026-11-30 approved final Ace chest glow with green ground reflection",
+      "source": "art/swords/01_Ace_of_Swords.png",
+      "sourceSha256": "c85f9f6325a095da98a0eb3427455d311325bf12a162ebb6be462d8c662890fa",
+      "sourceBytes": 2489739,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "aces-glow-approved-20261130/swords/card.png",
+        "sha256": "82a792f155966e2e38df41e3c5644175e92f89e46fcd3e2d2bf9fe64309cd11e",
+        "bytes": 5053260,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/sword-1.webp",
+        "bytes": 110626,
+        "width": 640,
+        "height": 960,
+        "sha256": "6b63bdec01937495411c18f7e7452b21ccece01a791585c4f7d57a82643f459d"
+      },
+      "thumbs": {
+        "path": "thumbs/sword-1.webp",
+        "bytes": 9194,
+        "width": 160,
+        "height": 240,
+        "sha256": "bede19ec0b340bb893ffc3b69f2733cb17610a9de6d65a2038342b9435d20904"
+      }
+    },
+    {
+      "id": "sword-2",
+      "sourceId": "swords-02",
+      "label": "剣の2",
+      "source": "art/swords/02_Two_of_Swords.png",
+      "sourceSha256": "d640be824fadc7d90d996d94d65b66c952605d297cb66547674a262e0d89ff20",
+      "sourceBytes": 2832345,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/swords/02_Two_of_Swords.png",
+        "sha256": "27f5eff2c5d3c3ed5aef254ce84eb3175641cc8ad7535716329e197bc73b6933",
+        "bytes": 4854071,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/sword-2.webp",
+        "bytes": 123348,
+        "width": 640,
+        "height": 960,
+        "sha256": "3b65e9aac1ffc753e5d4cb9d8c4803dd8304cf4234ac92a442753302ddfdb16a"
+      },
+      "thumbs": {
+        "path": "thumbs/sword-2.webp",
+        "bytes": 9718,
+        "width": 160,
+        "height": 240,
+        "sha256": "f33df6bfaef305afe84b60ddb00a3d8252f869b468d36bddb6126c7381110cf8"
+      }
+    },
+    {
+      "id": "sword-3",
+      "sourceId": "swords-03",
+      "label": "剣の3",
+      "selectedVersion": "2026-11-30 approved localized Three of Swords artwork",
+      "source": "art/swords/03_Three_of_Swords.png",
+      "sourceSha256": "02e45fc8ed03813d9bdac37554f37a30104abe83d4284e32000cb705537c1f46",
+      "sourceBytes": 2517361,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "sword3-approved-20261130/swords/card.png",
+        "sha256": "314415a7f7ffc279e77c2f1dcb1d8be29abbe371dbcc7eb2a4c40e6c09ae874e",
+        "bytes": 4776615,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/sword-3.webp",
+        "bytes": 134972,
+        "width": 640,
+        "height": 960,
+        "sha256": "41dcb098d9da47c9c6127818b19236f2dde61e3d06cb7815510b5dba7d027692"
+      },
+      "thumbs": {
+        "path": "thumbs/sword-3.webp",
+        "bytes": 10090,
+        "width": 160,
+        "height": 240,
+        "sha256": "1ce32041cdb61ddd04d7023b11a3ea8ad0e197e908c59f554d13f79f85c111f1"
+      }
+    },
+    {
+      "id": "sword-4",
+      "sourceId": "swords-04",
+      "label": "剣の4",
+      "selectedVersion": "剣の4・不採用v2の左接続を修正したハンモックv3／送付済み5候補一覧 #3／2026-10-21採用",
+      "source": "art/swords/04_Four_of_Swords.png",
+      "sourceSha256": "fe886b627e7c94d26b6f12bb5c66845120080006ff7f634616d20b50fd508530",
+      "sourceBytes": 2415203,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/swords/04_Four_of_Swords.png",
+        "sha256": "aae7c4515390f14412a3de3842ed8137853c6be6191399490a08cd4c9e264f4d",
+        "bytes": 4938396,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/sword-4.webp",
+        "bytes": 124906,
+        "width": 640,
+        "height": 960,
+        "sha256": "6bc9cda1d0eaf23c13145a2505445d072b637fb376a4fd2b65d8a3de3a97b5c0"
+      },
+      "thumbs": {
+        "path": "thumbs/sword-4.webp",
+        "bytes": 9992,
+        "width": 160,
+        "height": 240,
+        "sha256": "89ec74d3bdbf202748448ed1fa8e803c92c58ce18fa2b4a630df93090a57ad23"
+      }
+    },
+    {
+      "id": "sword-5",
+      "sourceId": "swords-05",
+      "label": "剣の5",
+      "selectedVersion": "剣の5・眼帯 v1／海賊モチーフ17案 #8／2026-10-21採用",
+      "source": "art/swords/05_Five_of_Swords.png",
+      "sourceSha256": "1486e41a0f4dec686f8ee14866dca5d5318cdf96694349b06c054748eb5bec80",
+      "sourceBytes": 2675935,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/swords/05_Five_of_Swords.png",
+        "sha256": "be0d26553a1303b12b82170463cd43ff63ca8a013ea791142ec4af0e8cbbe62b",
+        "bytes": 4937693,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/sword-5.webp",
+        "bytes": 129658,
+        "width": 640,
+        "height": 960,
+        "sha256": "79856ac43da76bd9cb4ba8f0b8ac9c6a677e27010367354868ac2ac51f5e35b7"
+      },
+      "thumbs": {
+        "path": "thumbs/sword-5.webp",
+        "bytes": 10406,
+        "width": 160,
+        "height": 240,
+        "sha256": "ad614777fd31ce70bda1d436c0f1a52fbd947a8d05f2af2ba7d8a2f81d236531"
+      }
+    },
+    {
+      "id": "sword-6",
+      "sourceId": "swords-06",
+      "label": "剣の6",
+      "source": "art/swords/06_Six_of_Swords.png",
+      "sourceSha256": "9a6fa44c66053b407f344c35b2a43b5d70557e8ca92a25fec468c442219402e9",
+      "sourceBytes": 3078762,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/swords/06_Six_of_Swords.png",
+        "sha256": "8d0e78bc60a0c3a09d7bac470d7eea54264ad3ca804b8e116cdec4091e381fea",
+        "bytes": 5018556,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/sword-6.webp",
+        "bytes": 132346,
+        "width": 640,
+        "height": 960,
+        "sha256": "917c0431a3e63fe3ef9be9a7537866edb616132e3b36902a4a18ade1a68b8981"
+      },
+      "thumbs": {
+        "path": "thumbs/sword-6.webp",
+        "bytes": 9478,
+        "width": 160,
+        "height": 240,
+        "sha256": "12c1c44d1081cc68149e516436b07dfb55edb34b7654140c47003a16ea09f453"
+      }
+    },
+    {
+      "id": "sword-7",
+      "sourceId": "swords-07",
+      "label": "剣の7",
+      "selectedVersion": "剣7・ラックを上げた版v2／左右反転（追加11枚・2026-10-16）",
+      "source": "art/swords/07_Seven_of_Swords.png",
+      "sourceSha256": "460a3871b6e74674a4297fbadc1f359823691432fbc920e8f68645f49fb26bad",
+      "sourceBytes": 3972950,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/swords/07_Seven_of_Swords.png",
+        "sha256": "01ff4d3c09637b49d8018ec9857f1e20891542e0be83f39b38cb8498c0735264",
+        "bytes": 5193058,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/sword-7.webp",
+        "bytes": 139342,
+        "width": 640,
+        "height": 960,
+        "sha256": "60a34718691983896c73a2001454f2806e390280010aca3a33564a8b8398207e"
+      },
+      "thumbs": {
+        "path": "thumbs/sword-7.webp",
+        "bytes": 11158,
+        "width": 160,
+        "height": 240,
+        "sha256": "48c5a0b9bb7ceabbe1526a4380659ea85730e9ac0d942f04e4097c46594e1192"
+      }
+    },
+    {
+      "id": "sword-8",
+      "sourceId": "swords-08",
+      "label": "剣の8",
+      "selectedVersion": "剣の8／左右反転（追加11枚・2026-10-16）",
+      "source": "art/swords/08_Eight_of_Swords.png",
+      "sourceSha256": "b2f62d60bf40e99f770f1d33fd75bc01ef4508b99498b819defbc5df374475df",
+      "sourceBytes": 3873551,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/swords/08_Eight_of_Swords.png",
+        "sha256": "e14e4c5697d468c8eafb5363c3dec2a28a91cb56bf798f5aa33c5e9186969a66",
+        "bytes": 5030612,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/sword-8.webp",
+        "bytes": 135230,
+        "width": 640,
+        "height": 960,
+        "sha256": "c4df21c8e21387612d288ffc125d2f177866de610441eeba2e35c7b44088a6aa"
+      },
+      "thumbs": {
+        "path": "thumbs/sword-8.webp",
+        "bytes": 9608,
+        "width": 160,
+        "height": 240,
+        "sha256": "74ddd7c7fb7d5b54a0146fe361f76e36ab03b408289f675165b6e46453f91a8f"
+      }
+    },
+    {
+      "id": "sword-9",
+      "sourceId": "swords-09",
+      "label": "剣の9",
+      "selectedVersion": "ソード9・寝具の赤い薔薇と天体模様追加採用版",
+      "source": "art/swords/09_Nine_of_Swords.png",
+      "sourceSha256": "b23f21874dff2aa9a092a084528354a75afe7f684863c13b34b72178976fe8df",
+      "sourceBytes": 2299141,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/swords/09_Nine_of_Swords.png",
+        "sha256": "aacb309b94ec2a8f07f14f9fd5a606dc4b6aef592ef4617f31bb093f3f3bbc44",
+        "bytes": 4624601,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/sword-9.webp",
+        "bytes": 118680,
+        "width": 640,
+        "height": 960,
+        "sha256": "e45e91bfee009d22372c2f55e1941e5c4f6c55956e8006c2d55dccdac3a695c6"
+      },
+      "thumbs": {
+        "path": "thumbs/sword-9.webp",
+        "bytes": 9266,
+        "width": 160,
+        "height": 240,
+        "sha256": "8e8ad45dea26cb150138ccd7f58a918a6c7393280c401c206efdcfda6b8696f1"
+      }
+    },
+    {
+      "id": "sword-10",
+      "sourceId": "swords-10",
+      "label": "剣の10",
+      "selectedVersion": "ソード10・採用final_defeat候補／左右反転（追加11枚・2026-10-16）",
+      "source": "art/swords/10_Ten_of_Swords.png",
+      "sourceSha256": "67d545f2eda9d93ba35ef66f5ce84d1bf1251c9055fb0f6b459a0eddab0e65ae",
+      "sourceBytes": 3719969,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/swords/10_Ten_of_Swords.png",
+        "sha256": "300aecf9f8420c0f8b3f472a9059b7f7796ee9a4dfbdc732a75b7398112da119",
+        "bytes": 4938581,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/sword-10.webp",
+        "bytes": 146102,
+        "width": 640,
+        "height": 960,
+        "sha256": "a51fae3d0f5a991fe78c362ed57fee314392e363f061d63bc412973dd88e9a6f"
+      },
+      "thumbs": {
+        "path": "thumbs/sword-10.webp",
+        "bytes": 10780,
+        "width": 160,
+        "height": 240,
+        "sha256": "9d1186be73122bf9bbc23789edba8148a3d59e6e4c52c0bf00abff3d5633d78e"
+      }
+    },
+    {
+      "id": "sword-page",
+      "sourceId": "swords-11",
+      "label": "剣のペイジ",
+      "selectedVersion": "歴史的意匠・最新版原画／v2／2026-10-20・ユーザー確認と枠入れ前",
+      "source": "art/swords/11_Page_of_Swords.png",
+      "sourceSha256": "f4253a67f37fa0b02bfe400abd21f4d59da56e565db8cb9181a2015ed65a3e7b",
+      "sourceBytes": 2763510,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/swords/11_Page_of_Swords.png",
+        "sha256": "40b91035e47d68aa96902b7945a1a6153274a9d25a34de699f3cb070ff34f181",
+        "bytes": 5414373,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/sword-page.webp",
+        "bytes": 145550,
+        "width": 640,
+        "height": 960,
+        "sha256": "42b4d5ab24223a8ae5d399f2b649286d905292a43a2c85b2a3d6c6cd02ceda76"
+      },
+      "thumbs": {
+        "path": "thumbs/sword-page.webp",
+        "bytes": 11542,
+        "width": 160,
+        "height": 240,
+        "sha256": "d51a10b68008a280dc6150ccd469c89c0b739830e88fbb199a9d505fdc9c442e"
+      }
+    },
+    {
+      "id": "sword-knight",
+      "sourceId": "swords-12",
+      "label": "剣のナイト",
+      "selectedVersion": "歴史的意匠・最新版原画／v2_guard／2026-10-20・ユーザー確認と枠入れ前",
+      "source": "art/swords/12_Knight_of_Swords.png",
+      "sourceSha256": "db0921d7d54923d5c80603a7355ee1b71064f2b63d819749b7ad1b238b756eed",
+      "sourceBytes": 2869542,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/swords/12_Knight_of_Swords.png",
+        "sha256": "04bc3d03da8a90e46cc33e140b30ea8f8b7008ff6b3d05885bf8a2b237f929d5",
+        "bytes": 5314063,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/sword-knight.webp",
+        "bytes": 144930,
+        "width": 640,
+        "height": 960,
+        "sha256": "8f59decb46d0cc144ffe2fd27fc5de4ce20deafa48a23ffbb5946082f0248568"
+      },
+      "thumbs": {
+        "path": "thumbs/sword-knight.webp",
+        "bytes": 11716,
+        "width": 160,
+        "height": 240,
+        "sha256": "667c30fcf12e87e9628b222a96f2c60c5776ac498c25c1fa1fc1842998ffc294"
+      }
+    },
+    {
+      "id": "sword-queen",
+      "sourceId": "swords-13",
+      "label": "剣のクイーン",
+      "selectedVersion": "歴史的意匠・最新版原画／v4_hilt_scale／2026-10-20・ユーザー確認と枠入れ前",
+      "source": "art/swords/13_Queen_of_Swords.png",
+      "sourceSha256": "881970b4e3cf85f922d6e0b4113d8839359127476c3c1f75024ac66340b86fad",
+      "sourceBytes": 2864312,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/swords/13_Queen_of_Swords.png",
+        "sha256": "d5ee6afcf40b0e388cabe54cc12a108d4cc70737cb4b7030a0db86ba0a0fd1e4",
+        "bytes": 5462227,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/sword-queen.webp",
+        "bytes": 158338,
+        "width": 640,
+        "height": 960,
+        "sha256": "9397f904944123bbd3769f08a41600d480dbde4873b7b6451d5c04bdc5ce31c1"
+      },
+      "thumbs": {
+        "path": "thumbs/sword-queen.webp",
+        "bytes": 12024,
+        "width": 160,
+        "height": 240,
+        "sha256": "63fe09fca7e19faa4c51b2bf29da035c0277b2d6be1a13e95fc7cfc211c43e80"
+      }
+    },
+    {
+      "id": "sword-king",
+      "sourceId": "swords-14",
+      "label": "剣のキング",
+      "selectedVersion": "歴史的意匠・最新版原画／v3_historical／2026-10-20・ユーザー確認と枠入れ前",
+      "source": "art/swords/14_King_of_Swords.png",
+      "sourceSha256": "c1cfe1aaa9919a6766126af3fb434692e960b5305b577a5d2870624bc54f6a74",
+      "sourceBytes": 2642702,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/swords/14_King_of_Swords.png",
+        "sha256": "334b6e20edcd6fc9c728bbb87902f59b1ec990e0d9a6a0499164caed394f4cd0",
+        "bytes": 5224153,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/sword-king.webp",
+        "bytes": 140060,
+        "width": 640,
+        "height": 960,
+        "sha256": "1d5d2f4ed0ef53871406c18f347e155a478cfa883ded5cdab79d9974cc7f9664"
+      },
+      "thumbs": {
+        "path": "thumbs/sword-king.webp",
+        "bytes": 11120,
+        "width": 160,
+        "height": 240,
+        "sha256": "6ea47ea730529bcfd3d27bd6eaf5ac57bc3946ef84437760c65e99899da7dbb1"
+      }
+    },
+    {
+      "id": "cup-1",
+      "sourceId": "cups-01",
+      "label": "杯のエース",
+      "selectedVersion": "2026-11-30 approved final Ace chest glow with green ground reflection",
+      "source": "art/cups/01_Ace_of_Cups.png",
+      "sourceSha256": "8fdba9c71d87cf88007d8a2512324ca79716686f67b627570df1d9ba195d5b2d",
+      "sourceBytes": 2486518,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "aces-glow-approved-20261130/cups/card.png",
+        "sha256": "4c1ce8b046f7250d7970841fe7da418419b3bb76e438b401e95a02724d4aa283",
+        "bytes": 4921005,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/cup-1.webp",
+        "bytes": 128856,
+        "width": 640,
+        "height": 960,
+        "sha256": "e4f41ba495284b33155c5f17db55390e0d69345928ae23d8754350c98e218840"
+      },
+      "thumbs": {
+        "path": "thumbs/cup-1.webp",
+        "bytes": 10286,
+        "width": 160,
+        "height": 240,
+        "sha256": "92f82a3ae42f9bda6ac0490a9093120c6f18e50766b8a8b1dea430bd091f6d68"
+      }
+    },
+    {
+      "id": "cup-2",
+      "sourceId": "cups-02",
+      "label": "杯の2",
+      "selectedVersion": "カップ2・物語画質感調整v1／二人の交流・2杯を保持／2026-10-21採用",
+      "source": "art/cups/02_Two_of_Cups.png",
+      "sourceSha256": "fbda449c7d8d480442a22940445115256ea5641318379df1862b3faf8829ee6f",
+      "sourceBytes": 2611081,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/cups/02_Two_of_Cups.png",
+        "sha256": "23d459a9870c9bfbad8abbc7040a01a396b8628429209659c69e19277cf3693b",
+        "bytes": 5254454,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/cup-2.webp",
+        "bytes": 130394,
+        "width": 640,
+        "height": 960,
+        "sha256": "1e5d4da7ab5e6852899502f74d8b7848b2e8e299ca11c29c26b168d4a7301744"
+      },
+      "thumbs": {
+        "path": "thumbs/cup-2.webp",
+        "bytes": 11018,
+        "width": 160,
+        "height": 240,
+        "sha256": "065451e2211177ab34b03bae3623fbf99af859127debba0b774d61862f1f7050"
+      }
+    },
+    {
+      "id": "cup-3",
+      "sourceId": "cups-03",
+      "label": "杯の3",
+      "selectedVersion": "カップ3・フレッシュ重厚油彩v2／歯を見せない笑顔・3人3杯／2026-10-24採用",
+      "source": "art/cups/03_Three_of_Cups.png",
+      "sourceSha256": "ead768e8973f49c6d3378fb255363434a01b873b0372414a87c83582fd974369",
+      "sourceBytes": 2774676,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/cups/03_Three_of_Cups.png",
+        "sha256": "a2fb00b9665a7da70872c9a4b7f98ca01732aa0a5eac299c2dcd737856fa0997",
+        "bytes": 5193967,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/cup-3.webp",
+        "bytes": 127014,
+        "width": 640,
+        "height": 960,
+        "sha256": "d9a796ad935d1edc40776d8602b2468b39d0f32c4f9bbc325605804a6a9c6e12"
+      },
+      "thumbs": {
+        "path": "thumbs/cup-3.webp",
+        "bytes": 10542,
+        "width": 160,
+        "height": 240,
+        "sha256": "88f23ddf7df9f69297401af833255add34ec31c8793127ad12d2fff90f60934d"
+      }
+    },
+    {
+      "id": "cup-4",
+      "sourceId": "cups-04",
+      "label": "杯の4",
+      "selectedVersion": "杯の4・船入り瓶と海賊猿 v1／海賊モチーフ17案 #4／2026-10-21採用",
+      "source": "art/cups/04_Four_of_Cups.png",
+      "sourceSha256": "56ea6cc7d3bd89023c92d755d8453d684fcc4ee21aeddb611f9609e5c79edeeb",
+      "sourceBytes": 2748169,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/cups/04_Four_of_Cups.png",
+        "sha256": "a30b73e3f4028c0c709b4f8e20a979c3dcba4e21e6dfa25d77e401d77cef5cd8",
+        "bytes": 5158474,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/cup-4.webp",
+        "bytes": 134884,
+        "width": 640,
+        "height": 960,
+        "sha256": "69e98aac2a104218a0ae58174c40e668e66fd643f87b6f07dd57558fd4c261e5"
+      },
+      "thumbs": {
+        "path": "thumbs/cup-4.webp",
+        "bytes": 10744,
+        "width": 160,
+        "height": 240,
+        "sha256": "6c31deced685dc86de8ef0503edfe74df50588c740ef2317c908ae40ba60a63c"
+      }
+    },
+    {
+      "id": "cup-5",
+      "sourceId": "cups-05",
+      "label": "杯の5",
+      "selectedVersion": "杯の5／左右反転（追加11枚・2026-10-16）",
+      "source": "art/cups/05_Five_of_Cups.png",
+      "sourceSha256": "90c2fd9b031589b3c4bb2878e7711f68a932ef3bc9b098b29196f749a06de5e3",
+      "sourceBytes": 3774315,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/cups/05_Five_of_Cups.png",
+        "sha256": "0ac7a909cd6040d6d75b981563016255a7a6beaf7928e039d49d43fb484c710b",
+        "bytes": 4964502,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/cup-5.webp",
+        "bytes": 137760,
+        "width": 640,
+        "height": 960,
+        "sha256": "378b12c1b7742791d000c695aa2d6a5db293be10829b1fd1c31a95dd4f15004a"
+      },
+      "thumbs": {
+        "path": "thumbs/cup-5.webp",
+        "bytes": 9708,
+        "width": 160,
+        "height": 240,
+        "sha256": "03b9e0c3dc44db1cefd5f236e8dd4a9ab5013b3e5e632c86e088f34f42e64d89"
+      }
+    },
+    {
+      "id": "cup-6",
+      "sourceId": "cups-06",
+      "label": "杯の6",
+      "selectedVersion": "カップ6・幼い男女／女児の両足明瞭化版v2（Library版1）／左右反転（追加11枚・2026-10-16）",
+      "source": "art/cups/06_Six_of_Cups.png",
+      "sourceSha256": "9f11c144ba8ded1205d34f075f97282771d84fd0b72a86b596cdffe5ec552282",
+      "sourceBytes": 4203086,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/cups/06_Six_of_Cups.png",
+        "sha256": "dd3014382d79ce21ede71e9772e5e0db1bb6fe29dd48f0ed23b038d5034256d6",
+        "bytes": 5456391,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/cup-6.webp",
+        "bytes": 165020,
+        "width": 640,
+        "height": 960,
+        "sha256": "08e7e5d68d26918a97a9ee6ef516378d3b54caef50fed50eb8c1a4a4b71806ab"
+      },
+      "thumbs": {
+        "path": "thumbs/cup-6.webp",
+        "bytes": 11962,
+        "width": 160,
+        "height": 240,
+        "sha256": "f2e12b09b1553a2ee632d86e19014d6fc319735f5533a6355ce4a77456f1e648"
+      }
+    },
+    {
+      "id": "cup-7",
+      "sourceId": "cups-07",
+      "label": "杯の7",
+      "selectedVersion": "杯の7・伝説の島だけを髑髏島へ・クラーケン保持v3／送付済み5候補一覧 #5／2026-10-21採用",
+      "source": "art/cups/07_Seven_of_Cups.png",
+      "sourceSha256": "c9b4b0c20a46bb4d08b1b7c602817fe5cd536d8bcf4275ebd8df66d01d8a84d2",
+      "sourceBytes": 2956503,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/cups/07_Seven_of_Cups.png",
+        "sha256": "c0101aed2be6d397b48839e6da5bae0addd0c4ca155c23e08bc20b9d95362357",
+        "bytes": 5398304,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/cup-7.webp",
+        "bytes": 152092,
+        "width": 640,
+        "height": 960,
+        "sha256": "e27fe36678e26557d176fc08d476fbfd73610b43c82d28a0e4059e86857c1cad"
+      },
+      "thumbs": {
+        "path": "thumbs/cup-7.webp",
+        "bytes": 11520,
+        "width": 160,
+        "height": 240,
+        "sha256": "22f94bc86ca6bf7c60eb9f8e311c927e44413aead57345c8ffd7a178289ea297"
+      }
+    },
+    {
+      "id": "cup-8",
+      "sourceId": "cups-08",
+      "label": "杯の8",
+      "source": "art/cups/08_Eight_of_Cups.png",
+      "sourceSha256": "5c377e3c63cc0eb6c3c0dd3f2519872802bb541d4fb23f3e747dd3c3ef485e15",
+      "sourceBytes": 3123081,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/cups/08_Eight_of_Cups.png",
+        "sha256": "115955a6daa5e1be6edfdff4849a904d1c3c5497d5ae758a2066006052731253",
+        "bytes": 5035753,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/cup-8.webp",
+        "bytes": 148162,
+        "width": 640,
+        "height": 960,
+        "sha256": "ba8c6771a870ace796be714011a4fa901d85560ca1dfadd4f232ce930edd3db1"
+      },
+      "thumbs": {
+        "path": "thumbs/cup-8.webp",
+        "bytes": 10774,
+        "width": 160,
+        "height": 240,
+        "sha256": "b68a144db441d9c676a27343982b0d186a1ed5f2d154f49a705172987a289f3a"
+      }
+    },
+    {
+      "id": "cup-9",
+      "sourceId": "cups-09",
+      "label": "杯の9",
+      "selectedVersion": "2026-11-30 approved painterly Nine of Cups, no treasure chest",
+      "source": "art/cups/09_Nine_of_Cups.png",
+      "sourceSha256": "9c96887b649d2ce4fd65be9a1beb220e329cd4421d8136091c6543ee5fd6bed5",
+      "sourceBytes": 2106295,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/cups/09_Nine_of_Cups.png",
+        "sha256": "447d9e445fb2ba68dc7060b5af416afb389422c05d53178c9d829341e54685cb",
+        "bytes": 4608943,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/cup-9.webp",
+        "bytes": 98674,
+        "width": 640,
+        "height": 960,
+        "sha256": "650359e811391173e7ee10348bfb899848d89b47ed621f82d85c627056842830"
+      },
+      "thumbs": {
+        "path": "thumbs/cup-9.webp",
+        "bytes": 8948,
+        "width": 160,
+        "height": 240,
+        "sha256": "4f40aa83577b0485741018b593818ffe28ecab085ffa606a01378d1f9b309be9"
+      }
+    },
+    {
+      "id": "cup-10",
+      "sourceId": "cups-10",
+      "label": "杯の10",
+      "selectedVersion": "カップ10・重厚油彩v8b／手持ち2杯＋卓上8杯・合計10杯／2026-10-24採用",
+      "source": "art/cups/10_Ten_of_Cups.png",
+      "sourceSha256": "b5d60a91c48aed8af51a0da168c5909e6c1cdfca51f864c7cb0abbfb5fb6ae33",
+      "sourceBytes": 2562530,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/cups/10_Ten_of_Cups.png",
+        "sha256": "11afd16feac53eb52714dbe261ff0fc6c8347675a4cf76ce5726483ac86fda30",
+        "bytes": 5110342,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/cup-10.webp",
+        "bytes": 131700,
+        "width": 640,
+        "height": 960,
+        "sha256": "34ecbaa4d813ae7d89a1c3bd6466e87cd10597bae78659c09e2883bb16981ece"
+      },
+      "thumbs": {
+        "path": "thumbs/cup-10.webp",
+        "bytes": 11444,
+        "width": 160,
+        "height": 240,
+        "sha256": "1715d826e91e28e4324de1dfee938ed8b6fd9efe3a3a1a92683fbc77793b92c5"
+      }
+    },
+    {
+      "id": "cup-page",
+      "sourceId": "cups-11",
+      "label": "杯のペイジ",
+      "selectedVersion": "杯のペイジ・杯のグラスのみ・魚保持・瓶なし native-test-v1／海賊モチーフ17案外・追加杯比較／2026-10-21採用",
+      "source": "art/cups/11_Page_of_Cups.png",
+      "sourceSha256": "4b35b3bd98464ace2369964d839edcb6a68202369ddbbe0cc350d5370e5896b5",
+      "sourceBytes": 2479405,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/cups/11_Page_of_Cups.png",
+        "sha256": "50b91f45f4ac5e91eb6568edde89618e5512d5fda720511d59d8f4947fa9a300",
+        "bytes": 5192376,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/cup-page.webp",
+        "bytes": 124956,
+        "width": 640,
+        "height": 960,
+        "sha256": "3ee7666e1e0c3e63ac4c0b5b55adc8be795b382cae17c6992cc93345032c7de4"
+      },
+      "thumbs": {
+        "path": "thumbs/cup-page.webp",
+        "bytes": 10590,
+        "width": 160,
+        "height": 240,
+        "sha256": "72450e43359ec4bf4ce9dd0d9089d4fc4d78de55aa467fee24060aec176c376a"
+      }
+    },
+    {
+      "id": "cup-knight",
+      "sourceId": "cups-12",
+      "label": "杯のナイト",
+      "selectedVersion": "歴史的意匠・最新版原画／v2／2026-10-20・ユーザー確認と枠入れ前",
+      "source": "art/cups/12_Knight_of_Cups.png",
+      "sourceSha256": "1d782e7ff4495162205cabcfd7b7057add6f244321353e871fa7e0df8593354a",
+      "sourceBytes": 2680860,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/cups/12_Knight_of_Cups.png",
+        "sha256": "37534237a8b09a5fe1297105b2d6d4c9253709cd8380ecb1c9f0ffa22ad31632",
+        "bytes": 5192592,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/cup-knight.webp",
+        "bytes": 132522,
+        "width": 640,
+        "height": 960,
+        "sha256": "4501cca2fb751f040e615425b8da1fe6e7698ab2a2d061102ad06eb1b1306cde"
+      },
+      "thumbs": {
+        "path": "thumbs/cup-knight.webp",
+        "bytes": 10872,
+        "width": 160,
+        "height": 240,
+        "sha256": "d23a01bfcfb1eb22ac86a3f18f519e834421cbc5a2bba8723128a044d0a911a4"
+      }
+    },
+    {
+      "id": "cup-queen",
+      "sourceId": "cups-13",
+      "label": "杯のクイーン",
+      "selectedVersion": "カップクイーン・蓋付き杯／左右一対の銀把手v1／2026-10-21採用",
+      "source": "art/cups/13_Queen_of_Cups.png",
+      "sourceSha256": "730d60034a8f21ad20d4784479aa402282a39a1de27922c5269240bc93cb8867",
+      "sourceBytes": 2343119,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/cups/13_Queen_of_Cups.png",
+        "sha256": "131cae5daa84b089374b7cc52219302db3131ad37b4c898f3ce60b5f9985a417",
+        "bytes": 5037794,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/cup-queen.webp",
+        "bytes": 125818,
+        "width": 640,
+        "height": 960,
+        "sha256": "7aea6880fec99de1f19f5691f1885f00bbf01fc2b2bd92d1157e72846186f5ff"
+      },
+      "thumbs": {
+        "path": "thumbs/cup-queen.webp",
+        "bytes": 10872,
+        "width": 160,
+        "height": 240,
+        "sha256": "08bf40da848c262dcd237f7fe9fbcb6f3f068fc8d0def760c642ffb59d702a5b"
+      }
+    },
+    {
+      "id": "cup-king",
+      "sourceId": "cups-14",
+      "label": "杯のキング",
+      "selectedVersion": "歴史的意匠・最新版原画／historical_base／2026-10-20・ユーザー確認と枠入れ前",
+      "source": "art/cups/14_King_of_Cups.png",
+      "sourceSha256": "dd02d07917f080884682321a443352c40a9f4a94ff54c83fa1954ba49a6ad9f8",
+      "sourceBytes": 3055316,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/cups/14_King_of_Cups.png",
+        "sha256": "e34d531451c460e4383b09bb416f19b59674d3d540931a1d229324a1c4a206ee",
+        "bytes": 5571148,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/cup-king.webp",
+        "bytes": 166028,
+        "width": 640,
+        "height": 960,
+        "sha256": "bc920919d077ef88ea7db2960661e9e5669158eb5e06d75554e226735e2c5ddd"
+      },
+      "thumbs": {
+        "path": "thumbs/cup-king.webp",
+        "bytes": 13286,
+        "width": 160,
+        "height": 240,
+        "sha256": "4cb8e5653d5d17d7c9b828bbef079c71cb9ec082f9b0ca70962a197ade708630"
+      }
+    },
+    {
+      "id": "wand-1",
+      "sourceId": "wands-01",
+      "label": "銃／ワンドのエース",
+      "selectedVersion": "2026-11-30 approved final Ace chest glow with green ground reflection",
+      "source": "art/wands/01_Ace_of_Wands.png",
+      "sourceSha256": "01229cd6f9aad18456a074fa591ad1f300db096e39de4b75f5eedcb8365b6c5b",
+      "sourceBytes": 2358271,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "aces-glow-approved-20261130/wands/card.png",
+        "sha256": "0832d5785d8f0595abf141dd2c414572ac09885d2d4bb90fa8a46036b1cb12ec",
+        "bytes": 5002636,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/wand-1.webp",
+        "bytes": 120398,
+        "width": 640,
+        "height": 960,
+        "sha256": "73d933394bd475954293d2b1deaf827dc20139b6d9fd4628b66d292097a11527"
+      },
+      "thumbs": {
+        "path": "thumbs/wand-1.webp",
+        "bytes": 9806,
+        "width": 160,
+        "height": 240,
+        "sha256": "7a46080b5e02a322cbae01877f11a541a40a11b8516b4abf2560e3e1dd2df678"
+      }
+    },
+    {
+      "id": "wand-2",
+      "sourceId": "wands-02",
+      "label": "銃／ワンドの2",
+      "selectedVersion": "ワンド2・採用羊皮紙v1起点の物語画質感調整v1／左向き・2銃・薔薇上着・十字架・百合バックル保持／2026-10-21採用",
+      "source": "art/wands/02_Two_of_Wands.png",
+      "sourceSha256": "12fefde51691175d5225700d4ae0df9c20b181706823ff5058be886cfccbb719",
+      "sourceBytes": 2602144,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/wands/02_Two_of_Wands.png",
+        "sha256": "dedeb303409e8f1734b9b8adf92527900c70aa9f5730c39e6143eaf731c66e1a",
+        "bytes": 5035868,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/wand-2.webp",
+        "bytes": 126900,
+        "width": 640,
+        "height": 960,
+        "sha256": "3a27723c68dbf379c6429df938fddd6cde2cffda2b9495f1033b524d0ceb1792"
+      },
+      "thumbs": {
+        "path": "thumbs/wand-2.webp",
+        "bytes": 9766,
+        "width": 160,
+        "height": 240,
+        "sha256": "ab1d87c0e03b19401c4352b88fa02311448ee0451d8479fd376638f994221349"
+      }
+    },
+    {
+      "id": "wand-3",
+      "sourceId": "wands-03",
+      "label": "銃／ワンドの3",
+      "selectedVersion": "銃／ワンドの3・宝の地図X v1／海賊モチーフ17案 #5／2026-10-21採用",
+      "source": "art/wands/03_Three_of_Wands.png",
+      "sourceSha256": "68eb86b775a3644b81df5c08126220979bea3d2be4d85793f1a4cf48e6391a51",
+      "sourceBytes": 2755087,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/wands/03_Three_of_Wands.png",
+        "sha256": "31b7f89beef6257ef6cf7185fb14a7ca087fd442aacaabdce3a2fe764236bc62",
+        "bytes": 5118805,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/wand-3.webp",
+        "bytes": 136768,
+        "width": 640,
+        "height": 960,
+        "sha256": "b05009beb2d21e0a890ae008464683f0d2f77bb3fa8e9570d52eb692a8f7a537"
+      },
+      "thumbs": {
+        "path": "thumbs/wand-3.webp",
+        "bytes": 10110,
+        "width": 160,
+        "height": 240,
+        "sha256": "9c4e065b8fe612c174afa4dfe5a7305d4d3382156dc3941de84d5dd4a8779837"
+      }
+    },
+    {
+      "id": "wand-4",
+      "sourceId": "wands-04",
+      "label": "銃／ワンドの4",
+      "selectedVersion": "ワンド4・壁の4丁の銃と酒場で踊り楽しむ採用版",
+      "source": "art/wands/04_Four_of_Wands.png",
+      "sourceSha256": "f1d4e0da0508f0ab11bf2414a3901e99d80e92a4a97b0ef003401b822a89416d",
+      "sourceBytes": 2627682,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/wands/04_Four_of_Wands.png",
+        "sha256": "3f9776a995c61771f2d09d97c2077694191fc1a97dfcc4befe44e4b67b5c32c8",
+        "bytes": 4980959,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/wand-4.webp",
+        "bytes": 131246,
+        "width": 640,
+        "height": 960,
+        "sha256": "45ca2233954b560f1db4ba4162d90cb6e7a8e636f36872b4cbe96595157d2111"
+      },
+      "thumbs": {
+        "path": "thumbs/wand-4.webp",
+        "bytes": 9820,
+        "width": 160,
+        "height": 240,
+        "sha256": "9fe7b6088d18461d59424875ba0848d276d741f8ef591b32478b58f6d1724020"
+      }
+    },
+    {
+      "id": "wand-5",
+      "sourceId": "wands-05",
+      "label": "銃／ワンドの5",
+      "selectedVersion": "ワンド5・酒場の小競り合い／5人5銃／tavern-competition-v1／2026-10-20採用",
+      "source": "art/wands/05_Five_of_Wands.png",
+      "sourceSha256": "dfadf0aa9110944d432d7e4bc3a6549f1f8e4e14ebd32c98bda47615478e0c10",
+      "sourceBytes": 2849457,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/wands/05_Five_of_Wands.png",
+        "sha256": "fd3f1c42908186bfc560dc845877326194dc73e7f98578283c648bb633953169",
+        "bytes": 5139879,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/wand-5.webp",
+        "bytes": 148272,
+        "width": 640,
+        "height": 960,
+        "sha256": "b2daf7a6ae0b510d1f49dfe8898044c945b43aa16f9fc5465578ed952a209cd8"
+      },
+      "thumbs": {
+        "path": "thumbs/wand-5.webp",
+        "bytes": 11084,
+        "width": 160,
+        "height": 240,
+        "sha256": "93d5d05fa319a41569691cb6993e187c588128d5a569fc84d86a9c8d5640020d"
+      }
+    },
+    {
+      "id": "wand-6",
+      "sourceId": "wands-06",
+      "label": "銃／ワンドの6",
+      "selectedVersion": "銃／ワンドの6・木の義足 v1／海賊モチーフ17案 #10／2026-10-21採用",
+      "source": "art/wands/06_Six_of_Wands.png",
+      "sourceSha256": "d179c0c62091337a28afe16753bf8ac30464c86ab28c478151983a1fcf33ed85",
+      "sourceBytes": 2901738,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/wands/06_Six_of_Wands.png",
+        "sha256": "c7b4e90e0b25afc512016be0ac424bbcab8e7b21289a8ab925971619862405c4",
+        "bytes": 5656915,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/wand-6.webp",
+        "bytes": 170672,
+        "width": 640,
+        "height": 960,
+        "sha256": "f407fc03d146d689386988a110d0173db234a8eaabae6466d7fbafc7d9f83074"
+      },
+      "thumbs": {
+        "path": "thumbs/wand-6.webp",
+        "bytes": 12698,
+        "width": 160,
+        "height": 240,
+        "sha256": "8a17799572b966792ee43476acad85f10d0b9c54d2b62c2b5a8418bcd75e5cff"
+      }
+    },
+    {
+      "id": "wand-7",
+      "sourceId": "wands-07",
+      "label": "銃／ワンドの7",
+      "selectedVersion": "銃修正・機械的左右反転・2026-11-05採用",
+      "source": "art/wands/07_Seven_of_Wands.png",
+      "sourceSha256": "80690c7561619d293b559cc4328e2cbbb9a65801c5a16b9ace8f19c57968b6fd",
+      "sourceBytes": 2827903,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/wands/07_Seven_of_Wands.png",
+        "sha256": "cb778846d5ef8f750fc342335013a2dfa5ffe4c816e84e6dec0e30fae9dd46d5",
+        "bytes": 5231928,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/wand-7.webp",
+        "bytes": 134238,
+        "width": 640,
+        "height": 960,
+        "sha256": "df694fa49c012f2451e3a62ad273936ce80d8b626ec0b5c40f0e44ae0511c20e"
+      },
+      "thumbs": {
+        "path": "thumbs/wand-7.webp",
+        "bytes": 10242,
+        "width": 160,
+        "height": 240,
+        "sha256": "fdc14f9320504a2120126341741603a37785dfd80263a00d215785e4aaa05e0c"
+      }
+    },
+    {
+      "id": "wand-8",
+      "sourceId": "wands-08",
+      "label": "銃／ワンドの8",
+      "selectedVersion": "ワンド8・海上8発の砲弾を主役にした元採用版／砲弾だけの版・正式再採用",
+      "source": "art/wands/08_Eight_of_Wands.png",
+      "sourceSha256": "2a13eff47cd36268a463f02779f9ce1a86c30c5b790ae93a88337e44b37eac1f",
+      "sourceBytes": 2709960,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/wands/08_Eight_of_Wands.png",
+        "sha256": "6a6a8d51e0c22c4048f42cbe4d1a1e7fe1347029b247cfd12abd17a47ee3c3d0",
+        "bytes": 5096289,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/wand-8.webp",
+        "bytes": 131430,
+        "width": 640,
+        "height": 960,
+        "sha256": "abd81472882975d1918151872f8508f05733e20d943dfc99c747e73548ce20bb"
+      },
+      "thumbs": {
+        "path": "thumbs/wand-8.webp",
+        "bytes": 10626,
+        "width": 160,
+        "height": 240,
+        "sha256": "812a7a37e46636948d03d3eff8f4ce849ebbd4d33de5c7245b7a08b3e4643337"
+      }
+    },
+    {
+      "id": "wand-9",
+      "sourceId": "wands-09",
+      "label": "銃／ワンドの9",
+      "selectedVersion": "歴史的意匠・最新版原画／no_person／2026-10-20・ユーザー確認と枠入れ前",
+      "source": "art/wands/09_Nine_of_Wands.png",
+      "sourceSha256": "c8ec226bca32032d20f97fe2fe5c9b9ca38d8b755ca308272b1787d4d365fc6f",
+      "sourceBytes": 2661882,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/wands/09_Nine_of_Wands.png",
+        "sha256": "3023921eef1a221f26683682bc7ca2b10b9d6e7722b7f1c74c43543f19e1515c",
+        "bytes": 5283046,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/wand-9.webp",
+        "bytes": 147610,
+        "width": 640,
+        "height": 960,
+        "sha256": "101e85041965000945e7d15bd54b18c2de19bf4f3210edbb3d95bc7094a97a52"
+      },
+      "thumbs": {
+        "path": "thumbs/wand-9.webp",
+        "bytes": 11290,
+        "width": 160,
+        "height": 240,
+        "sha256": "d61ecca4669e1a14ab727d9ad060171644497b8e00b1520f082cda61e756f966"
+      }
+    },
+    {
+      "id": "wand-10",
+      "sourceId": "wands-10",
+      "label": "銃／ワンドの10",
+      "selectedVersion": "v13／左右反転（追加11枚・2026-10-16）",
+      "source": "art/wands/10_Ten_of_Wands.png",
+      "sourceSha256": "ccc9a5ff4837b77ce2bd4f02e2f9e856b50651ba887362fb9adcc34969fe3c2a",
+      "sourceBytes": 4013806,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/wands/10_Ten_of_Wands.png",
+        "sha256": "fba217bce5c7ae78861e2fb37f8df067ea227512123c669ba17bdce90e89c5a7",
+        "bytes": 5159842,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/wand-10.webp",
+        "bytes": 144018,
+        "width": 640,
+        "height": 960,
+        "sha256": "76cd82cee4ad0bcbc56f3f845d49b83f10950087e860f83bd7957be66e38011f"
+      },
+      "thumbs": {
+        "path": "thumbs/wand-10.webp",
+        "bytes": 10520,
+        "width": 160,
+        "height": 240,
+        "sha256": "e175371c1a29b81c7de959baca313716e22f440f155e60a9615184cbdc2752fb"
+      }
+    },
+    {
+      "id": "wand-page",
+      "sourceId": "wands-11",
+      "label": "銃／ワンドのペイジ",
+      "selectedVersion": "歴史的意匠・最新版原画／flattened_butt_revision／2026-10-20・ユーザー確認と枠入れ前",
+      "source": "art/wands/11_Page_of_Wands.png",
+      "sourceSha256": "9c3d010b346d9c4d6778a68d3d0a3c8e9d55308b2b8bfc9241bdb058199f40a3",
+      "sourceBytes": 2574490,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/wands/11_Page_of_Wands.png",
+        "sha256": "7874272f2b8f2fb988c7b47f819f908e9055b35324b36b076fc7ec7d02bf9ef6",
+        "bytes": 5221501,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/wand-page.webp",
+        "bytes": 138502,
+        "width": 640,
+        "height": 960,
+        "sha256": "cb244bbff5712abc20e620d9a844d640ec947d6ddacf0862476d28bf7804073e"
+      },
+      "thumbs": {
+        "path": "thumbs/wand-page.webp",
+        "bytes": 11016,
+        "width": 160,
+        "height": 240,
+        "sha256": "f41170a4ad221320ba57ef4f2bb1157dabf79b47f730ec69c74f792c9bee4e46"
+      }
+    },
+    {
+      "id": "wand-knight",
+      "sourceId": "wands-12",
+      "label": "銃／ワンドのナイト",
+      "selectedVersion": "歴史的意匠・最新版原画／v6_restored_pistol／2026-10-20・ユーザー確認と枠入れ前",
+      "source": "art/wands/12_Knight_of_Wands.png",
+      "sourceSha256": "8ccb819e023a732adb4de0c1084cc33f5905390e3e04669abdb088f379855347",
+      "sourceBytes": 2732325,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/wands/12_Knight_of_Wands.png",
+        "sha256": "4afd8aad3977dd0eb4cb210c8235be58bce22a320a01124fbffbff7c5c02c5b2",
+        "bytes": 5414145,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/wand-knight.webp",
+        "bytes": 143322,
+        "width": 640,
+        "height": 960,
+        "sha256": "b07ee2b23087db5e6012f4a8e235ea9bfef45f7ea81ce91685e63c06d0ddf7ef"
+      },
+      "thumbs": {
+        "path": "thumbs/wand-knight.webp",
+        "bytes": 11318,
+        "width": 160,
+        "height": 240,
+        "sha256": "ef17eefb0940e15804e6456e1312cf465aded1555155acf419cace013455c285"
+      }
+    },
+    {
+      "id": "wand-queen",
+      "sourceId": "wands-13",
+      "label": "銃／ワンドのクイーン",
+      "selectedVersion": "歴史的意匠・最新版原画／historical_base／2026-10-20・ユーザー確認と枠入れ前",
+      "source": "art/wands/13_Queen_of_Wands.png",
+      "sourceSha256": "1c961453a18cacc993e8b39e9ab607f2995c9ce4ed6d957158328cc9e8ed9fd4",
+      "sourceBytes": 2951795,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/wands/13_Queen_of_Wands.png",
+        "sha256": "8fbf8a1b83b5a564985d83f7a6531ccbc0a485993a02f14f81f2014d3e19c487",
+        "bytes": 5407664,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/wand-queen.webp",
+        "bytes": 154098,
+        "width": 640,
+        "height": 960,
+        "sha256": "3399035bbf5ec480caaec99a3f06dd196de7c2d92ae1d55c73844bb2fb74077b"
+      },
+      "thumbs": {
+        "path": "thumbs/wand-queen.webp",
+        "bytes": 11224,
+        "width": 160,
+        "height": 240,
+        "sha256": "f52a862da64a1763b6d32f50a096a161a0941870dd7be416b2d0c4cc7d08ecbd"
+      }
+    },
+    {
+      "id": "wand-king",
+      "sourceId": "wands-14",
+      "label": "銃／ワンドのキング",
+      "selectedVersion": "銃／ワンドのキング・原画の片手をフックにしたv1・火薬樽なし／送付済み5候補一覧 #2／2026-10-21採用",
+      "source": "art/wands/14_King_of_Wands.png",
+      "sourceSha256": "e55f40db8adff49ab4c54b9a219c98ef3507163c6659d9ec60db236bbafe2afd",
+      "sourceBytes": 2703254,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/wands/14_King_of_Wands.png",
+        "sha256": "74ab6ac42357fab89a03b89ee5c8906e8f24d114790af81395f06c52c88c80b8",
+        "bytes": 5425378,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/wand-king.webp",
+        "bytes": 159406,
+        "width": 640,
+        "height": 960,
+        "sha256": "5d3df32b91613594658aa974a30b4984bcdf0f4310444cda87d8ff7edc4d9e07"
+      },
+      "thumbs": {
+        "path": "thumbs/wand-king.webp",
+        "bytes": 11868,
+        "width": 160,
+        "height": 240,
+        "sha256": "45dba660a2eaf8466c1fe871d66db371bc0caa42b088e762ae58f8f045c56c9d"
+      }
+    },
+    {
+      "id": "pentacle-1",
+      "sourceId": "coins-01",
+      "label": "金貨のエース",
+      "selectedVersion": "2026-11-30 approved final Ace chest glow with green ground reflection",
+      "source": "art/coins/01_Ace_of_Coins.png",
+      "sourceSha256": "f7d24d78b856171c7749a37df10f0ace283096fce86c995cc91137f4259612ab",
+      "sourceBytes": 2501427,
+      "sourceWidth": 1027,
+      "sourceHeight": 1532,
+      "renderSource": {
+        "path": "aces-glow-approved-20261130/coins/card.png",
+        "sha256": "156a9329aa977ba9d2fd4464dcd51096cef38f1fb383012d597f885579fe63db",
+        "bytes": 4912149,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/pentacle-1.webp",
+        "bytes": 124306,
+        "width": 640,
+        "height": 960,
+        "sha256": "001de8cbb599c1a900245c599b5b937b6cafe342c9acc8ea8e73b90b7c97cd2e"
+      },
+      "thumbs": {
+        "path": "thumbs/pentacle-1.webp",
+        "bytes": 9964,
+        "width": 160,
+        "height": 240,
+        "sha256": "be3e4c707e2a4c48d19e610fe333b61a6229754846ac4f844744b6505f4dc6fe"
+      }
+    },
+    {
+      "id": "pentacle-2",
+      "sourceId": "coins-02",
+      "label": "金貨の2",
+      "selectedVersion": "ペンタクル14枚・改訂採用版 02_Two_of_Coins／2026-10-19正式採用",
+      "source": "art/coins/02_Two_of_Coins.png",
+      "sourceSha256": "036b58700b0d2f2227a89dd2d2b95f0f235a98d57d1183ad892fefd06e96f6d7",
+      "sourceBytes": 2575767,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/coins/02_Two_of_Coins.png",
+        "sha256": "0952af01d3a2778d865f13716b319c6ad84dade4d500f064e1508b55b2154db4",
+        "bytes": 4995735,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/pentacle-2.webp",
+        "bytes": 129464,
+        "width": 640,
+        "height": 960,
+        "sha256": "3d1af71341dd224513fb5d8879f0821d722a3003c8887c22383ca57911ddc383"
+      },
+      "thumbs": {
+        "path": "thumbs/pentacle-2.webp",
+        "bytes": 10096,
+        "width": 160,
+        "height": 240,
+        "sha256": "9af72780f42351d45dbdcb69accb0c2a6bbdd1b4f164b6b43d6f1127089924ff"
+      }
+    },
+    {
+      "id": "pentacle-3",
+      "sourceId": "coins-03",
+      "label": "金貨の3",
+      "selectedVersion": "ペンタクル14枚・改訂採用版 03_Three_of_Coins／2026-10-19正式採用",
+      "source": "art/coins/03_Three_of_Coins.png",
+      "sourceSha256": "a2f7762a3d0db8c4852e8cd6951be34b9ce4d1fe836040a547554646e7e708d8",
+      "sourceBytes": 2733532,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/coins/03_Three_of_Coins.png",
+        "sha256": "f6ad133ac8e02a76ab1023ac7f84fc399df004528afdf45c9fdbed4d14ba1dd0",
+        "bytes": 4989202,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/pentacle-3.webp",
+        "bytes": 132052,
+        "width": 640,
+        "height": 960,
+        "sha256": "7874047e2e08d56939987b730d63831994ba51f684cef340d1404b7ff6521cc6"
+      },
+      "thumbs": {
+        "path": "thumbs/pentacle-3.webp",
+        "bytes": 10266,
+        "width": 160,
+        "height": 240,
+        "sha256": "9844427f0a90b4625eeb73fa3dd27965335200d25a277d43acdc3347508e09f4"
+      }
+    },
+    {
+      "id": "pentacle-4",
+      "sourceId": "coins-04",
+      "label": "金貨の4",
+      "selectedVersion": "金貨4・革の金貨袋／４金貨と袋口の一体再構成v5／2026-10-21採用",
+      "source": "art/coins/04_Four_of_Coins.png",
+      "sourceSha256": "e1d91b3f2f830dd70955ac3cd99828881402ac47d2d000f004715dd92b6052f9",
+      "sourceBytes": 2565272,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/coins/04_Four_of_Coins.png",
+        "sha256": "1f9cfe4ebe33c6e904848dc784efeedc440aea7754e625995b4ea7d972c092a2",
+        "bytes": 5058761,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/pentacle-4.webp",
+        "bytes": 134878,
+        "width": 640,
+        "height": 960,
+        "sha256": "548bae69bb40c0fc01f85626e9734627bd3e9ec920cdb505f73b8d8c5e429c13"
+      },
+      "thumbs": {
+        "path": "thumbs/pentacle-4.webp",
+        "bytes": 11148,
+        "width": 160,
+        "height": 240,
+        "sha256": "a3b6efd95a8b63b8c92cdc0f798dfa582c3a6c034b05ec9cc31fcd7526e01f71"
+      }
+    },
+    {
+      "id": "pentacle-5",
+      "sourceId": "coins-05",
+      "label": "金貨の5",
+      "selectedVersion": "ペンタクル14枚・改訂採用版 05_Five_of_Coins／2026-10-19正式採用",
+      "source": "art/coins/05_Five_of_Coins.png",
+      "sourceSha256": "4b21e396f1f2ec85def4f8c1ac0e2a0a59aff0a5291da8efd6bb0df9e7e0951f",
+      "sourceBytes": 3004446,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/coins/05_Five_of_Coins.png",
+        "sha256": "f694826808eb3cede6d012ec6ba1b820a6761b8680c8842f92347e0cae2a60e7",
+        "bytes": 5121397,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/pentacle-5.webp",
+        "bytes": 148558,
+        "width": 640,
+        "height": 960,
+        "sha256": "610ebcd7898fa22889e6722251ee230832ba2997d38d5f0e6389c3a586653c2e"
+      },
+      "thumbs": {
+        "path": "thumbs/pentacle-5.webp",
+        "bytes": 10476,
+        "width": 160,
+        "height": 240,
+        "sha256": "2d042d43995c75ab4248229df667f9244f644391b539238d867521d6bfacfa8c"
+      }
+    },
+    {
+      "id": "pentacle-6",
+      "sourceId": "coins-06",
+      "label": "金貨の6",
+      "selectedVersion": "金貨6 v5・元の可視腕と手を保持、隠れた側の下がる空袖／2026-10-22採用",
+      "source": "art/coins/06_Six_of_Coins.png",
+      "sourceSha256": "be432b749135f1c525fb75c70024aed84bca1e6bce5ac675f6c2444504fb2820",
+      "sourceBytes": 4455038,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/coins/06_Six_of_Coins.png",
+        "sha256": "bee72d55a1de10d1e476c7d78910c6421bac5db5ab1a790b082531d63c9e112e",
+        "bytes": 5160348,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/pentacle-6.webp",
+        "bytes": 132152,
+        "width": 640,
+        "height": 960,
+        "sha256": "ca11c36d1f169d599e2f8e25073ab359bb1302c2e1a99235ffb1510cf22ae3dc"
+      },
+      "thumbs": {
+        "path": "thumbs/pentacle-6.webp",
+        "bytes": 10728,
+        "width": 160,
+        "height": 240,
+        "sha256": "a11329b6883e47ec1261313b1ad5c8c79f08feb45af4c682b9339aebc67e6936"
+      }
+    },
+    {
+      "id": "pentacle-7",
+      "sourceId": "coins-07",
+      "label": "金貨の7",
+      "selectedVersion": "金貨の7・砂時計ペンダント v1／海賊モチーフ17案 #14／2026-10-21採用",
+      "source": "art/coins/07_Seven_of_Coins.png",
+      "sourceSha256": "e09f917adb096f2800e5c5dfb26285ad84ad3895460a091b3f1e5deb89266fd5",
+      "sourceBytes": 2790995,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/coins/07_Seven_of_Coins.png",
+        "sha256": "ab20615986c54be6a0a7b4db31b5a40dcae13dd91d6858fc1ab67eeaceba1c3f",
+        "bytes": 5429370,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/pentacle-7.webp",
+        "bytes": 167554,
+        "width": 640,
+        "height": 960,
+        "sha256": "8c908cfe3a7811e8a8754cee93b1b89ca48bd714b5e68e73bacc24fe9e3c53a8"
+      },
+      "thumbs": {
+        "path": "thumbs/pentacle-7.webp",
+        "bytes": 12548,
+        "width": 160,
+        "height": 240,
+        "sha256": "3e2f837714bbb94ad8c32d5f340696addb3419032f47b7dd0e55cd7a755da87e"
+      }
+    },
+    {
+      "id": "pentacle-8",
+      "sourceId": "coins-08",
+      "label": "金貨の8",
+      "selectedVersion": "ペンタクル14枚・改訂採用版 08_Eight_of_Coins／2026-10-19正式採用",
+      "source": "art/coins/08_Eight_of_Coins.png",
+      "sourceSha256": "e60405fe193b0aa28d81039ba1cbb3f41df072b94450256f431e2620ca6bbde3",
+      "sourceBytes": 2555567,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/coins/08_Eight_of_Coins.png",
+        "sha256": "057e2bc45f2664dffebecaa07e23bbf25e981f8bfc605af836f47db423f30eec",
+        "bytes": 4827682,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/pentacle-8.webp",
+        "bytes": 130402,
+        "width": 640,
+        "height": 960,
+        "sha256": "1af38e3773a02011889c6e7a575391ed2b3f15808e691f64b55da67d48a33e30"
+      },
+      "thumbs": {
+        "path": "thumbs/pentacle-8.webp",
+        "bytes": 10218,
+        "width": 160,
+        "height": 240,
+        "sha256": "3c595e54ddfdfe860fa11ba5034702a89d3821428107073a28edf6ed3523d852"
+      }
+    },
+    {
+      "id": "pentacle-9",
+      "sourceId": "coins-09",
+      "label": "金貨の9",
+      "selectedVersion": "金貨の9・肩のオウム v1／海賊モチーフ17案 #2／2026-10-21採用",
+      "source": "art/coins/09_Nine_of_Coins.png",
+      "sourceSha256": "de847b98a28ccec0bd7f740d832b2d62ae9105c2c154b508a32bceba7e78c488",
+      "sourceBytes": 2820603,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/coins/09_Nine_of_Coins.png",
+        "sha256": "9b5fd9af8114113127c9c7d94b269840a6b03500da93d4e2ccc38b494ab8758f",
+        "bytes": 5199266,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/pentacle-9.webp",
+        "bytes": 157142,
+        "width": 640,
+        "height": 960,
+        "sha256": "1caa2ed993c0a8ec32d9e0c78ecadb6ebf46972cff349b781aa5cb067747c4d3"
+      },
+      "thumbs": {
+        "path": "thumbs/pentacle-9.webp",
+        "bytes": 11180,
+        "width": 160,
+        "height": 240,
+        "sha256": "14bccbf2a13a67dce36ffee1b532e91a0f075ac5e170bc1b413814921960898d"
+      }
+    },
+    {
+      "id": "pentacle-10",
+      "sourceId": "coins-10",
+      "label": "金貨の10",
+      "selectedVersion": "金貨10 v1・老兵の片脚を木製義足へ／2026-10-22採用",
+      "source": "art/coins/10_Ten_of_Coins.png",
+      "sourceSha256": "67d45b651d94d48b7051ee6d7399aea7e5b6a098cd0750432f67ddd4ab8f093c",
+      "sourceBytes": 2830148,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/coins/10_Ten_of_Coins.png",
+        "sha256": "41a5248c996556cc8e6e0816ecf48c38146be3a3b4f8b8ae45899535c9e27dc0",
+        "bytes": 5484404,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/pentacle-10.webp",
+        "bytes": 169646,
+        "width": 640,
+        "height": 960,
+        "sha256": "5921436ab332351023d39702a529d04b8091da0ada1dfcbb57a625d4a9adb6ba"
+      },
+      "thumbs": {
+        "path": "thumbs/pentacle-10.webp",
+        "bytes": 12488,
+        "width": 160,
+        "height": 240,
+        "sha256": "d5e0626cb952e5ddd0fa1940f5281edbe11c25ca7b4cc0aa6f765cfdc902f54b"
+      }
+    },
+    {
+      "id": "pentacle-page",
+      "sourceId": "coins-11",
+      "label": "金貨のペイジ",
+      "selectedVersion": "金貨のペイジ・金貨を噛む v1／海賊モチーフ17案 #15／2026-10-21採用",
+      "source": "art/coins/11_Page_of_Coins.png",
+      "sourceSha256": "992fa59cae60e1be6a1736e5639e75d1043f6adc3592983b39170a1a01d58ea8",
+      "sourceBytes": 2823073,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/coins/11_Page_of_Coins.png",
+        "sha256": "35c41afc35406f8db17e8e5dcc071a3bb1589e781a945a029a491299a449e2e8",
+        "bytes": 5430448,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/pentacle-page.webp",
+        "bytes": 153036,
+        "width": 640,
+        "height": 960,
+        "sha256": "cb22eb294e0a8b58f724d04242cec8c8e9371bd75bb7aeac5e720e664fa5dd93"
+      },
+      "thumbs": {
+        "path": "thumbs/pentacle-page.webp",
+        "bytes": 11848,
+        "width": 160,
+        "height": 240,
+        "sha256": "d98d8e969f4c14e191551898575ca026a5ec94860431b2938a5c01b563dbe1cf"
+      }
+    },
+    {
+      "id": "pentacle-knight",
+      "sourceId": "coins-12",
+      "label": "金貨のナイト",
+      "selectedVersion": "ペンタクル14枚・改訂採用版 12_Knight_of_Coins／2026-10-19正式採用",
+      "source": "art/coins/12_Knight_of_Coins.png",
+      "sourceSha256": "2b1e80606fad82068ea3aeeade0b3040ec92d2a54246752f88241e88a6f7442b",
+      "sourceBytes": 2802708,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/coins/12_Knight_of_Coins.png",
+        "sha256": "695fdb505f99fa334bfca9181de3a490b4aee3a84bae607c505f7ae0fbfd326e",
+        "bytes": 5062623,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/pentacle-knight.webp",
+        "bytes": 141746,
+        "width": 640,
+        "height": 960,
+        "sha256": "2f7b6d2c6e8ff0fde109583a9c118595d36aa789eb80816d19637b68937c2a72"
+      },
+      "thumbs": {
+        "path": "thumbs/pentacle-knight.webp",
+        "bytes": 10312,
+        "width": 160,
+        "height": 240,
+        "sha256": "492d25d92d8035c65c541de822454f0a3e314efa8d3e373d394fa4927525ec93"
+      }
+    },
+    {
+      "id": "pentacle-queen",
+      "sourceId": "coins-13",
+      "label": "金貨のクイーン",
+      "selectedVersion": "ペンタクル14枚・改訂採用版 13_Queen_of_Coins／2026-10-19正式採用",
+      "source": "art/coins/13_Queen_of_Coins.png",
+      "sourceSha256": "2caec407e607ee437f9b4bb4d7364b99a5a5ba22d30152d389326581ba95aaad",
+      "sourceBytes": 3033999,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/coins/13_Queen_of_Coins.png",
+        "sha256": "11ce209302e2b9035ba80200b1d3f454e94a00b13c8b1467e4b22d4a5cee7df8",
+        "bytes": 5556936,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/pentacle-queen.webp",
+        "bytes": 167540,
+        "width": 640,
+        "height": 960,
+        "sha256": "177cb929c610cd80ec8f50c6a3a13fc0debc053e94ea08a16f483e1fc8f6e8ad"
+      },
+      "thumbs": {
+        "path": "thumbs/pentacle-queen.webp",
+        "bytes": 12716,
+        "width": 160,
+        "height": 240,
+        "sha256": "4349a141b8912542eb0ddf66051f64a97f18887b502b9d32a19c6cf72c10fbd3"
+      }
+    },
+    {
+      "id": "pentacle-king",
+      "sourceId": "coins-14",
+      "label": "金貨のキング",
+      "selectedVersion": "ペンタクル14枚・改訂採用版 14_King_of_Coins／2026-10-19正式採用",
+      "source": "art/coins/14_King_of_Coins.png",
+      "sourceSha256": "f33eedf43e54ee726227ce7dd78f317c1444c7898fe65dc3043b241f073f8fc2",
+      "sourceBytes": 2870275,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "renderSource": {
+        "path": "完成版/PNG/coins/14_King_of_Coins.png",
+        "sha256": "f39ba574f14cfbc476a93773b0e3c722a0643eb8b03856fe20b824c08a3aea1e",
+        "bytes": 5136569,
+        "width": 1160,
+        "height": 1780
+      },
+      "cards": {
+        "path": "cards/pentacle-king.webp",
+        "bytes": 148140,
+        "width": 640,
+        "height": 960,
+        "sha256": "718511135cb7fbaec830b80fa414b41ccd578d1290a6903b3351ee42b68cf051"
+      },
+      "thumbs": {
+        "path": "thumbs/pentacle-king.webp",
+        "bytes": 11212,
+        "width": 160,
+        "height": 240,
+        "sha256": "b0aff3f0b8c477fe04a60bdcb6d367cacff202b7d449e26d3ac99492c7c44e63"
+      }
+    }
+  ],
+  "back": {
+    "path": "back.webp",
+    "source": "back/card-back-native.png",
+    "sourceSha256": "121570737c5d49b8e89f7ce0315d5867c3666c83567447f5ab06cab09a921a60",
+    "selectedVersion": "裏面A・移植舵輪 厳密180度対称 v17／2026-10-23最終決定",
+    "sourceBytes": 3536915,
+    "width": 640,
+    "height": 960,
+    "bytes": 132580,
+    "sha256": "c69ea37198a4b2867ce7acfa160231f025fee937a45ad981da90bf7a1e1b06f6"
+  },
+  "previousSourceManifestSha256": "3f5de5ed6f2c453f2cc8f303dd054be437b03a6ee873377069921d41346db67d",
+  "previousCompletedManifestSha256": "0f6de1895dd146c6c3f6e21f985837fc5023d82148fddeae599cb25bafbad1c9",
+  "completedManifestSha256": "a056db2309005f71df233204d79080d814ffe7e4755d1eb1d49730b3d77652ca",
+  "sourceManifestSha256": "3f5de5ed6f2c453f2cc8f303dd054be437b03a6ee873377069921d41346db67d"
+}

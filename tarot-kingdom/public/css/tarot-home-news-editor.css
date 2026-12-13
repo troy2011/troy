@@ -1,0 +1,14 @@
+:root { color-scheme:dark; font:100%/1.55 system-ui,sans-serif; color:#fff1d3; background:#21140d; }
+body { margin:0; padding:1.25rem; }
+main { max-width:34rem; margin:0 auto; }
+h1 { font-size:1.5rem; }
+a { color:#f6d79a; }
+form:not([hidden]), fieldset:not([hidden]) { display:grid; gap:.65rem; }
+fieldset { min-inline-size:0; margin:0; padding:.8rem; border:1px solid #98734e; }
+button, select, textarea {
+  font:inherit; color:inherit; background:#382318; border:1px solid #ad895f;
+  border-radius:.3rem; padding:.55rem; box-sizing:border-box; min-width:0;
+}
+textarea { width:100%; resize:vertical; }
+button { cursor:pointer; min-height:2.75rem; margin-block-start:.2rem; }
+:focus-visible { outline:3px solid #f6d79a; outline-offset:2px; }

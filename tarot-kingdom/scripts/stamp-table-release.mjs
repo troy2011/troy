@@ -1,0 +1,10 @@
+import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+const commit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+if(!/^[a-f0-9]{40}$/.test(commit)) throw Error('Expected a release Git commit');
+const id=commit.slice(0,16);
+const html='dist/client/tarot-kingdom-table.html';
+const marker='<meta name="tk-table-release" content="dev" data-protocol="1">';
+const original=readFileSync(html,'utf8');
+if(!original.includes(marker)) throw Error('Missing tabletop release marker');
+writeFileSync(html,original.replace(marker,marker.replace('content="dev"',`content="${id}"`)));
