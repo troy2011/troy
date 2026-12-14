@@ -1,6 +1,7 @@
 const { test, expect } = require('@playwright/test');
 const { bootstrapMainApp } = require('./helpers/main-app-harness');
 const url = '/tarot-kingdom-table.html?v=65';
+const current = 'https://tarot-kingdom-online.bar-troy2011.chatgpt.site/tarot-kingdom-table.html';
 
 for (const width of [320, 390, 430]) {
   test('TROY ゲーム menu and offline v65 tabletop at '+width+'px', async ({page}) => {
@@ -16,14 +17,14 @@ for (const width of [320, 390, 430]) {
     await expect(page.locator('#navTroy')).toHaveClass(/active/);
     await page.goForward();
     await expect(page.locator('#navGames')).toHaveClass(/active/);
-    const cta=page.locator('#tarotTabletopV65');
+    const cta=page.locator('#troyTabletop');
     await expect(cta).toBeVisible();
-    await expect(cta).toHaveAttribute('href',url);
+    await expect(cta).toHaveAttribute('href',current);
     const contrast = await page.evaluate(() => {
       const l=(rgb)=>rgb.match(/[\d.]+/g).map(Number).slice(0,3).map(c=>c/255)
         .map(c=>c<=0.04045?c/12.92:((c+.055)/1.055)**2.4)
         .reduce((a,c,i)=>a+c*[.2126,.7152,.0722][i],0);
-      return ['#troyTavernMinigames','#tarotTabletopV65'].flatMap(selector=>{
+      return ['#troyTavernMinigames','#troyTabletop'].flatMap(selector=>{
         const card=document.querySelector(selector), bg=l(getComputedStyle(card).backgroundColor);
         return [...card.querySelectorAll('.tarot-mode-name,.tarot-mode-desc,.tarot-shared-lobby-note')].map(node=>{
           const c=getComputedStyle(node),fg=l(c.color);
@@ -39,11 +40,13 @@ for (const width of [320, 390, 430]) {
     await expect(page.locator('#tarotModeSpin,#tarotSpinRoot')).toHaveCount(0);
     if(width===390 && process.env.TROY_PORT_SHOTS) await page.screenshot({path:process.env.TROY_PORT_SHOTS+'/troy-entry.png'});
     await expect(page.locator('#tarotModePoker,#tarotPokerRoot')).toHaveCount(0);
-    await expect(page.locator('#tarotTabletopV65')).toHaveAttribute('href',url);
+    await expect(page.locator('#troyTabletop')).toHaveAttribute('href',current);
     const requests=[],errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     page.on('request',r=>{ if(/\/tarot-kingdom-table|\/tabletop-v65\//.test(r.frame().url()) && /\/api\/|sign.?in|chatgpt\.site/.test(r.url())) requests.push(r.url()); });
-    await cta.click();
+    await expect(page.locator('[data-troy-tabletop]')).toHaveCount(1);
+    await expect(page.locator('#troyLineTabletop')).toHaveCount(0);
+    await page.goto(url);
     await expect(page).toHaveURL(new RegExp('tarot-kingdom-table\\.html\\?v=65$'));
     await expect(page.getByRole('button',{name:'CPU練習'})).toBeVisible();
     await expect(page.getByText('オンライン対戦',{exact:true})).toHaveCount(0);
