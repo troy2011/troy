@@ -444,7 +444,6 @@
 .kt-suit-arrow { color: #f5d48f; font: 700 14px/1 var(--kt-serif); }
 .kt-suit-badge { display: grid; place-items: center; width: 18px; height: 18px; box-sizing: border-box; color: var(--kt-suit-color); }
 .kt-suit-badge svg { width: 13px; height: 13px; }
-#ktLocalPlayer:has(#ktAvatarSeat:not([hidden])) { padding-inline-end: clamp(46px,calc(30vw - 48px),104px); }
 #ktAvatarSeat { position: absolute; z-index: 3; inset-inline-end: 0; inset-block-end: 0; isolation: isolate; pointer-events: none; height: var(--kt-local-art-height); aspect-ratio: 8/7; }
 .kt-avatar-art{position:relative;height:100%;width:100%}
 .kt-avatar-portrait,.kt-avatar-fingers{position:absolute;inset:0;width:100%;height:100%}
